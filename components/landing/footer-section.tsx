@@ -1,13 +1,16 @@
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 
+import { DemoButton } from "@/components/landing/demo-request";
+
 const columns = [
   {
     title: "Produit",
     links: [
       { label: "Le problème", href: "#product" },
+      { label: "Fonctionnalités", href: "#fonctionnalites" },
       { label: "Écosystème", href: "#ecosystem" },
-      { label: "Signaux terrain", href: "#voices" },
+      { label: "Queue Engine", href: "#queue-engine" },
       { label: "Tarifs", href: "#pricing" },
       { label: "FAQ", href: "#faq" },
     ],
@@ -15,10 +18,11 @@ const columns = [
   {
     title: "Institutions",
     links: [
-      { label: "Banques & microfinance", href: "#ecosystem" },
-      { label: "Hôpitaux & cliniques", href: "#ecosystem" },
-      { label: "Administrations", href: "#ecosystem" },
-      { label: "Réseaux multi-agences", href: "#pricing" },
+      { label: "Banques", href: "#secteur-banques" },
+      { label: "Microfinance", href: "#secteur-microfinance" },
+      { label: "Hôpitaux & cliniques", href: "#secteur-sante" },
+      { label: "Administrations", href: "#secteur-administrations" },
+      { label: "Tous les secteurs", href: "#secteurs" },
     ],
   },
 ];
@@ -104,12 +108,12 @@ export function FooterSection() {
                 </Link>
               </li>
               <li>
-                <a
-                  href="#contact"
-                  className="text-sm text-brand-soil/75 transition-colors hover:text-brand-forest"
+                <DemoButton
+                  source="footer"
+                  className="cursor-pointer text-sm text-brand-soil/75 transition-colors hover:text-brand-forest"
                 >
                   Demander une démo
-                </a>
+                </DemoButton>
               </li>
               <li>
                 <Link

@@ -43,7 +43,7 @@ export function FaqSection() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
             <span className="kicker">
-              <span className="kicker-number">06</span>
+              <span className="kicker-number">08</span>
               Questions
             </span>
             <h2 className="display-lg mt-6 text-brand-deep">

@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } fr
 import { ArrowDown, ArrowLeft, ArrowRight, MapPin, Pause, Play, Ticket } from "lucide-react";
 
 import { HeroIllustration } from "@/components/landing/hero-illustration";
+import { useDemoRequest } from "@/components/landing/demo-request";
 import { EASE } from "@/lib/motion";
 
 const AUTOPLAY_DELAY = 7000;
@@ -59,6 +60,7 @@ export function HeroSection() {
   const [focusPaused, setFocusPaused] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
+  const { open: openDemo } = useDemoRequest();
   const isPaused = paused || focusPaused;
 
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
@@ -220,15 +222,16 @@ export function HeroSection() {
               transition={{ duration: 0.8, delay: 0.85, ease: EASE }}
               className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4"
             >
-              <motion.a
-                href="#contact"
+              <motion.button
+                type="button"
+                onClick={() => openDemo({ source: "hero" })}
                 whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.97 }}
                 className="btn btn-accent group"
               >
                 Demander une démo
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </motion.a>
+              </motion.button>
               <motion.a
                 href="#ecosystem"
                 whileHover={{ y: -3 }}

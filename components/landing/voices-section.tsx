@@ -40,7 +40,7 @@ export function VoicesSection() {
           {/* Colonne gauche */}
           <div className="lg:col-span-5">
             <span className="kicker kicker-light">
-              <span className="kicker-number">04</span>
+              <span className="kicker-number">06</span>
               Signaux terrain
             </span>
 

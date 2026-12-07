@@ -4,9 +4,12 @@ import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Check, Loader2, Mail } from "lucide-react";
 
+import { useDemoRequest } from "@/components/landing/demo-request";
+
 type FormState = "idle" | "loading" | "success" | "error";
 
 export function CtaSection() {
+  const { open: openDemo } = useDemoRequest();
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
   const [state, setState] = useState<FormState>("idle");
@@ -41,7 +44,7 @@ export function CtaSection() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <span className="kicker kicker-light">
-              <span className="kicker-number">07</span>
+              <span className="kicker-number">09</span>
               Prochaine étape
             </span>
 
@@ -56,15 +59,16 @@ export function CtaSection() {
             </p>
 
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <motion.a
-                href="mailto:contact@tonde.app?subject=Demande%20de%20d%C3%A9mo%20TONDE"
+              <motion.button
+                type="button"
+                onClick={() => openDemo({ source: "cta-final" })}
                 whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.97 }}
                 className="btn btn-accent group"
               >
                 Demander une démo
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </motion.a>
+              </motion.button>
               <motion.a
                 href="#pricing"
                 whileHover={{ y: -3 }}

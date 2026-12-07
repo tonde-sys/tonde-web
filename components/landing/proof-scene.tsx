@@ -58,7 +58,7 @@ export function ProofScene() {
   const imageY = useTransform(scrollYProgress, [0, 1], ["-7%", "7%"]);
 
   return (
-    <section className="bg-brand-canvas">
+    <section id="parcours" className="bg-brand-canvas">
       <div ref={ref} className="relative overflow-hidden bg-brand-deep">
         <div className="relative h-[78vh] min-h-[520px] w-full overflow-hidden">
           <motion.img

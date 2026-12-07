@@ -5,8 +5,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 
 import { EASE } from "@/lib/motion";
+import { useDemoRequest } from "@/components/landing/demo-request";
 
-const plans = [
+export const plans = [
   {
     id: "starter",
     name: "Starter",
@@ -79,6 +80,7 @@ const plans = [
 ];
 
 export function PricingSection() {
+  const { open: openDemo } = useDemoRequest();
   const [activeId, setActiveId] = useState(plans[1].id);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const active = plans.find((plan) => plan.id === activeId) ?? plans[0];
@@ -96,7 +98,7 @@ export function PricingSection() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <span className="kicker">
-              <span className="kicker-number">05</span>
+              <span className="kicker-number">07</span>
               Tarification
             </span>
             <h2 className="display-lg mt-6 text-brand-deep">
@@ -207,10 +209,14 @@ export function PricingSection() {
 
                 <p className="mt-6 text-[15px] leading-8 text-brand-soil/85">{active.description}</p>
 
-                <a href="#contact" className="btn btn-primary mt-8 w-full sm:w-auto">
+                <button
+                  type="button"
+                  onClick={() => openDemo({ source: `tarif-${active.id}` })}
+                  className="btn btn-primary mt-8 w-full sm:w-auto"
+                >
                   {active.cta}
                   <ArrowRight className="h-4 w-4" />
-                </a>
+                </button>
               </div>
 
               {/* Features list */}

@@ -558,6 +558,26 @@
   }
 }
 
+/* Défilement possible (petits écrans) sans barre visible — utilisé par le méga-menu. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Flux du schéma Queue Engine : les tirets avancent des interfaces vers le moteur. */
+@keyframes engine-flow {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+
+.engine-flow {
+  animation: engine-flow 1.4s linear infinite;
+}
+
 @keyframes carousel-progress {
   from {
     transform: scaleX(0);
