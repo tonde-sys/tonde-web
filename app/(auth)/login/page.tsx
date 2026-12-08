@@ -210,9 +210,9 @@ export default function LoginPage() {
                   />
                   <span className="text-[12px] text-brand-soil/60">{t.remember}</span>
                 </label>
-                <button type="button" className="text-[12px] font-semibold text-brand-leaf hover:text-brand-forest">
+                <Link href="/forgot-password" className="text-[12px] font-semibold text-brand-leaf hover:text-brand-forest">
                   {t.forgotPassword}
-                </button>
+                </Link>
               </div>
 
               <button type="submit" disabled={loading} className="btn btn-primary w-full" aria-busy={loading}>

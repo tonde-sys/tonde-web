@@ -6,7 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import {
   LayoutDashboard, ListOrdered, MapPin, Users, BarChart3,
   Settings, LogOut, ChevronDown, ChevronRight, Menu, X,
-  Bell, Search, BookOpen, UserCog, Wifi, WifiOff, Tv, Smartphone,
+  Bell, Search, BookOpen, UserCog, Wifi, WifiOff, Tv, Smartphone, Megaphone,
 } from 'lucide-react';
 import { TondeStoreProvider, useTondeStore } from '@/store/tonde-store';
 import type { Language, UserRole } from '@/types/tonde';
@@ -24,6 +24,7 @@ type WsState = 'live' | 'reconnecting' | 'offline';
 const navItems = [
   { to: '/dashboard', icon: LayoutDashboard, labels: { FR: 'Aperçu', EN: 'Overview', RN: 'Incamake', SW: 'Muhtasari' } },
   { to: '/queue', icon: ListOrdered, labels: { FR: "Files d'attente", EN: 'Queues', RN: 'Imirongo', SW: 'Foleni' } },
+  { to: '/broadcast', icon: Megaphone, labels: { FR: 'Message salle', EN: 'Room message', RN: 'Ubutumwa', SW: 'Ujumbe' } },
   { to: '/locations', icon: MapPin, labels: { FR: 'Agences', EN: 'Locations', RN: 'Amashami', SW: 'Matawi' } },
   { to: '/agents', icon: Users, labels: { FR: 'Agents', EN: 'Agents', RN: 'Abakozi', SW: 'Mawakala' } },
   { to: '/analytics', icon: BarChart3, labels: { FR: 'Statistiques', EN: 'Analytics', RN: 'Imibare', SW: 'Takwimu' } },

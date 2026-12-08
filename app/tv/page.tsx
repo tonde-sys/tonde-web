@@ -15,6 +15,7 @@ import {
 
 import { QrCodeSvg } from "@/components/ui/qr-code-svg";
 import { APK_CONFIG, tondeWs } from "@/lib/tonde-client";
+import { isActive, readLocalBroadcast, subscribeBroadcast, type AgencyBroadcast } from "@/lib/broadcast";
 
 interface CalledTicket {
   code: string;
@@ -97,6 +98,27 @@ export default function TvDisplayPage() {
   const [banner, setBanner] = useState(
     "Bienvenue à la Banque de la République — Munissez-vous de votre pièce d’identité avant de vous présenter au guichet appelé."
   );
+
+  // Message de l'agence (superviseur → salle). Agence affichée : `?branch=`,
+  // à défaut l'agence principale de la démo.
+  const [agencyMessage, setAgencyMessage] = useState<AgencyBroadcast | null>(null);
+  useEffect(() => {
+    const branchId = new URLSearchParams(window.location.search).get("branch") ?? "1";
+    setAgencyMessage(readLocalBroadcast(branchId));
+    return subscribeBroadcast((id, message) => {
+      if (id === branchId) setAgencyMessage(message);
+    });
+  }, []);
+  useEffect(() => {
+    if (!agencyMessage) return;
+    const left = new Date(agencyMessage.expires_at).getTime() - Date.now();
+    if (left <= 0) {
+      setAgencyMessage(null);
+      return;
+    }
+    const timer = window.setTimeout(() => setAgencyMessage(null), left + 500);
+    return () => window.clearTimeout(timer);
+  }, [agencyMessage]);
 
   useEffect(() => {
     const updateClock = () => {
@@ -414,6 +436,28 @@ export default function TvDisplayPage() {
           </div>
         </div>
       </div>
+
+      {/* ── MESSAGE DE L'AGENCE : prioritaire sur le bandeau d'information ── */}
+      {agencyMessage && isActive(agencyMessage) && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="relative z-10 flex items-center gap-4 px-6 py-4 lg:px-10"
+          style={{
+            background:
+              agencyMessage.level === "urgent"
+                ? "#be123c"
+                : agencyMessage.level === "warning"
+                  ? "#b45309"
+                  : "rgba(14,165,233,0.25)",
+          }}
+        >
+          <span className="shrink-0 rounded-md bg-white px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-widest text-brand-deep">
+            {agencyMessage.level === "urgent" ? "URGENT" : "MESSAGE DE L’AGENCE"}
+          </span>
+          <p className="text-lg font-semibold text-white lg:text-2xl">{agencyMessage.message}</p>
+        </div>
+      )}
 
       {/* ── BANDEAU D'INFORMATION CONTINU EN BAS D'ÉCRAN ── */}
       <footer className="relative z-10 border-t border-white/12 bg-brand-deep px-6 py-3.5 lg:px-10">
