@@ -1,0 +1,41 @@
+# Landing v2 (route `/v2`)
+
+Nouvelle landing, séparée de l'actuelle (`/`). Rien dans `components/landing` n'est modifié.
+
+## Direction
+- Palette aux couleurs de TONDE (tokens dans `landing-v2.css`, scopés sous `.t2`).
+  - Fonds `#0A0E1A`, `#0D1222`, panneau `#131A2E`
+  - Violet clair `#8E9BFF`, cyan `#00D4FF`, marque `#7C3AED` / `#3B4FDE` / `#06B6D4`
+  - Boutons : `--btn-grad` (violet vers indigo), texte blanc
+  - Maillage : `#6C47FF`, `#00D4FF`, `#3B4FDE`
+- Police : Sora (Google Fonts).
+- Écrans d'app recréés en code (thème sombre par défaut).
+
+## Sections
+1. Hero (option A, langage « ticket ») : texte à gauche, téléphone à droite avec 3 cartes liées au ticket A-042 (écran de salle, poste guichet 3, SMS). À l'appel, une goutte tombe sur le maillage (`requestDrop`). Dessous, bandeau `HeroFlow` : la file entre dans la puce TONDE, un ticket part tour à tour vers Mobile, Guichet et Écran de salle.
+   - Anti-« AI slop » : pastille remplacée par une ligne de fait en Plex Mono avec tiret en pointillés ; titre plein sans dégradé, un mot surligné (`mark`, option `mark` de `HeroTitle`) ; boutons plats (indigo plein / contour), cartes plates sans verre ni halo ; perforation en pointillés au-dessus du bandeau.
+2. Constat : phrase qui s'allume mot à mot au scroll
+3. Comment ça marche : 4 étapes figées au scroll, téléphone synchronisé
+4. Signature : absent puis rappelé, notifications, clair/sombre
+5. Écosystème : puce centrale reliée à 6 cartes
+6. Secteurs (bandeau), Sous le capot, Imaginez, Tarifs, FAQ, CTA final
+
+## Modale de démo (`demo-modal.tsx` + `demo-modal.css`)
+- Sombre, aux couleurs de la page. Mêmes champs, validation `lib/demo-request` et route `/api/demo-request` que la landing actuelle.
+- Le fournisseur `DemoRequestProvider` est placé dans `.t2` (`app/v2/page.tsx`).
+- Mobile : feuille en bas d'écran, panneau latéral masqué sous 819 px.
+
+## Maillage (`mesh-background.tsx`)
+- WebGL 1 sans dépendance, sphère fil de fer déformée, impulsions le long des lignes
+- Curseur : creuse et entraîne les lignes ; clic, tap ou `requestDrop` : goutte + ondes
+- Position/échelle par section via `data-orb="x,y,scale,alpha,amp"` ; `data-orb-mobile` en portrait
+- `prefers-reduced-motion` : image fixe ; les animations framer-motion passent par `MotionRoot` (`reducedMotion="user"`)
+
+## Exception à la palette
+- Les écrans d'app dans les téléphones gardent les couleurs de l'app TONDE (bleu), puisqu'ils montrent le vrai produit.
+
+## Reste à faire / à confirmer
+- Réponse FAQ « Où en est le produit ? » à valider
+- Source du chiffre « 22 % des usagers abandonnent la file » (repris de la landing actuelle, sans source)
+- Webhook `DEMO_REQUEST_WEBHOOK_URL` non configuré : l'API répond 202 sans livraison
+- Police Sora à la place de Nohemi, page en noindex
