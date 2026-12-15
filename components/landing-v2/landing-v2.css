@@ -989,7 +989,7 @@ body:has(.t2) {
 
   /* ── Hero ──────────────────────────────────────────────────────────── */
   .t2-hero {
-    --pw: clamp(230px, min(21vw, calc((100svh - 150px) * 0.43)), 300px);
+    --pw: clamp(230px, min(21vw, calc((100svh - 170px) * 0.43)), 300px);
     position: relative;
     display: flex;
     flex-direction: column;
@@ -1117,6 +1117,58 @@ body:has(.t2) {
 
   .t2-hero-device {
     position: relative;
+  }
+
+  /* Les deux vues (téléphone, tableau de bord) partagent la même case et se relaient. */
+  .t2-hero-views {
+    display: grid;
+    width: 100%;
+    min-height: calc(var(--pw) * 2.2);
+  }
+
+  .t2-hero-view {
+    display: grid;
+    grid-area: 1 / 1;
+    place-items: center;
+  }
+
+  /* Le tableau de bord déborde un peu vers la droite pour rester lisible. */
+  .t2-hero-admin {
+    position: relative;
+    justify-self: start;
+    width: min(calc(100% + var(--space-inline) - 16px), 640px);
+  }
+
+  .t2-hero-admin > .t2-adm {
+    animation: t2-float 8s ease-in-out infinite;
+  }
+
+  .t2-fc--alert {
+    --fd: -2s;
+    bottom: -9%;
+    left: -5%;
+  }
+
+  .t2-fc--report {
+    --fd: -4s;
+    top: -14%;
+    right: 0;
+  }
+
+  .t2-fc[data-hot="true"] .t2-fc-ic--warn {
+    border-color: rgba(245, 181, 68, 0.45);
+    background: rgba(245, 181, 68, 0.14);
+    color: #f5b544;
+  }
+
+  .t2-fc--alert[data-hot="true"] .t2-fc-inner {
+    border-color: rgba(245, 181, 68, 0.5);
+  }
+
+  .t2-fc-key--warn {
+    background: #f5b544;
+    color: #1a1406;
+    white-space: nowrap;
   }
 
   .t2-hero-device > .t2-phone-stage {
@@ -1247,6 +1299,11 @@ body:has(.t2) {
     --fd: -4.5s;
     top: 42%;
     left: calc(var(--pw) * -0.78);
+  }
+
+  /* Le message SMS passe à la ligne plutôt que de sortir de sa carte. */
+  .t2-fc--sms .t2-fc-body b {
+    white-space: normal;
   }
 
   /* Bandeau : la file entre dans TONDE, les tickets partent vers les écrans */
@@ -2522,6 +2579,32 @@ body:has(.t2) {
       bottom: 25%;
       left: auto;
     }
+
+    /* Tableau de bord : pleine largeur, cartes à l'intérieur des bords */
+    .t2-hero-views {
+      min-height: 0;
+    }
+
+    .t2-hero-view[data-view="client"] {
+      min-height: calc(var(--pw) * 2.2);
+    }
+
+    .t2-hero-admin {
+      justify-self: center;
+      width: 100%;
+      margin: 72px 0 52px;
+    }
+
+    .t2-fc--alert {
+      bottom: -40px;
+      left: -6px;
+    }
+
+    .t2-fc--report {
+      top: -62px;
+      right: -6px;
+    }
+
 
     /* Signature : des téléphones lisibles sur mobile */
     .t2-sig-device {

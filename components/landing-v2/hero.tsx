@@ -2,7 +2,18 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { CalendarCheck, MessageSquareText, Monitor, MoveDown, Smartphone, Tv, User } from "lucide-react";
+import {
+  CalendarCheck,
+  FileText,
+  MessageSquareText,
+  Monitor,
+  MoveDown,
+  Smartphone,
+  TriangleAlert,
+  Tv,
+  User,
+} from "lucide-react";
+import { AdminScreen } from "@/components/landing-v2/admin-screen";
 import { useDemoRequest } from "@/components/landing-v2/demo-modal";
 import { requestDrop } from "@/components/landing-v2/mesh-background";
 import {
@@ -36,17 +47,22 @@ const cx = (...classes: Array<string | false | null | undefined>) => classes.fil
 type PhaseId = "w3" | "w2" | "w1" | "next" | "called" | "live";
 
 /**
- * Une boucle d'environ 17 s. `room` : numéro affiché sur l'écran de salle
- * et guichet qui l'appelle. Quand A-041 est appelé, A-042 devient le prochain.
+ * Côté clients : une boucle d'environ 13 s. `room` : numéro affiché sur l'écran
+ * de salle et guichet qui l'appelle. Quand A-041 est appelé, A-042 devient le prochain.
  */
 const PHASES: { id: PhaseId; ms: number; ahead: number; room: [string, number] }[] = [
-  { id: "w3", ms: 2600, ahead: 3, room: ["A-038", 2] },
-  { id: "w2", ms: 2200, ahead: 2, room: ["A-039", 1] },
-  { id: "w1", ms: 2200, ahead: 1, room: ["A-040", 4] },
-  { id: "next", ms: 3200, ahead: 0, room: ["A-041", 2] },
-  { id: "called", ms: 3400, ahead: 0, room: ["A-042", 3] },
-  { id: "live", ms: 3800, ahead: 0, room: ["A-042", 3] },
+  { id: "w3", ms: 1900, ahead: 3, room: ["A-038", 2] },
+  { id: "w2", ms: 1600, ahead: 2, room: ["A-039", 1] },
+  { id: "w1", ms: 1600, ahead: 1, room: ["A-040", 4] },
+  { id: "next", ms: 2800, ahead: 0, room: ["A-041", 2] },
+  { id: "called", ms: 3000, ahead: 0, room: ["A-042", 3] },
+  { id: "live", ms: 2400, ahead: 0, room: ["A-042", 3] },
 ];
+const CLIENT_MS = PHASES.reduce((total, phase) => total + phase.ms, 0);
+/** Côté direction : le tableau de bord reste plus longtemps, c'est lui que l'institution achète. */
+const DIRECTION_MS = 9000;
+
+type View = "client" | "direction";
 
 const NEXT_NOTICE: Notice = {
   id: "next",
@@ -98,27 +114,18 @@ function FloatCard({
   );
 }
 
-function HeroStage() {
+function ClientView({ index, active }: { index: number; active: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
-  const visible = useVisible(ref);
-  const reduced = usePrefersReducedMotion();
-  const [index, setIndex] = useState(0);
   const phase = PHASES[index];
-
-  useEffect(() => {
-    if (!visible || reduced) return;
-    const timer = window.setTimeout(() => setIndex((value) => (value + 1) % PHASES.length), phase.ms);
-    return () => window.clearTimeout(timer);
-  }, [index, phase.ms, visible, reduced]);
 
   // L'appel au guichet fait tomber une goutte derrière le téléphone.
   useEffect(() => {
-    if (phase.id !== "called" || !visible || reduced) return;
+    if (phase.id !== "called" || !active) return;
     const phone = ref.current?.querySelector<HTMLElement>(".t2-phone");
     if (!phone) return;
     const box = phone.getBoundingClientRect();
     requestDrop(box.left + box.width / 2, box.top + box.height * 0.45);
-  }, [phase.id, visible, reduced]);
+  }, [phase.id, active]);
 
   const screen = phase.id === "called" ? "called" : phase.id === "live" ? "live" : "home";
   const called = phase.id === "called";
@@ -137,7 +144,7 @@ function HeroStage() {
         <Banner notice={phase.id === "next" ? NEXT_NOTICE : null} />
       </Phone>
 
-      <FloatCard className="t2-fc--room" hot={called} delay={1.1}>
+      <FloatCard className="t2-fc--room" hot={called} delay={0.5}>
         <span className="t2-fc-ic">
           <Tv />
         </span>
@@ -149,7 +156,7 @@ function HeroStage() {
         </span>
       </FloatCard>
 
-      <FloatCard className="t2-fc--desk" hot={called} delay={1.35}>
+      <FloatCard className="t2-fc--desk" hot={called} delay={0.7}>
         <span className="t2-fc-ic">
           <Monitor />
         </span>
@@ -188,6 +195,56 @@ function HeroStage() {
             </div>
           </motion.div>
         )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function DirectionView({ reduced }: { reduced: boolean }) {
+  return (
+    <div className="t2-hero-admin">
+      <AdminScreen reduced={reduced} />
+
+      <FloatCard className="t2-fc--alert" hot delay={1.4}>
+        <span className="t2-fc-ic t2-fc-ic--warn">
+          <TriangleAlert />
+        </span>
+        <span className="t2-fc-body">
+          <small>Alerte · Kamenge</small>
+          <b>Attente &gt; 15 min</b>
+        </span>
+        <span className="t2-fc-key t2-fc-key--warn">Ouvrir G5</span>
+      </FloatCard>
+
+      <FloatCard className="t2-fc--report" delay={1.9}>
+        <span className="t2-fc-ic">
+          <FileText />
+        </span>
+        <span className="t2-fc-body">
+          <small>Rapport de la semaine</small>
+          <b>Envoyé à la direction · PDF</b>
+        </span>
+      </FloatCard>
+    </div>
+  );
+}
+
+/** Les deux vues occupent la même case : l'une cède sa place à l'autre. */
+function HeroStage({ view, index, active, reduced }: { view: View; index: number; active: boolean; reduced: boolean }) {
+  return (
+    <div className="t2-hero-views">
+      <AnimatePresence initial={false}>
+        <motion.div
+          key={view}
+          className="t2-hero-view"
+          data-view={view}
+          initial={{ opacity: 0, y: 26, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: -18, scale: 0.98 }}
+          transition={{ duration: 0.75, ease: EASE }}
+        >
+          {view === "client" ? <ClientView index={index} active={active} /> : <DirectionView reduced={reduced} />}
+        </motion.div>
       </AnimatePresence>
     </div>
   );
@@ -321,6 +378,40 @@ function HeroFlow() {
 
 export function Hero() {
   const { open: openDemo } = useDemoRequest();
+  const stageRef = useRef<HTMLDivElement>(null);
+  const visible = useVisible(stageRef);
+  const reduced = usePrefersReducedMotion();
+  const [view, setView] = useState<View>("client");
+  const [index, setIndex] = useState(0);
+  const running = visible && !reduced;
+
+  const show = (next: View) => {
+    setView(next);
+    setIndex(0);
+  };
+
+  // Côté clients : les phases du ticket, puis la main passe à la direction.
+  // En mouvement réduit, le téléphone reste sur son premier écran, mais les vues se relaient quand même.
+  useEffect(() => {
+    if (!visible || view !== "client") return;
+    if (reduced) {
+      const timer = window.setTimeout(() => show("direction"), CLIENT_MS);
+      return () => window.clearTimeout(timer);
+    }
+    const timer = window.setTimeout(() => {
+      if (index === PHASES.length - 1) show("direction");
+      else setIndex(index + 1);
+    }, PHASES[index].ms);
+    return () => window.clearTimeout(timer);
+  }, [visible, reduced, view, index]);
+
+  // Côté direction : un temps fixe, puis retour au téléphone.
+  useEffect(() => {
+    if (!visible || view !== "direction") return;
+    const timer = window.setTimeout(() => show("client"), DIRECTION_MS);
+    return () => window.clearTimeout(timer);
+  }, [visible, view]);
+
   return (
     <section
       id="top"
@@ -337,12 +428,12 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
           >
-            Temps réel · Hors ligne d&apos;abord · SMS &amp; WhatsApp
+            Banques · Microfinance · Hôpitaux · Administrations
           </motion.p>
           <HeroTitle
             id="t2-hero-title"
             className="t2-hero-title"
-            lines={[{ text: "Attendre son tour," }, { text: "sans faire la queue.", mark: "queue." }]}
+            lines={[{ text: "Vos files d'attente," }, { text: "enfin pilotables.", mark: "pilotables." }]}
           />
           <motion.p
             className="t2-hero-sub"
@@ -350,8 +441,8 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: EASE, delay: 0.85 }}
           >
-            TONDE remplace la file debout par un ticket en direct sur le téléphone. Vos clients suivent leur place,
-            vos guichets appellent, votre direction voit tout en temps réel.
+            Vos clients prennent un ticket sur leur téléphone. Vous voyez l&apos;attente, l&apos;affluence et la charge
+            de chaque guichet, en direct, dans toutes vos agences.
           </motion.p>
           <motion.div
             className="t2-hero-ctas"
@@ -381,12 +472,13 @@ export function Hero() {
         </div>
 
         <motion.div
+          ref={stageRef}
           className="t2-hero-stage"
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, ease: EASE, delay: 0.2 }}
         >
-          <HeroStage />
+          <HeroStage view={view} index={index} active={running} reduced={reduced} />
         </motion.div>
       </div>
 
