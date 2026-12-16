@@ -15,7 +15,7 @@ Nouvelle landing, séparée de l'actuelle (`/`). Rien dans `components/landing` 
 1. Hero (B2B) : titre « Vos files d'attente, enfin pilotables. », ligne des secteurs en mono. À droite, deux vues qui se relaient dans la même case (`HeroStage`) : côté clients, le téléphone (ticket A-042, environ 13 s, cartes écran de salle, guichet 3, SMS, goutte à l'appel) ; côté direction, le tableau de bord (`admin-screen.tsx`, 9 s : indicateurs, affluence par heure avec prévision, attente par agence, guichets ; G3 appelle A-042), avec une alerte Kamenge et un rapport hebdo. L'interrupteur « Côté clients / Côté direction » avance seul, se clique, et sa barre cyan montre le temps restant. Données de démo inspirées de `app/(dashboard)`. Dessous, bandeau `HeroFlow` (file, puce, tickets vers les 3 écrans).
    - Anti-« AI slop » : pastille remplacée par une ligne de fait en Plex Mono avec tiret en pointillés ; titre plein sans dégradé, un mot surligné (`mark`, option `mark` de `HeroTitle`) ; boutons plats (indigo plein / contour), cartes plates sans verre ni halo ; perforation en pointillés au-dessus du bandeau.
 2. Constat : phrase qui s'allume mot à mot au scroll
-3. Comment ça marche : 4 étapes figées au scroll, téléphone synchronisé
+3. Comment ça marche : 5 étapes figées au scroll (ticket par mobile, QR, borne ou SMS ; suivi mobile et écrans TV ; appel au guichet ; service ; Analytics). Téléphone synchronisé, qui cède sa place au tableau de bord (`AdminScreen`) à la 5e étape
 4. Signature : absent puis rappelé, notifications, clair/sombre
 5. Écosystème : puce centrale reliée à 6 cartes
 6. Secteurs (bandeau), Sous le capot, Imaginez, Tarifs, FAQ, CTA final

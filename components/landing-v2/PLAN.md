@@ -174,7 +174,8 @@ Remplace la section `Sectors` actuelle (`sections.tsx`). Nouveau composant `solu
 - Le clavier fonctionne sur les talons.
 - Les animations sont coupées en mouvement réduit.
 
-### T5 · Comment ça marche, sous les secteurs · [ ]
+### T5 · Comment ça marche, sous les secteurs · [x]
+- **Fait :** 5 étapes au lieu de 4, titre « Du ticket au tableau de bord, en cinq étapes ». La 5e (« Tout se mesure dans Analytics ») remplace le téléphone par `AdminScreen` ; sur mobile, le tableau de bord n'y garde que les indicateurs et l'affluence.
 - **Fichier :** `steps.tsx`. Garder le design (étapes figées au défilement, téléphone synchronisé).
 - Déplacer la section sous Solutions (fait dans T3).
 - **Vocabulaire à aligner sur le doc :** ticket par mobile, QR, borne ou SMS, guichets, écrans TV, Analytics.

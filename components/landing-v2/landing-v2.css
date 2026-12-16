@@ -1519,7 +1519,7 @@ body:has(.t2) {
   /* ── Comment ça marche ─────────────────────────────────────────────── */
   .t2-steps-track {
     position: relative;
-    height: 420vh;
+    height: 525vh;
   }
 
   .t2-steps-sticky {
@@ -1558,6 +1558,19 @@ body:has(.t2) {
   .t2-steps-device {
     display: grid;
     justify-items: center;
+    min-height: calc(var(--pw) * 2.05);
+  }
+
+  /* Téléphone et tableau de bord dans la même case (dernière étape : Analytics). */
+  .t2-steps-view {
+    display: grid;
+    grid-area: 1 / 1;
+    place-items: center;
+    width: 100%;
+  }
+
+  .t2-steps-admin {
+    width: min(100%, 600px);
   }
 
   .t2-steps-list {
@@ -1683,6 +1696,45 @@ body:has(.t2) {
   @media (min-width: 861px) and (max-height: 980px) {
     .t2-step:not([aria-current="step"]) .t2-step-body {
       display: none;
+    }
+  }
+
+  /* Cinq étapes : sur les écrans les moins hauts, on resserre la liste. */
+  @media (min-width: 861px) and (max-height: 820px) {
+    .t2-steps-head {
+      margin-bottom: 10px;
+    }
+
+    .t2-steps-head .t2-kicker {
+      margin-bottom: 6px;
+    }
+
+    .t2-steps-head .t2-h2 {
+      font-size: clamp(26px, min(3vw, 4.6vh), 40px);
+    }
+
+    .t2-steps-counter {
+      margin-bottom: 0;
+    }
+
+    .t2-steps-counter b {
+      font-size: 24px;
+    }
+
+    .t2-step {
+      padding: 8px 0 10px;
+    }
+
+    .t2-step-title {
+      font-size: clamp(18px, min(1.7vw, 2.9vh), 24px);
+    }
+
+    .t2-step-body {
+      margin-top: 4px;
+    }
+
+    .t2-step-line {
+      margin-top: 8px;
     }
   }
 
@@ -2666,6 +2718,13 @@ body:has(.t2) {
 
     .t2-steps-device {
       order: -1;
+      width: 100%;
+    }
+
+    /* Mobile : le tableau de bord garde l'en-tête, les indicateurs et l'affluence, pour tenir dans l'écran. */
+    .t2-steps-admin .t2-adm-agencies,
+    .t2-steps-admin .t2-adm-desks {
+      display: none;
     }
 
     .t2-steps-list {
