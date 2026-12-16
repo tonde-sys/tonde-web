@@ -215,11 +215,12 @@ Remplace `signature.tsx` (« Les détails qui comptent » / « Ce qui rend TONDE
 - Remplacer toutes les questions par les 5 questions du document, avec leurs réponses développées à partir des indications entre parenthèses.
 - L'ancienne question « Où en est le produit ? » disparaît.
 
-### T8 · Constat (gardé) · [ ]
+### T8 · Constat (gardé) · [x] (rien à changer, texte actuel conservé)
 - **Fichier :** `statement.tsx`. Design gardé (phrase qui s'allume mot à mot).
 - Le document ne couvre pas cette section. Garder le texte actuel, sauf si Vital demande de l'aligner sur l'angle « Notre histoire » (doc § 5.2).
 
-### T9 · Imaginez et Tarifs (gardés) · [ ]
+### T9 · Imaginez et Tarifs (gardés) · [x]
+- **Fait :** CTA d'Imaginez et des 3 plans remplacés par « Planifier une démo ». Les libellés des plans (`plan.cta`) viennent de `components/landing/pricing-section.tsx`, non modifié : le texte est fixé côté v2.
 - **Fichier :** `sections.tsx` (`Imagine`, `Pricing`). Design et contenu gardés.
 - Remplacer les libellés de CTA par « Planifier une démo ».
 

@@ -212,7 +212,7 @@ export function Imagine() {
           </Reveal>
           <Reveal delay={0.24}>
             <button type="button" className="t2-btn t2-btn--primary" onClick={() => openDemo({ source: "v2-imagine" })}>
-              Demander une démo
+              Planifier une démo
               <ArrowRight aria-hidden="true" />
             </button>
           </Reveal>
@@ -273,7 +273,7 @@ export function Pricing() {
                   className={plan.popular ? "t2-btn t2-btn--primary" : "t2-btn t2-btn--ghost"}
                   onClick={() => openDemo({ source: `v2-tarif-${plan.id}` })}
                 >
-                  {plan.cta}
+                  Planifier une démo
                   <ArrowRight aria-hidden="true" />
                 </button>
                 <ul className="t2-plan-list">
