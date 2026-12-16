@@ -239,7 +239,12 @@ Remplace `signature.tsx` (« Les détails qui comptent » / « Ce qui rend TONDE
   - Titre de la modale aligné sur « Planifier une démo ».
 - **Rappel :** `DEMO_REQUEST_WEBHOOK_URL` n'est pas configuré, l'API répond 202 sans livrer la demande.
 
-### T11 · CTA final et pied de page · [ ]
+### T11 · CTA final et pied de page · [x]
+- **Fait :**
+  - CTA final : « Planifier une démo » et « Nous contacter » (modale en mode contact), à la place de « Demander une démo » et du lien mailto.
+  - Pied de page en 4 colonnes après la marque : Solutions, Fonctionnalités, Ressources, Contact. Les modules viennent de `features-data.ts` (nouveau, à compléter par T6).
+  - Ressources (Q2) : « À propos » et « Notre histoire » pointent vers `/ressources#a-propos` et `/ressources#notre-histoire` (page à créer en T12), FAQ vers `#faq`. Les liens `/solutions/…` et `/fonctionnalites/…` mènent à des 404 jusqu'à T12.
+  - Tablette et mobile : la marque sur toute la largeur, les colonnes de liens par deux.
 - **Fichier :** `sections.tsx` (`Closing`, `Footer`).
 - **Colonnes du pied de page :**
   - Solutions (les 6 secteurs → `/solutions/<slug>`) ;

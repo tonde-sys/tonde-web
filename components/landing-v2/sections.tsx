@@ -10,13 +10,14 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { Activity, ArrowRight, Armchair, Check, CloudOff, Mail, Megaphone, Network, Plus, ShieldCheck } from "lucide-react";
+import { Activity, ArrowRight, Armchair, Check, CloudOff, Megaphone, Network, Plus, ShieldCheck } from "lucide-react";
 import { useDemoRequest } from "@/components/landing-v2/demo-modal";
+import { features } from "@/components/landing-v2/features-data";
 import { plans } from "@/components/landing/pricing-section";
 import { sectors } from "@/lib/landing-content";
 import { AppChip, EASE, Kicker, Reveal, SectionTitle, Spine, TondeGlyph } from "@/components/landing-v2/primitives";
 import { Phone, SplashScreen } from "@/components/landing-v2/phone";
-import { NAV_LINKS } from "@/components/landing-v2/site-chrome";
+import { solutions } from "@/components/landing-v2/solutions-data";
 
 /* ────────────────────────────────────────────────────────────────────────
    Secteurs
@@ -411,19 +412,32 @@ export function Closing() {
         </Reveal>
         <Reveal delay={0.18} className="t2-cta-actions">
           <button type="button" className="t2-btn t2-btn--primary" onClick={() => openDemo({ source: "v2-final" })}>
-            Demander une démo
+            Planifier une démo
             <ArrowRight aria-hidden="true" />
           </button>
-          <a href="mailto:contact@tonde.app" className="t2-btn t2-btn--ghost">
-            <Mail aria-hidden="true" />
-            contact@tonde.app
-          </a>
+          <button
+            type="button"
+            className="t2-btn t2-btn--ghost"
+            onClick={() => openDemo({ mode: "contact", source: "v2-final-contact" })}
+          >
+            Nous contacter
+          </button>
         </Reveal>
       </div>
       <Spine height={90} className="mt-20" />
     </section>
   );
 }
+
+/**
+ * Q2 (PLAN.md) : la page /ressources (À propos, Notre histoire, FAQ) arrive en phase 2 (T12).
+ * En attendant, seule la FAQ existe, dans la page.
+ */
+const RESOURCE_LINKS = [
+  { label: "À propos", href: "/ressources#a-propos" },
+  { label: "Notre histoire", href: "/ressources#notre-histoire" },
+  { label: "FAQ", href: "#faq" },
+];
 
 export function Footer() {
   const { open: openDemo } = useDemoRequest();
@@ -444,23 +458,31 @@ export function Footer() {
             </p>
           </div>
           <div>
-            <h4>Produit</h4>
+            <h4>Solutions</h4>
             <ul>
-              {NAV_LINKS.map((link) => (
-                <li key={link.id}>
-                  <a href={`#${link.id}`}>{link.label}</a>
+              {solutions.map((solution) => (
+                <li key={solution.slug}>
+                  <a href={`/solutions/${solution.slug}`}>{solution.short}</a>
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <h4>Secteurs</h4>
+            <h4>Fonctionnalités</h4>
             <ul>
-              {sectors.map((sector) => (
-                <li key={sector.slug}>
-                  <button type="button" onClick={() => openDemo({ sector: sector.slug, source: "v2-footer" })}>
-                    {sector.label}
-                  </button>
+              {features.map((feature) => (
+                <li key={feature.slug}>
+                  <a href={`/fonctionnalites/${feature.slug}`}>{feature.name}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4>Ressources</h4>
+            <ul>
+              {RESOURCE_LINKS.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href}>{link.label}</a>
                 </li>
               ))}
             </ul>
@@ -472,8 +494,13 @@ export function Footer() {
                 <a href="mailto:contact@tonde.app">contact@tonde.app</a>
               </li>
               <li>
+                <button type="button" onClick={() => openDemo({ mode: "contact", source: "v2-footer-contact" })}>
+                  Nous contacter
+                </button>
+              </li>
+              <li>
                 <button type="button" onClick={() => openDemo({ source: "v2-footer" })}>
-                  Demander une démo
+                  Planifier une démo
                 </button>
               </li>
             </ul>
