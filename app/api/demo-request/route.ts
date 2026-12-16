@@ -1,12 +1,20 @@
 import { NextResponse } from "next/server";
 
-import { countries, isFreeEmail, onlyDigits, validateDemoRequest } from "@/lib/demo-request";
+import {
+  countries,
+  isFreeEmail,
+  onlyDigits,
+  validateContactRequest,
+  validateDemoRequest,
+} from "@/lib/demo-request";
 
 const MAX_BODY_BYTES = 10_000;
 
 /**
- * Reçoit une demande de démo, la valide puis la transmet au webhook
- * DEMO_REQUEST_WEBHOOK_URL (Make, Zapier, n8n, Slack, Google Apps Script, CRM…).
+ * Reçoit une demande de démo, ou un message de contact (`kind: "contact"`,
+ * landing v2), la valide puis la transmet au webhook DEMO_REQUEST_WEBHOOK_URL
+ * (Make, Zapier, n8n, Slack, Google Apps Script, CRM…). Le champ `kind` du
+ * payload transmis (« demo » ou « contact ») permet de les aiguiller.
  *
  * Sans webhook configuré, la demande est validée mais n'est transmise nulle part :
  * la réponse le signale (`delivered: false`) et un avertissement est journalisé,
@@ -30,6 +38,20 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true, delivered: false });
   }
 
+  const isContact = Boolean(body && typeof body === "object" && (body as { kind?: unknown }).kind === "contact");
+
+  if (isContact) {
+    const parsed = validateContactRequest(body);
+    if (!parsed.success) {
+      return NextResponse.json({ ok: false, errors: parsed.errors }, { status: 422 });
+    }
+    return deliver({
+      ...parsed.data,
+      freeEmail: isFreeEmail(parsed.data.email),
+      receivedAt: new Date().toISOString(),
+    });
+  }
+
   const parsed = validateDemoRequest(body);
   if (!parsed.success) {
     return NextResponse.json({ ok: false, errors: parsed.errors }, { status: 422 });
@@ -37,13 +59,16 @@ export async function POST(request: Request) {
 
   const data = parsed.data;
   const country = countries.find((c) => c.code === data.country)!;
-  const payload = {
+  return deliver({
+    kind: "demo",
     ...data,
     phone: `${country.dial}${onlyDigits(data.phone)}`,
     freeEmail: isFreeEmail(data.email),
     receivedAt: new Date().toISOString(),
-  };
+  });
+}
 
+async function deliver(payload: Record<string, unknown>) {
   const webhook = process.env.DEMO_REQUEST_WEBHOOK_URL;
   if (!webhook) {
     console.warn("[demo-request] DEMO_REQUEST_WEBHOOK_URL non configurée : demande validée mais non transmise.");

@@ -224,7 +224,11 @@ Remplace `signature.tsx` (« Les détails qui comptent » / « Ce qui rend TONDE
 - **Fichier :** `sections.tsx` (`Imagine`, `Pricing`). Design et contenu gardés.
 - Remplacer les libellés de CTA par « Planifier une démo ».
 
-### T10 · « Nous contacter » et modale démo « ticket » · [ ]
+### T10 · « Nous contacter » et modale démo « ticket » · [x]
+- **Fait :**
+  - `demo-modal.tsx` a deux modes : `open({ mode: "contact" })` ouvre « Nous contacter » (sujet Commercial ou Support, nom, e-mail, organisation facultative, message). La nav et le menu mobile l'utilisent.
+  - Modale en une colonne : talon « N° B-042 · DÉMO » (« N° C-017 · CONTACT » en mode contact), ligne de déchirure avec encoches, champs en lignes à étiquettes mono, un seul écran. À l'envoi, tampon « RÉSERVÉ » (« TRANSMIS » en contact).
+  - Contact : schéma `contactRequestSchema` dans `lib/demo-request.ts`, même route `/api/demo-request` avec `kind: "contact"`. Le payload du webhook porte `kind` (« demo » ou « contact »).
 - **« Nous contacter » (doc § 1) :** accès direct au formulaire de contact commercial ou support. Réutiliser `demo-modal.tsx` avec un mode `contact` (moins de champs, sujet Commercial ou Support) plutôt que dupliquer.
 - **Refonte de la modale démo, déjà validée :**
   - une colonne, un talon perforé « N° B-042 · DÉMO » en haut ;

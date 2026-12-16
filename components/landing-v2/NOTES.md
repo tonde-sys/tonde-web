@@ -20,10 +20,12 @@ Nouvelle landing, séparée de l'actuelle (`/`). Rien dans `components/landing` 
 5. Écosystème : puce centrale reliée à 6 cartes
 6. Secteurs (bandeau), Sous le capot, Imaginez, Tarifs, FAQ, CTA final
 
-## Modale de démo (`demo-modal.tsx` + `demo-modal.css`)
-- Sombre, aux couleurs de la page. Mêmes champs, validation `lib/demo-request` et route `/api/demo-request` que la landing actuelle.
+## Modale « ticket » (`demo-modal.tsx` + `demo-modal.css`)
+- Deux modes : démo (par défaut) et contact (`open({ mode: "contact" })`, bouton « Nous contacter »).
+- Une colonne, aux couleurs de la page : talon perforé (N° B-042 · DÉMO ou N° C-017 · CONTACT), encoches de déchirure (masque CSS), champs en lignes avec étiquettes en Plex Mono, un seul écran. À l'envoi, un tampon « RÉSERVÉ » ou « TRANSMIS » claque sur le ticket.
+- Démo : mêmes champs, validation `lib/demo-request` et route `/api/demo-request` que la landing actuelle. Contact : `contactRequestSchema`, même route avec `kind: "contact"`.
 - Le fournisseur `DemoRequestProvider` est placé dans `.t2` (`app/v2/page.tsx`).
-- Mobile : feuille en bas d'écran, panneau latéral masqué sous 819 px.
+- Mobile : feuille en bas d'écran, étiquettes au-dessus des champs sous 640 px.
 
 ## Maillage (`mesh-background.tsx`)
 - WebGL 1 sans dépendance, sphère fil de fer déformée, impulsions le long des lignes

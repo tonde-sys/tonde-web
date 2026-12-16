@@ -94,8 +94,11 @@ export function Navigation() {
           </nav>
 
           <div className="t2-nav-actions">
-            {/* Provisoire : le mode « contact » de la modale arrive avec T10. */}
-            <button type="button" className="t2-nav-contact" onClick={() => openDemo({ source: "v2-nav-contact" })}>
+            <button
+              type="button"
+              className="t2-nav-contact"
+              onClick={() => openDemo({ mode: "contact", source: "v2-nav-contact" })}
+            >
               Nous contacter
             </button>
             <button type="button" className="t2-nav-cta" onClick={() => openDemo({ source: "v2-nav" })}>
@@ -154,7 +157,7 @@ export function Navigation() {
                 className="t2-btn t2-btn--ghost w-full"
                 onClick={() => {
                   setMenuOpen(false);
-                  openDemo({ source: "v2-menu-contact" });
+                  openDemo({ mode: "contact", source: "v2-menu-contact" });
                 }}
               >
                 Nous contacter

@@ -85,19 +85,26 @@ export const onlyDigits = (value: string) => value.replace(/\D/g, "");
 // SCHÉMA
 // ─────────────────────────────────────────────────────────────────
 
+const fullNameField = z
+  .string()
+  .trim()
+  .min(3, "Indiquez votre nom et prénom.")
+  .max(120, "120 caractères maximum.");
+
+const emailField = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .min(1, "Indiquez votre adresse e-mail.")
+  .email("Cette adresse e-mail n’est pas valide.")
+  .max(160, "160 caractères maximum.");
+
+/** Bouton d'origine (ex. « secteur-banques », « hero »), pour le suivi commercial. */
+const sourceField = z.string().trim().max(60).optional();
+
 export const demoRequestSchema = z.object({
-  fullName: z
-    .string()
-    .trim()
-    .min(3, "Indiquez votre nom et prénom.")
-    .max(120, "120 caractères maximum."),
-  email: z
-    .string()
-    .trim()
-    .toLowerCase()
-    .min(1, "Indiquez votre adresse e-mail.")
-    .email("Cette adresse e-mail n’est pas valide.")
-    .max(160, "160 caractères maximum."),
+  fullName: fullNameField,
+  email: emailField,
   country: z.enum(countries.map((c) => c.code) as unknown as [CountryCode, ...CountryCode[]]),
   phone: z.string().trim().max(32),
   organization: z
@@ -113,8 +120,7 @@ export const demoRequestSchema = z.object({
   }),
   volume: z.enum(values(volumes)).optional(),
   timeline: z.enum(values(timelines)).optional(),
-  /** Bouton d'origine (ex. « secteur-banques », « hero »), pour le suivi commercial. */
-  source: z.string().trim().max(60).optional(),
+  source: sourceField,
 });
 
 export type DemoRequest = z.infer<typeof demoRequestSchema>;
@@ -140,7 +146,7 @@ export function validateDemoRequest(
   input: unknown
 ): { success: true; data: DemoRequest } | { success: false; errors: Errors } {
   const result = demoRequestSchema.safeParse(input);
-  const errors: Errors = result.success ? {} : fieldErrors(result.error);
+  const errors: Errors = result.success ? {} : fieldErrors<DemoField>(result.error);
   const raw = (input && typeof input === "object" ? input : {}) as Record<string, unknown>;
   const phone = phoneError(raw.country, raw.phone);
   if (phone && !errors.phone) errors.phone = phone;
@@ -156,11 +162,55 @@ export const stepFields: DemoField[][] = [
   ["volume", "timeline"],
 ];
 
-function fieldErrors(error: z.ZodError) {
-  const errors: Errors = {};
+function fieldErrors<F extends string>(error: z.ZodError) {
+  const errors: Partial<Record<F, string>> = {};
   for (const issue of error.issues) {
-    const key = issue.path[0] as DemoField | undefined;
+    const key = issue.path[0] as F | undefined;
     if (key && !errors[key]) errors[key] = issue.message;
   }
   return errors;
+}
+
+// ─────────────────────────────────────────────────────────────────
+// CONTACT (« Nous contacter », landing v2)
+// Même route que la démo : le corps porte `kind: "contact"`.
+// ─────────────────────────────────────────────────────────────────
+
+export const contactSubjects = [
+  { value: "commercial", label: "Commercial" },
+  { value: "support", label: "Support" },
+] as const;
+
+export type ContactSubject = (typeof contactSubjects)[number]["value"];
+
+export const contactRequestSchema = z.object({
+  kind: z.literal("contact"),
+  fullName: fullNameField,
+  email: emailField,
+  organization: z
+    .string()
+    .trim()
+    .max(160, "160 caractères maximum.")
+    .optional()
+    .transform((value) => value || undefined),
+  subject: z.enum(values(contactSubjects), {
+    errorMap: () => ({ message: "Choisissez le sujet de votre demande." }),
+  }),
+  message: z
+    .string()
+    .trim()
+    .min(10, "Décrivez votre demande en quelques mots.")
+    .max(2000, "2 000 caractères maximum."),
+  source: sourceField,
+});
+
+export type ContactRequest = z.infer<typeof contactRequestSchema>;
+export type ContactField = Exclude<keyof ContactRequest, "kind">;
+
+export function validateContactRequest(
+  input: unknown
+): { success: true; data: ContactRequest } | { success: false; errors: Partial<Record<ContactField, string>> } {
+  const result = contactRequestSchema.safeParse(input);
+  if (result.success) return { success: true, data: result.data };
+  return { success: false, errors: fieldErrors<ContactField>(result.error) };
 }
