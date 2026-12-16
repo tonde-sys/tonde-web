@@ -35,7 +35,6 @@ Nouvelle landing, séparée de l'actuelle (`/`). Rien dans `components/landing` 
 - Les écrans d'app dans les téléphones gardent les couleurs de l'app TONDE (bleu), puisqu'ils montrent le vrai produit.
 
 ## Reste à faire / à confirmer
-- Réponse FAQ « Où en est le produit ? » à valider
 - Source du chiffre « 22 % des usagers abandonnent la file » (repris de la landing actuelle, sans source)
 - Webhook `DEMO_REQUEST_WEBHOOK_URL` non configuré : l'API répond 202 sans livraison
 - Police Sora à la place de Nohemi, page en noindex

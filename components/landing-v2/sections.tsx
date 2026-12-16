@@ -304,32 +304,24 @@ export function Pricing() {
 
 const FAQS = [
   {
-    q: "Qu'est-ce que TONDE, concrètement ?",
-    a: "Une plateforme de gestion de files d'attente : un ticket sur le téléphone ou à la borne, un poste guichet pour appeler, un écran de salle et un dashboard pour la direction. Les quatre partagent le même moteur temps réel.",
+    q: "Que se passe-t-il en cas de coupure internet dans notre agence ou hôpital ?",
+    a: "Le site continue de fonctionner à 100 % en local : la prise de tickets, les appels aux guichets et les écrans TV ne s'arrêtent pas. Dès le retour du réseau, les opérations faites pendant la coupure se resynchronisent automatiquement.",
   },
   {
-    q: "Mes clients doivent-ils installer une application ?",
-    a: "Non. Le ticket se prend depuis l'application, un lien web ou la borne d'accueil, en papier ou en QR code. Ceux qui n'ont pas de smartphone peuvent être prévenus par SMS ou WhatsApp, selon l'offre.",
+    q: "Combien de temps faut-il pour déployer TONDE sur un site ?",
+    a: "Moins de 24 h pour une configuration standard. TONDE s'installe sur le matériel que vous avez déjà : il n'y a pas d'équipement à commander ni à attendre.",
   },
   {
-    q: "Que se passe-t-il si un client n'est pas là à l'appel ?",
-    a: "Il est marqué absent sans perdre son ticket. Il a 20 minutes pour le reprendre depuis son téléphone, et l'agent peut le rappeler depuis le guichet : le téléphone sonne et passe en plein écran.",
+    q: "Faut-il acheter du matériel propriétaire coûteux ?",
+    a: "Non. TONDE fonctionne avec des écrans TV standards, les ordinateurs déjà en place aux guichets, les smartphones et les bornes ou tablettes Android.",
   },
   {
-    q: "TONDE fonctionne-t-il pendant les coupures internet ?",
-    a: "Oui. L'architecture est pensée hors ligne d'abord, avec cache local et resynchronisation à la reconnexion : le guichet continue de servir quand le réseau tombe.",
+    q: "Les usagers doivent-ils obligatoirement télécharger une application mobile ?",
+    a: "Non. L'usager peut prendre son ticket dans le navigateur en scannant un QR code, recevoir un ticket papier à la borne, ou être prévenu par SMS et notification. Vous choisissez les canaux selon vos besoins.",
   },
   {
-    q: "Comment les données sont-elles séparées entre institutions ?",
-    a: "Par un cloisonnement fort : PostgreSQL, Row Level Security et contrôle d'accès par rôles. Aucune requête ne traverse le périmètre d'une organisation.",
-  },
-  {
-    q: "La direction peut-elle obtenir des rapports ?",
-    a: "Oui. Le dashboard affiche les indicateurs en temps réel (attente, service, abandons, par agence et par guichet) et exporte des rapports Excel et PDF.",
-  },
-  {
-    q: "Où en est le produit ?",
-    a: "L'application mobile présentée sur cette page est l'application réelle. Les autres interfaces sont en cours de développement : la démo fait le point, module par module.",
+    q: "Peut-on piloter plusieurs agences ou campus depuis un siège central ?",
+    a: "Oui. L'architecture est multi-sites : depuis le siège, Analytics donne une vue consolidée de toutes les agences ou de tous les campus, avec des rapports exportables par agence, par service ou pour l'ensemble du réseau.",
   },
 ];
 

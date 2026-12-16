@@ -209,7 +209,8 @@ Remplace `signature.tsx` (« Les détails qui comptent » / « Ce qui rend TONDE
   - En attendant les images : un cadre vide avec le nom du module, pour monter la mise en page.
 - **Terminé quand :** les 7 lignes alternent correctement sur desktop, s'empilent sur mobile, et les animations sont coupées en mouvement réduit.
 
-### T7 · FAQ (doc § 5.3) · [ ]
+### T7 · FAQ (doc § 5.3) · [x]
+- **Fait :** les 5 questions du doc, réponses tirées uniquement des indications du doc (§ 4 pour le multi-sites et Analytics).
 - **Fichier :** `sections.tsx` (`Faq`).
 - Remplacer toutes les questions par les 5 questions du document, avec leurs réponses développées à partir des indications entre parenthèses.
 - L'ancienne question « Où en est le produit ? » disparaît.
