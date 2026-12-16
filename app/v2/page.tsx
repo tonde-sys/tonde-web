@@ -1,9 +1,10 @@
 import { DemoRequestProvider } from "@/components/landing-v2/demo-modal";
+import { Features } from "@/components/landing-v2/features";
 import { Hero } from "@/components/landing-v2/hero";
+import { Hub } from "@/components/landing-v2/hub";
 import { MeshBackground } from "@/components/landing-v2/mesh-background";
 import { MotionRoot, SpotlightDelegate } from "@/components/landing-v2/primitives";
 import { Closing, Faq, Footer, Imagine, Pricing } from "@/components/landing-v2/sections";
-import { Signature } from "@/components/landing-v2/signature";
 import { Navigation, ScrollProgress, ToTop } from "@/components/landing-v2/site-chrome";
 import { Solutions } from "@/components/landing-v2/solutions";
 import { Statement } from "@/components/landing-v2/statement";
@@ -24,9 +25,9 @@ export default function LandingV2() {
             <Statement />
             <Solutions />
             <Steps />
-            {/* #fonctionnalites · provisoire : remplacée par Features (T6). */}
-            <Signature />
-            {/* Hub et Tech retirés (Q1) ; fichiers conservés jusqu'à confirmation. */}
+            <Features />
+            {/* Écosystème, juste après les Fonctionnalités (demande de Vital). Tech reste retirée (Q1). */}
+            <Hub />
             <Imagine />
             <Pricing />
             <Faq />

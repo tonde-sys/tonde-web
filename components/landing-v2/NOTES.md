@@ -16,9 +16,9 @@ Nouvelle landing, séparée de l'actuelle (`/`). Rien dans `components/landing` 
    - Anti-« AI slop » : pastille remplacée par une ligne de fait en Plex Mono avec tiret en pointillés ; titre plein sans dégradé, un mot surligné (`mark`, option `mark` de `HeroTitle`) ; boutons plats (indigo plein / contour), cartes plates sans verre ni halo ; perforation en pointillés au-dessus du bandeau.
 2. Constat : phrase qui s'allume mot à mot au scroll
 3. Comment ça marche : 5 étapes figées au scroll (ticket par mobile, QR, borne ou SMS ; suivi mobile et écrans TV ; appel au guichet ; service ; Analytics). Téléphone synchronisé, qui cède sa place au tableau de bord (`AdminScreen`) à la 5e étape
-4. Signature : absent puis rappelé, notifications, clair/sombre
+4. Fonctionnalités (`features.tsx`) : les 7 modules du doc § 4, lignes alternées texte / visuel reliées par des traces. Captures dans un cadre navigateur, téléphone ou borne (écran gris en attendant), mise au point animée sur deux zones de la capture
 5. Écosystème : puce centrale reliée à 6 cartes
-6. Secteurs (bandeau), Sous le capot, Imaginez, Tarifs, FAQ, CTA final
+6. Imaginez, Tarifs, FAQ, CTA final
 
 ## Modale « ticket » (`demo-modal.tsx` + `demo-modal.css`)
 - Deux modes : démo (par défaut) et contact (`open({ mode: "contact" })`, bouton « Nous contacter »).

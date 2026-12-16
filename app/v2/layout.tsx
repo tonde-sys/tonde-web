@@ -6,6 +6,7 @@ import "@/components/landing-v2/app-screens.css";
 import "@/components/landing-v2/demo-modal.css";
 import "@/components/landing-v2/admin-screen.css";
 import "@/components/landing-v2/solutions.css";
+import "@/components/landing-v2/features.css";
 // Sora : géométrique et lisible, disponible librement sur Google Fonts.
 const sora = Sora({
   subsets: ["latin"],

@@ -53,16 +53,17 @@ Cocher la tâche ici quand elle est faite, puis committer.
 3. Solutions, avec les 6 secteurs (doc § 3), `#solutions`
 4. Comment ça marche (gardé, placé ici), `#parcours`
 5. Fonctionnalités, avec les 7 modules (doc § 4), dans le design de l'actuelle Signature, `#fonctionnalites`
-6. Imaginez (gardé)
-7. Tarifs (gardé), `#tarifs`
-8. FAQ (doc § 5.3), `#faq`
-9. CTA final et pied de page
+6. Écosystème (`hub.tsx`, puce et 6 cartes), remis juste après les Fonctionnalités à la demande de Vital, `#ecosysteme`
+7. Imaginez (gardé)
+8. Tarifs (gardé), `#tarifs`
+9. FAQ (doc § 5.3), `#faq`
+10. CTA final et pied de page
 
 ## Questions encore ouvertes
 
 | # | Question | Bloque |
 |---|----------|--------|
-| Q1 | **Écosystème (`hub.tsx`, puce et 6 cartes) et Sous le capot (`Tech`)** ne figurent ni dans le document ni dans la liste des sections gardées. Proposition : les retirer, puisque le doc § 4 couvre l'écosystème et que le Queue Engine y est un module. Le CTA « Voir l'écosystème » du hero pointerait alors vers `#fonctionnalites`. | T3, T6 |
+| Q1 | **Écosystème (`hub.tsx`, puce et 6 cartes) et Sous le capot (`Tech`)** ne figurent ni dans le document ni dans la liste des sections gardées. Proposition : les retirer, puisque le doc § 4 couvre l'écosystème et que le Queue Engine y est un module. Le CTA « Voir l'écosystème » du hero pointerait alors vers `#fonctionnalites`. **Décision de Vital : l'Écosystème revient, juste après les Fonctionnalités ; Tech reste retirée.** | T3, T6 |
 | Q2 | **Lien « Ressources » sans menu déroulant :** vers quoi ? Proposition : une page `/ressources` (À propos, Notre histoire, FAQ) en phase 2, et d'ici là un lien vers `#faq`. | T1 |
 | Q3 | **Images des modules :** format attendu, par module, une capture d'écran de l'interface, de préférence en WebP ou PNG. Pour le web (admin, analytics, guichet), environ 1600×1000 px. Pour le mobile ou la borne, la capture plein écran de l'appareil. Elles sont à déposer dans `public/landing-v2/modules/<slug>.webp`. | T6 |
 | Q4 | **Accroches des secteurs** (`hook` dans `solutions-data.ts`, titre du panneau Solutions) : absentes du document, tirées de l'apport principal. À valider par Vital. Précisions des talons raccourcies pour tenir sur une ligne. | T4 |
@@ -181,7 +182,13 @@ Remplace la section `Sectors` actuelle (`sections.tsx`). Nouveau composant `solu
 - **Vocabulaire à aligner sur le doc :** ticket par mobile, QR, borne ou SMS, guichets, écrans TV, Analytics.
 - **Étape finale :** le téléphone peut céder sa place au tableau de bord (`AdminScreen` d'`admin-screen.tsx`).
 
-### T6 · Fonctionnalités : 7 modules dans le design « Ce qui rend TONDE différent » (doc § 4) · [ ]
+### T6 · Fonctionnalités : 7 modules dans le design « Ce qui rend TONDE différent » (doc § 4) · [~] (design fait, images à venir)
+- **Fait :**
+  - `features.tsx` (+ `features.css`, données dans `features-data.ts`) remplace `Signature` dans la page. `signature.tsx` est conservé, plus utilisé (à supprimer en T13).
+  - Cadres : navigateur pour Queue Management, Visitor Management, Workforce, Analytics et Queue Engine ; téléphone pour Appointments & Slots ; borne (avec fente et ticket papier) pour Bornes physiques.
+  - En attendant les captures : écran gris, nom du module et « Capture à venir », avec l'emplacement des deux zones en pointillés.
+  - Animation : une fois le visuel à l'écran, un cadre cyan fait le point sur la zone du point 1, puis du point 2 (3,8 s chacun) ; la capture zoome de 6 % vers la zone, le reste s'assombrit et le point correspondant s'allume. Suspendue hors écran, coupée en mouvement réduit.
+- **Pour poser une image :** la déposer dans `public/landing-v2/modules/<slug>.webp`, renseigner `image` dans `features-data.ts`, puis recaler les deux `zones` (en % de l'écran) sur les parties de la capture qui illustrent chaque point.
 Remplace `signature.tsx` (« Les détails qui comptent » / « Ce qui rend TONDE différent »). Nouveau composant `features.tsx`, avec l'ancre `id="fonctionnalites"`.
 - **Même design que la Signature actuelle :** kicker, grand titre, puis une ligne par module qui alterne texte et visuel, avec les mêmes animations d'entrée au défilement.
 - **En-tête (doc) :**
