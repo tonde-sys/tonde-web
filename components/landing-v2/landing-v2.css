@@ -503,6 +503,19 @@ body:has(.t2) {
     border-color: rgba(255, 255, 255, 0.55);
   }
 
+  /* Bouton principal plat : indigo plein, sans dégradé ni halo. */
+  .t2-btn--solid {
+    border: 1px solid var(--brand-indigo);
+    background: var(--brand-indigo);
+    color: #ffffff;
+  }
+
+  .t2-btn--solid:hover {
+    transform: translateY(-2px);
+    border-color: #4d61f0;
+    background: #4d61f0;
+  }
+
   /* Boutons « store » du hero, à la manière des badges App Store */
   .t2-store {
     display: inline-flex;
@@ -758,28 +771,47 @@ body:has(.t2) {
     transform: scale(1);
   }
 
+  .t2-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .t2-nav-contact,
   .t2-nav-cta {
-    padding: 10px 22px;
+    padding: 10px 20px;
     border-radius: 100px;
-    background: var(--btn-grad);
-    color: #ffffff;
     font-size: 13px;
     font-weight: 600;
     white-space: nowrap;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.22),
-      0 0 24px var(--btn-glow);
     cursor: pointer;
     transition:
-      transform 0.3s,
-      box-shadow 0.3s;
+      background-color 0.3s,
+      border-color 0.3s,
+      color 0.3s;
+  }
+
+  /* Bouton contour */
+  .t2-nav-contact {
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: var(--text);
+  }
+
+  .t2-nav-contact:hover {
+    border-color: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  /* Bouton principal plat : indigo plein, texte blanc */
+  .t2-nav-cta {
+    border: 1px solid var(--brand-indigo);
+    background: var(--brand-indigo);
+    color: #ffffff;
   }
 
   .t2-nav-cta:hover {
-    transform: translateY(-1px);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.22),
-      0 0 34px rgba(108, 71, 255, 0.6);
+    border-color: #4d61f0;
+    background: #4d61f0;
   }
 
   .t2-burger {
@@ -1032,7 +1064,7 @@ body:has(.t2) {
 
   .t2-hero-title {
     margin-top: 22px;
-    font-size: clamp(36px, min(4.3vw, 8.4vh), 66px);
+    font-size: clamp(30px, min(3.4vw, 7vh), 52px);
     line-height: 1.04;
     letter-spacing: -0.035em;
     text-shadow: 0 4px 22px rgba(10, 14, 26, 0.45);
@@ -1056,7 +1088,7 @@ body:has(.t2) {
   }
 
   .t2-hero-sub {
-    max-width: 520px;
+    max-width: 560px;
     margin: 22px 0 32px;
     color: var(--muted-2);
     font-size: clamp(15px, 1.25vw, 18px);
@@ -1067,6 +1099,20 @@ body:has(.t2) {
     display: flex;
     flex-wrap: wrap;
     gap: 14px;
+  }
+
+  /* Ligne de réassurance sous les CTA : mono, petite, jamais tronquée. */
+  .t2-hero-assure {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    max-width: 560px;
+    margin: 20px 0 0;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
   }
 
   /* Hero : boutons pleins et plats, sans dégradé ni halo. */
@@ -2476,7 +2522,7 @@ body:has(.t2) {
 
   @media (max-width: 960px) {
     .t2-nav-links,
-    .t2-nav-cta {
+    .t2-nav-actions {
       display: none;
     }
 

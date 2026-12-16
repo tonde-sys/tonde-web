@@ -5,6 +5,7 @@ import "@/components/landing-v2/landing-v2.css";
 import "@/components/landing-v2/app-screens.css";
 import "@/components/landing-v2/demo-modal.css";
 import "@/components/landing-v2/admin-screen.css";
+import "@/components/landing-v2/solutions.css";
 // Sora : géométrique et lisible, disponible librement sur Google Fonts.
 const sora = Sora({
   subsets: ["latin"],
@@ -19,9 +20,9 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 export const metadata: Metadata = {
-  title: "TONDE · Vos files d'attente, enfin pilotables",
+  title: "TONDE · Zéro cohue. Zéro incertitude. Une gestion de flux en temps réel.",
   description:
-    "Vos clients prennent un ticket sur leur téléphone. Vous voyez l'attente, l'affluence et la charge de chaque guichet, en direct, dans toutes vos agences.",
+    "Pilotez vos guichets, informez vos usagers sur mobile et analysez vos temps de service. Une architecture haute disponibilité pensée pour les réalités du terrain africain.",
   // Version en cours de validation : pas d'indexation tant qu'elle coexiste avec la landing actuelle.
   robots: { index: false, follow: false },
 };

@@ -7,11 +7,11 @@ import { useDemoRequest } from "@/components/landing-v2/demo-modal";
 import { AppChip, EASE } from "@/components/landing-v2/primitives";
 
 export const NAV_LINKS = [
-  { id: "parcours", label: "Comment ça marche" },
-  { id: "details", label: "Fonctionnalités" },
-  { id: "ecosysteme", label: "Écosystème" },
+  { id: "solutions", label: "Solutions" },
+  { id: "fonctionnalites", label: "Fonctionnalités" },
   { id: "tarifs", label: "Tarifs" },
-  { id: "faq", label: "FAQ" },
+  // Q2 (PLAN.md) : en attendant la page /ressources, le lien pointe vers la FAQ.
+  { id: "faq", label: "Ressources" },
 ];
 
 function useActiveSection(ids: string[]) {
@@ -93,9 +93,15 @@ export function Navigation() {
             </ul>
           </nav>
 
-          <button type="button" className="t2-nav-cta" onClick={() => openDemo({ source: "v2-nav" })}>
-            Demander une démo
-          </button>
+          <div className="t2-nav-actions">
+            {/* Provisoire : le mode « contact » de la modale arrive avec T10. */}
+            <button type="button" className="t2-nav-contact" onClick={() => openDemo({ source: "v2-nav-contact" })}>
+              Nous contacter
+            </button>
+            <button type="button" className="t2-nav-cta" onClick={() => openDemo({ source: "v2-nav" })}>
+              Planifier une démo
+            </button>
+          </div>
 
           <button
             ref={burgerRef}
@@ -142,17 +148,29 @@ export function Navigation() {
                 </motion.a>
               ))}
             </nav>
-            <button
-              type="button"
-              className="t2-btn t2-btn--primary mt-auto w-full"
-              onClick={() => {
-                setMenuOpen(false);
-                openDemo({ source: "v2-menu" });
-              }}
-            >
-              Demander une démo
-              <ArrowRight aria-hidden="true" />
-            </button>
+            <div className="mt-auto flex w-full flex-col gap-3">
+              <button
+                type="button"
+                className="t2-btn t2-btn--ghost w-full"
+                onClick={() => {
+                  setMenuOpen(false);
+                  openDemo({ source: "v2-menu-contact" });
+                }}
+              >
+                Nous contacter
+              </button>
+              <button
+                type="button"
+                className="t2-btn t2-btn--primary w-full"
+                onClick={() => {
+                  setMenuOpen(false);
+                  openDemo({ source: "v2-menu" });
+                }}
+              >
+                Planifier une démo
+                <ArrowRight aria-hidden="true" />
+              </button>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

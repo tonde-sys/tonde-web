@@ -192,36 +192,41 @@ export function HeroTitle({
     <h1 id={id} className={className} aria-label={lines.map((line) => line.text).join(" ")}>
       {lines.map((line, lineIndex) => {
         const words = line.text.split(" ");
+        // `mark` peut couvrir une suite de mots : elle doit être la fin de la ligne.
+        const markCount = line.mark ? line.mark.split(" ").length : 0;
+        const markStart = line.mark && line.text.endsWith(line.mark) ? words.length - markCount : -1;
+        const nodes = words.map((word, wordIndex) => {
+          const chars = Array.from(word).map((char) => {
+            const i = index++;
+            return (
+              <motion.span
+                key={i}
+                className="t2-char"
+                initial={{ y: "112%", opacity: 0 }}
+                animate={{ y: "0%", opacity: 1 }}
+                transition={{ duration: 0.95, ease: EASE, delay: delay + i * 0.022 }}
+              >
+                {char}
+              </motion.span>
+            );
+          });
+          return (
+            <Fragment key={wordIndex}>
+              <span className="t2-word">{chars}</span>
+              {wordIndex < words.length - 1 ? " " : null}
+            </Fragment>
+          );
+        });
         return (
           <AccentLine key={lineIndex} accent={line.accent}>
-            {words.map((word, wordIndex) => {
-              const chars = Array.from(word).map((char) => {
-                const i = index++;
-                return (
-                  <motion.span
-                    key={i}
-                    className="t2-char"
-                    initial={{ y: "112%", opacity: 0 }}
-                    animate={{ y: "0%", opacity: 1 }}
-                    transition={{ duration: 0.95, ease: EASE, delay: delay + i * 0.022 }}
-                  >
-                    {char}
-                  </motion.span>
-                );
-              });
-              return (
-                <Fragment key={wordIndex}>
-                  {line.mark === word ? (
-                    <mark>
-                      <span className="t2-word">{chars}</span>
-                    </mark>
-                  ) : (
-                    <span className="t2-word">{chars}</span>
-                  )}
-                  {wordIndex < words.length - 1 ? " " : null}
-                </Fragment>
-              );
-            })}
+            {markStart < 0 ? (
+              nodes
+            ) : (
+              <>
+                {nodes.slice(0, markStart)}
+                <mark>{nodes.slice(markStart)}</mark>
+              </>
+            )}
           </AccentLine>
         );
       })}

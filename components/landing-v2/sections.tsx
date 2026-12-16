@@ -25,7 +25,7 @@ import { NAV_LINKS } from "@/components/landing-v2/site-chrome";
 export function Sectors() {
   const track = [...sectors, ...sectors];
   return (
-    <section className="t2-section t2-sectors" data-orb="0,-0.55,1,0.42,0.5" aria-labelledby="t2-sectors-title">
+    <section id="solutions" className="t2-section t2-sectors" data-orb="0,-0.55,1,0.42,0.5" aria-labelledby="t2-sectors-title">
       <div className="t2-container text-center">
         <Reveal y={12}>
           <h2 id="t2-sectors-title" className="t2-kicker">

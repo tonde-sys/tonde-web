@@ -270,7 +270,7 @@ export function Signature() {
   const deviceRefs = useRef<Array<HTMLDivElement | null>>([]);
 
   return (
-    <section id="details" className="t2-section t2-hue-blue" data-orb="-0.45,0,0.9,0.46,0.55" aria-labelledby="t2-sig-title">
+    <section id="fonctionnalites" className="t2-section t2-hue-blue" data-orb="-0.45,0,0.9,0.46,0.55" aria-labelledby="t2-sig-title">
       <div className="t2-container">
         <header className="t2-head">
           <Kicker>Les détails qui comptent</Kicker>

@@ -71,7 +71,7 @@ const NEXT_NOTICE: Notice = {
 };
 
 /** Valeur qui défile verticalement quand elle change. Sans fondu : la case n'est jamais vide. */
-function Roll({ value }: { value: string }) {
+export function Roll({ value }: { value: string }) {
   return (
     <span className="t2-fc-roll">
       <AnimatePresence initial={false}>
@@ -428,12 +428,15 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
           >
-            Banques · Microfinance · Hôpitaux · Administrations
+            Architecture offline-first · Temps réel
           </motion.p>
           <HeroTitle
             id="t2-hero-title"
             className="t2-hero-title"
-            lines={[{ text: "Vos files d'attente," }, { text: "enfin pilotables.", mark: "pilotables." }]}
+            lines={[
+              { text: "Zéro cohue. Zéro incertitude." },
+              { text: "Une gestion de flux en temps réel.", mark: "temps réel." },
+            ]}
           />
           <motion.p
             className="t2-hero-sub"
@@ -441,8 +444,8 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: EASE, delay: 0.85 }}
           >
-            Vos clients prennent un ticket sur leur téléphone. Vous voyez l&apos;attente, l&apos;affluence et la charge
-            de chaque guichet, en direct, dans toutes vos agences.
+            Pilotez vos guichets, informez vos usagers sur mobile et analysez vos temps de service. Une architecture
+            haute disponibilité pensée pour les réalités du terrain africain.
           </motion.p>
           <motion.div
             className="t2-hero-ctas"
@@ -456,19 +459,29 @@ export function Hero() {
               </span>
               <span className="t2-store-text">
                 <small>Pour votre institution</small>
-                <b>Demander une démo</b>
+                <b>Planifier une démo</b>
               </span>
             </button>
-            <a href="#parcours" className="t2-store">
+            <a href="#fonctionnalites" className="t2-store">
               <span className="t2-store-icon t2-store-icon--ghost">
                 <MoveDown aria-hidden="true" />
               </span>
               <span className="t2-store-text">
-                <small>En quatre étapes</small>
-                <b>Voir le parcours</b>
+                <small>Les 7 modules</small>
+                <b>Voir l&apos;écosystème</b>
               </span>
             </a>
           </motion.div>
+          <motion.p
+            className="t2-hero-assure"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: EASE, delay: 1.15 }}
+          >
+            <span>Fonctionne 100&nbsp;% hors-ligne</span>
+            <span>Déploiement en moins de 24&nbsp;h</span>
+            <span>Compatible écrans TV, mobile, guichets, Analytics et bornes physiques Android</span>
+          </motion.p>
         </div>
 
         <motion.div

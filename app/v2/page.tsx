@@ -1,11 +1,11 @@
 import { DemoRequestProvider } from "@/components/landing-v2/demo-modal";
 import { Hero } from "@/components/landing-v2/hero";
-import { Hub } from "@/components/landing-v2/hub";
 import { MeshBackground } from "@/components/landing-v2/mesh-background";
 import { MotionRoot, SpotlightDelegate } from "@/components/landing-v2/primitives";
-import { Closing, Faq, Footer, Imagine, Pricing, Sectors, Tech } from "@/components/landing-v2/sections";
+import { Closing, Faq, Footer, Imagine, Pricing } from "@/components/landing-v2/sections";
 import { Signature } from "@/components/landing-v2/signature";
 import { Navigation, ScrollProgress, ToTop } from "@/components/landing-v2/site-chrome";
+import { Solutions } from "@/components/landing-v2/solutions";
 import { Statement } from "@/components/landing-v2/statement";
 import { Steps } from "@/components/landing-v2/steps";
 export default function LandingV2() {
@@ -19,13 +19,14 @@ export default function LandingV2() {
           <ScrollProgress />
           <Navigation />
           <main className="t2-main">
+            {/* Ordre : PLAN.md, « Ordre des sections de la landing ». */}
             <Hero />
             <Statement />
+            <Solutions />
             <Steps />
+            {/* #fonctionnalites · provisoire : remplacée par Features (T6). */}
             <Signature />
-            <Hub />
-            <Sectors />
-            <Tech />
+            {/* Hub et Tech retirés (Q1) ; fichiers conservés jusqu'à confirmation. */}
             <Imagine />
             <Pricing />
             <Faq />
