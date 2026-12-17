@@ -7,7 +7,7 @@ import {
   LayoutDashboard, ListOrdered, MapPin, Users, BarChart3,
   Settings, LogOut, ChevronDown, ChevronRight, Menu, X,
   Bell, Search, BookOpen, UserCog, Wifi, WifiOff, Tv, Smartphone, Megaphone,
-  CalendarClock, Bookmark,
+  CalendarClock, Bookmark, Shield,
 } from 'lucide-react';
 import { TondeStoreProvider, useTondeStore } from '@/store/tonde-store';
 import type { Language, UserRole } from '@/types/tonde';
@@ -32,6 +32,7 @@ const navItems = [
   { to: '/agents', icon: Users, labels: { FR: 'Agents', EN: 'Agents', RN: 'Abakozi', SW: 'Mawakala' }, module: 'agents' as const },
   { to: '/analytics', icon: BarChart3, labels: { FR: 'Statistiques', EN: 'Analytics', RN: 'Imibare', SW: 'Takwimu' }, module: 'analytics' as const },
   { to: '/settings', icon: Settings, labels: { FR: 'Paramètres', EN: 'Settings', RN: 'Igenamiterere', SW: 'Mipangilio' }, module: 'settings' as const },
+  { to: '/rbac', icon: Shield, labels: { FR: 'Contrôle d\'accès', EN: 'Access control', RN: 'Ubumenyi', SW: 'Udhibiti' }, module: 'rbac' as const },
 ];
 
 const LANGS: Language[] = ['FR', 'EN', 'RN', 'SW'];
