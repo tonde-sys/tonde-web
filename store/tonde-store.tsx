@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useState, useMemo } from "react";
 import type { Branch, Language, Organization, SlaThresholds, UserRole } from "@/types/tonde";
+import { DEFAULT_ENABLED_MODULES, type ModuleId } from "@/lib/modules";
 
 const INITIAL_ORG: Organization = {
   id: "org-bcb-01",
@@ -157,6 +158,9 @@ interface TondeStoreValue {
   setRole: (role: UserRole) => void;
   sla: SlaThresholds;
   updateSla: (patch: Partial<SlaThresholds>) => void;
+  enabledModules: ModuleId[];
+  setEnabledModules: (modules: ModuleId[]) => void;
+  toggleModule: (id: ModuleId) => void;
 }
 
 const TondeStoreContext = createContext<TondeStoreValue | null>(null);
@@ -168,6 +172,14 @@ export function TondeStoreProvider({ children }: { children: React.ReactNode }) 
   const [lang, setLang] = useState<Language>("FR");
   const [role, setRole] = useState<UserRole>("ADMIN_ORG");
   const [sla, setSla] = useState<SlaThresholds>(INITIAL_SLA);
+  const [enabledModules, setEnabledModulesState] = useState<ModuleId[]>(DEFAULT_ENABLED_MODULES);
+
+  const setEnabledModules = (modules: ModuleId[]) => setEnabledModulesState(modules);
+  const toggleModule = (id: ModuleId) => {
+    setEnabledModulesState((prev) =>
+      prev.includes(id) ? prev.filter((m) => m !== id) : [...prev, id],
+    );
+  };
 
   const activeBranch = useMemo(
     () => branches.find((b) => b.id === activeBranchId) ?? branches[0],
@@ -215,6 +227,9 @@ export function TondeStoreProvider({ children }: { children: React.ReactNode }) 
     setRole,
     sla,
     updateSla,
+    enabledModules,
+    setEnabledModules,
+    toggleModule,
   };
 
   return <TondeStoreContext.Provider value={value}>{children}</TondeStoreContext.Provider>;

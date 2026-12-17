@@ -7,6 +7,7 @@ import {
   LayoutDashboard, ListOrdered, MapPin, Users, BarChart3,
   Settings, LogOut, ChevronDown, ChevronRight, Menu, X,
   Bell, Search, BookOpen, UserCog, Wifi, WifiOff, Tv, Smartphone, Megaphone,
+  CalendarClock, Bookmark,
 } from 'lucide-react';
 import { TondeStoreProvider, useTondeStore } from '@/store/tonde-store';
 import type { Language, UserRole } from '@/types/tonde';
@@ -22,13 +23,15 @@ type WsState = 'live' | 'reconnecting' | 'offline';
 // ─────────────────────────────────────────────────────────────────────────────
 
 const navItems = [
-  { to: '/dashboard', icon: LayoutDashboard, labels: { FR: 'Aperçu', EN: 'Overview', RN: 'Incamake', SW: 'Muhtasari' } },
-  { to: '/queue', icon: ListOrdered, labels: { FR: "Files d'attente", EN: 'Queues', RN: 'Imirongo', SW: 'Foleni' } },
-  { to: '/broadcast', icon: Megaphone, labels: { FR: 'Message salle', EN: 'Room message', RN: 'Ubutumwa', SW: 'Ujumbe' } },
-  { to: '/locations', icon: MapPin, labels: { FR: 'Agences', EN: 'Locations', RN: 'Amashami', SW: 'Matawi' } },
-  { to: '/agents', icon: Users, labels: { FR: 'Agents', EN: 'Agents', RN: 'Abakozi', SW: 'Mawakala' } },
-  { to: '/analytics', icon: BarChart3, labels: { FR: 'Statistiques', EN: 'Analytics', RN: 'Imibare', SW: 'Takwimu' } },
-  { to: '/settings', icon: Settings, labels: { FR: 'Paramètres', EN: 'Settings', RN: 'Igenamiterere', SW: 'Mipangilio' } },
+  { to: '/dashboard', icon: LayoutDashboard, labels: { FR: 'Aperçu', EN: 'Overview', RN: 'Incamake', SW: 'Muhtasari' }, module: 'dashboard' as const },
+  { to: '/queue', icon: ListOrdered, labels: { FR: "Files d'attente", EN: 'Queues', RN: 'Imirongo', SW: 'Foleni' }, module: 'queue' as const },
+  { to: '/slots', icon: CalendarClock, labels: { FR: 'Créneaux', EN: 'Slots', RN: 'Ibihe', SW: 'Nafasi' }, module: 'slots' as const },
+  { to: '/bookings', icon: Bookmark, labels: { FR: 'Réservations', EN: 'Bookings', RN: 'Ibisabwe', SW: 'Bukori' }, module: 'bookings' as const },
+  { to: '/broadcast', icon: Megaphone, labels: { FR: 'Message salle', EN: 'Room message', RN: 'Ubutumwa', SW: 'Ujumbe' }, module: 'queue' as const },
+  { to: '/locations', icon: MapPin, labels: { FR: 'Agences', EN: 'Locations', RN: 'Amashami', SW: 'Matawi' }, module: 'locations' as const },
+  { to: '/agents', icon: Users, labels: { FR: 'Agents', EN: 'Agents', RN: 'Abakozi', SW: 'Mawakala' }, module: 'agents' as const },
+  { to: '/analytics', icon: BarChart3, labels: { FR: 'Statistiques', EN: 'Analytics', RN: 'Imibare', SW: 'Takwimu' }, module: 'analytics' as const },
+  { to: '/settings', icon: Settings, labels: { FR: 'Paramètres', EN: 'Settings', RN: 'Igenamiterere', SW: 'Mipangilio' }, module: 'settings' as const },
 ];
 
 const LANGS: Language[] = ['FR', 'EN', 'RN', 'SW'];
@@ -507,12 +510,14 @@ function ProfileMenu({ lang, onLogout }: { lang: Language; onLogout: () => void 
 function AdminShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
-  const { lang, setLang } = useTondeStore();
+  const { lang, setLang, enabledModules } = useTondeStore();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => { setSidebarOpen(false); }, [pathname]);
 
   const handleLogout = () => router.push('/login');
+
+  const visibleNav = navItems.filter((n) => enabledModules.includes(n.module));
 
   return (
     <div className="flex h-screen overflow-hidden bg-brand-canvas">
@@ -559,7 +564,7 @@ function AdminShell({ children }: { children: ReactNode }) {
         <nav aria-label="Navigation du dashboard" className="app-scroll flex-1 overflow-y-auto px-3 py-5">
           <p className="mb-2 px-3 text-[9px] font-bold uppercase tracking-[0.24em] text-white/30">Pilotage</p>
           <ul className="flex flex-col gap-0.5">
-            {navItems.map(({ to, icon: Icon, labels }) => {
+            {visibleNav.map(({ to, icon: Icon, labels }) => {
               const isActive = pathname === to || (to !== '/dashboard' && pathname.startsWith(to));
               return (
                 <li key={to}>
