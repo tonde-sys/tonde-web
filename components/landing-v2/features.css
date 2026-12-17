@@ -1,0 +1,377 @@
+/* ==========================================================================
+   TONDE · landing v2 · section Fonctionnalités (7 modules, doc § 4)
+   Même grammaire que l'ancienne Signature : lignes qui alternent texte et
+   visuel, traces entre les visuels. Captures dans un cadre adapté (navigateur,
+   téléphone, borne), écran gris tant que l'image manque.
+   ========================================================================== */
+
+@layer components {
+  .t2-feat-lead {
+    max-width: 640px;
+    margin: 22px auto 0;
+  }
+
+  .t2-feat-rows {
+    position: relative;
+    display: grid;
+    gap: clamp(96px, 14vh, 160px);
+  }
+
+  .t2-feat-links {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .t2-feat-row {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    grid-template-areas: "copy device";
+    align-items: center;
+    gap: clamp(40px, 5.5vw, 88px);
+  }
+
+  .t2-feat-row--flip {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    grid-template-areas: "device copy";
+  }
+
+  .t2-feat-copy {
+    grid-area: copy;
+  }
+
+  .t2-feat-device {
+    --pw: clamp(220px, 20vw, 270px);
+    grid-area: device;
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  /* ── Texte ─────────────────────────────────────────────────────────── */
+  .t2 .t2-feat-title {
+    font-size: clamp(28px, 2.8vw, 42px);
+    line-height: 1.1;
+  }
+
+  .t2-feat-sub {
+    margin-top: 12px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .t2-feat-points {
+    display: grid;
+    gap: 16px;
+    max-width: 500px;
+    margin-top: 28px;
+  }
+
+  .t2-feat-points li {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    padding-left: 14px;
+    border-left: 2px solid rgba(230, 234, 247, 0.1);
+    color: var(--muted-2);
+    font-size: 15px;
+    line-height: 1.6;
+    transition:
+      border-color 0.5s,
+      color 0.5s;
+  }
+
+  .t2-feat-num {
+    padding-top: 3px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    transition: color 0.5s;
+  }
+
+  .t2-feat-points li[data-active="true"] {
+    border-left-color: var(--cyan);
+    color: var(--text);
+  }
+
+  .t2-feat-points li[data-active="true"] .t2-feat-num {
+    color: var(--cyan);
+  }
+
+  .t2-feat-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 28px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(230, 234, 247, 0.25);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    transition:
+      border-color 0.3s,
+      color 0.3s;
+  }
+
+  .t2-feat-more svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.3s var(--ease);
+  }
+
+  .t2-feat-more:hover {
+    border-color: var(--cyan);
+    color: #ffffff;
+  }
+
+  .t2-feat-more:hover svg {
+    transform: translateX(3px);
+  }
+
+  /* ── Écran commun aux trois cadres ─────────────────────────────────── */
+  .t2-feat-screen {
+    position: relative;
+    overflow: hidden;
+    background: #232833;
+    isolation: isolate;
+  }
+
+  .t2-feat-screen--wide {
+    aspect-ratio: 16 / 10;
+  }
+
+  .t2-feat-screen--kiosk {
+    aspect-ratio: 9 / 16;
+    border-radius: 10px;
+  }
+
+  /* Dans le téléphone, l'écran du cadre est déjà dimensionné. */
+  .t2-feat-screen--phone {
+    position: absolute;
+    inset: 0;
+  }
+
+  .t2-feat-media {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+  }
+
+  .t2-feat-img {
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  /* Écran gris en attendant la capture */
+  .t2-feat-placeholder {
+    position: absolute;
+    inset: 0;
+    background: #232833;
+  }
+
+  .t2-feat-slot {
+    position: absolute;
+    border: 1px dashed rgba(230, 234, 247, 0.12);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.035);
+  }
+
+  .t2-feat-placeholder-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    max-width: 86%;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: #232833;
+    font-family: var(--font-mono);
+    text-align: center;
+    transform: translate(-50%, -50%);
+  }
+
+  .t2-feat-placeholder-label b {
+    color: rgba(230, 234, 247, 0.6);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .t2-feat-placeholder-label small {
+    color: rgba(230, 234, 247, 0.36);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  /* Cadre de mise au point : le reste de l'écran s'assombrit. */
+  .t2-feat-focus {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    border: 1.5px solid var(--cyan);
+    border-radius: 8px;
+    box-shadow:
+      0 0 0 9999px rgba(8, 11, 20, 0.42),
+      0 0 24px rgba(0, 212, 255, 0.35);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .t2-feat-focus i {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--cyan);
+    color: #06101a;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  /* ── Cadre navigateur (web : admin, guichet, analytics) ────────────── */
+  .t2-feat-browser {
+    width: 100%;
+    max-width: 620px;
+    overflow: hidden;
+    border: 1px solid rgba(230, 234, 247, 0.12);
+    border-radius: 14px;
+    background: var(--bg-2);
+    box-shadow: 0 34px 80px rgba(0, 0, 0, 0.5);
+  }
+
+  .t2-feat-bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .t2-feat-bar i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(230, 234, 247, 0.16);
+  }
+
+  .t2-feat-bar span {
+    overflow: hidden;
+    margin-left: 10px;
+    padding: 3px 12px;
+    border-radius: 100px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  /* ── Cadre borne (kiosque Android, ticket papier) ──────────────────── */
+  .t2-feat-kiosk {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .t2-feat-kiosk-body {
+    width: clamp(200px, 18vw, 240px);
+    padding: 14px 14px 30px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 22px;
+    background: linear-gradient(160deg, #2a3147, #0f1420 40%, #0a0e18);
+    box-shadow: 0 34px 80px rgba(0, 0, 0, 0.55);
+  }
+
+  .t2-feat-kiosk-slot {
+    position: relative;
+    display: block;
+    width: 46%;
+    height: 6px;
+    margin: 16px auto 0;
+    border-radius: 3px;
+    background: #05070d;
+  }
+
+  /* Le ticket papier qui dépasse de la fente */
+  .t2-feat-kiosk-slot i {
+    position: absolute;
+    top: 3px;
+    left: 12%;
+    width: 76%;
+    height: 16px;
+    border-radius: 0 0 3px 3px;
+    background: rgba(230, 234, 247, 0.82);
+  }
+
+  .t2-feat-kiosk-stand {
+    position: relative;
+    width: 38px;
+    height: 64px;
+    background: linear-gradient(90deg, #161c2c, #222a3e 50%, #0f1420);
+  }
+
+  .t2-feat-kiosk-stand::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    width: 140px;
+    height: 10px;
+    border-radius: 100px;
+    background: #1a2032;
+    transform: translateX(-50%);
+  }
+
+  /* ── Petits écrans : texte puis visuel ─────────────────────────────── */
+  @media (max-width: 860px) {
+    .t2-feat-row,
+    .t2-feat-row--flip {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "copy"
+        "device";
+      gap: 36px;
+    }
+
+    .t2-feat-links {
+      display: none;
+    }
+
+    .t2-feat-device {
+      --pw: min(280px, 70vw);
+    }
+
+    .t2-feat-kiosk-body {
+      width: min(220px, 60vw);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .t2-feat-points li,
+    .t2-feat-num {
+      transition: none;
+    }
+  }
+}
