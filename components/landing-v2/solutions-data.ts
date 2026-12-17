@@ -6,6 +6,24 @@
 /** Animation « signature » de la scène, tirée de l'apport principal du secteur. */
 export type SolutionSignature = "plate" | "offline" | "slot" | "journey" | "stamp" | "eta";
 
+/**
+ * Contenu de la page `/solutions/[slug]` (T12). Absent tant que la page du secteur n'existe pas :
+ * seuls les secteurs qui en ont un sont générés.
+ */
+export type SolutionDetail = {
+  /** Fin du `hook`, surlignée dans le titre de la page. */
+  mark: string;
+  /** Lieux du secteur, tels que dans la parenthèse du doc § 3. */
+  places: string[];
+  /**
+   * Module (slug de `features-data.ts`) lié à chaque apport, dans l'ordre de `contributions`.
+   * Liens proposés, à valider par Vital.
+   */
+  modules: string[];
+  /** Ticket affiché dans le téléphone de l'en-tête. */
+  phone: { ticket: string; org: string; service: string };
+};
+
 export type Solution = {
   slug: string;
   /** Série des tickets : l'initiale du secteur. */
@@ -29,6 +47,7 @@ export type Solution = {
   signature: SolutionSignature;
   /** Valeur du champ secteur de la modale démo (`lib/demo-request`, `sectorOptions`). */
   demoSector: string;
+  detail?: SolutionDetail;
 };
 
 export const solutions: Solution[] = [
@@ -69,6 +88,12 @@ export const solutions: Solution[] = [
     ports: ["Caisse", "Crédit", "Service client"],
     signature: "offline",
     demoSector: "banques",
+    detail: {
+      mark: "la file continue.",
+      places: ["Agences bancaires", "IMF", "Caisses", "Transferts"],
+      modules: ["queue-management", "appointments-slots", "queue-engine"],
+      phone: { ticket: "B-042", org: "Banque Horizon • Agence Centre-ville", service: "Caisse" },
+    },
   },
   {
     slug: "education",
@@ -147,6 +172,8 @@ export const solutions: Solution[] = [
     demoSector: "telecoms",
   },
 ];
+
+export const getSolution = (slug: string) => solutions.find((solution) => solution.slug === slug);
 
 export const otherSector = {
   title: "Vous ne voyez pas votre secteur\u00a0?",

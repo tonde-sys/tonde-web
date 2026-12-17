@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type RefObject } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, BellRing, CalendarClock, User } from "lucide-react";
 import { useDemoRequest } from "@/components/landing-v2/demo-modal";
@@ -542,10 +543,10 @@ export function Solutions() {
                 >
                   Planifier une démo
                 </button>
-                <a href={`/solutions/${solution.slug}`} className="t2-sol-more">
+                <Link href={`/solutions/${solution.slug}`} className="t2-sol-more">
                   Découvrir la solution {solution.short}
                   <ArrowRight aria-hidden="true" />
-                </a>
+                </Link>
               </div>
             </div>
 
