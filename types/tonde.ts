@@ -95,3 +95,74 @@ export interface WsMessage<TPayload = unknown> {
   timestamp: string;
   payload: TPayload;
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Lot B — créneaux (slots) et réservations (bookings)
+// ─────────────────────────────────────────────────────────────────────────────
+
+export type SlotStatus = "available" | "booked" | "occupied" | "closed";
+
+export type BookingStatus =
+  | "pending"
+  | "confirmed"
+  | "cancelled"
+  | "absent"
+  | "completed";
+
+export interface Slot {
+  id: string;
+  org_id: string;
+  branch_id: string;
+  service_id: string;
+  date: string;
+  start_time: string;
+  end_time: string;
+  status: SlotStatus;
+  capacity: number;
+  booked_count: number;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface SlotCreatePayload {
+  service_id: string;
+  date: string;
+  start_time: string;
+  end_time: string;
+  capacity?: number;
+}
+
+export interface SlotUpdatePayload {
+  status?: SlotStatus;
+  capacity?: number;
+  is_active?: boolean;
+  start_time?: string;
+  end_time?: string;
+}
+
+export interface SlotGeneratePayload {
+  service_id: string;
+  date: string;
+  start_time: string;
+  end_time: string;
+  step_minutes: number;
+  capacity?: number;
+}
+
+export interface Booking {
+  id: string;
+  org_id: string;
+  branch_id: string;
+  service_id: string;
+  slot_id: string;
+  date: string;
+  user_id: string | null;
+  customer_name: string;
+  customer_phone: string | null;
+  customer_email: string | null;
+  status: BookingStatus;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+}
