@@ -69,6 +69,12 @@ export const solutions: Solution[] = [
     ports: ["Essence", "Gasoil", "Flottes"],
     signature: "plate",
     demoSector: "autre",
+    detail: {
+      mark: "plus de bouchon devant la station.",
+      places: ["Stations de carburant", "Concessions", "Ateliers mécaniques", "Centres de contrôle technique", "Pièces détachées"],
+      modules: ["bornes-physiques", "queue-management", "visitor-management"],
+      phone: { ticket: "A-031", org: "Station Horizon • Centre-ville", service: "Essence" },
+    },
   },
   {
     slug: "banques-microfinance",
@@ -113,6 +119,12 @@ export const solutions: Solution[] = [
     ports: ["Scolarité", "Comptabilité", "Secrétariat"],
     signature: "slot",
     demoSector: "universites",
+    detail: {
+      mark: "passe à son heure.",
+      places: ["Universités", "Instituts supérieurs", "Scolarité", "Examens"],
+      modules: ["appointments-slots", "queue-engine", "analytics"],
+      phone: { ticket: "E-024", org: "Université Horizon • Campus central", service: "Scolarité" },
+    },
   },
   {
     slug: "hopitaux-cliniques",
@@ -132,6 +144,12 @@ export const solutions: Solution[] = [
     ports: ["Accueil", "Consultation", "Labo", "Pharmacie"],
     signature: "journey",
     demoSector: "sante",
+    detail: {
+      mark: "tout le parcours patient.",
+      places: ["Consultations", "Triage", "Laboratoire", "Imagerie", "Pharmacie"],
+      modules: ["queue-management", "queue-engine", "queue-engine"],
+      phone: { ticket: "H-017", org: "Clinique Horizon • Site principal", service: "Consultation" },
+    },
   },
   {
     slug: "secteur-public",
@@ -151,6 +169,12 @@ export const solutions: Solution[] = [
     ports: ["État civil", "Passeports", "Impôts"],
     signature: "stamp",
     demoSector: "administrations",
+    detail: {
+      mark: "chaque ordre traçable.",
+      places: ["Administrations", "Mairies", "Impôts", "États civils", "Guichets citoyens"],
+      modules: ["queue-management", "queue-engine", "analytics"],
+      phone: { ticket: "P-058", org: "Mairie Horizon • Guichet citoyen", service: "État civil" },
+    },
   },
   {
     slug: "telecom",
@@ -170,6 +194,12 @@ export const solutions: Solution[] = [
     ports: ["SIM/KYC", "Assistance", "Mobile money", "Espace B2B"],
     signature: "eta",
     demoSector: "telecoms",
+    detail: {
+      mark: "quand revenir.",
+      places: ["Agences opérateurs", "Identification SIM/KYC", "Mobile money", "SAV"],
+      modules: ["queue-management", "queue-engine", "queue-engine"],
+      phone: { ticket: "T-036", org: "Opérateur Horizon • Agence Centre-ville", service: "SIM/KYC" },
+    },
   },
 ];
 

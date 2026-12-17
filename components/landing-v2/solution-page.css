@@ -38,7 +38,8 @@
     letter-spacing: 0.02em;
   }
 
-  .t2-sp-places li + li::before {
+  /* Le point suit le lieu : au retour à la ligne, il reste en fin de ligne. */
+  .t2-sp-places li:not(:last-child)::after {
     content: "·";
     margin-inline: 10px;
     color: rgba(149, 160, 190, 0.6);
