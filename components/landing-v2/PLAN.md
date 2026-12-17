@@ -264,8 +264,18 @@ Remplace `signature.tsx` (« Les détails qui comptent » / « Ce qui rend TONDE
 - `/solutions/[slug]` pour les 6 secteurs, avec le contenu du doc § 3.
 - `/fonctionnalites/[slug]` pour les 7 modules, avec le doc § 4 et les images.
 - Ressources (selon Q2) : À propos (§ 5.1), Notre histoire (§ 5.2), FAQ (§ 5.3).
-- Réutiliser le shell v2 (`app/v2/layout.tsx`, nav, pied de page, maillage) et la même grammaire visuelle.
-- À découper en sous-tâches au moment de s'y mettre.
+- Réutiliser le shell v2 (`app/(landing)/layout.tsx`, nav, pied de page, maillage) et la même grammaire visuelle.
+- **Design validé par Vital :**
+  - Secteur : en-tête (ligne de fait mono, titre avec un mot surligné, lieux en mono, « Planifier une démo », téléphone avec un ticket du secteur) ; défi qui s'allume mot à mot ; apports en lignes numérotées façon ticket, reliées aux modules ; cartes des modules utilisés ; bloc § 3.7 ; liens vers les autres secteurs.
+  - Module : en-tête (nom, sous-titre) ; capture dans son cadre avec la mise au point animée (écran gris sans image) ; capacités ; secteurs qui l'utilisent ; autres modules ; « Planifier une démo ».
+  - Ressources : page de lecture, `#a-propos` et `#notre-histoire`, renvoi vers la FAQ de la landing.
+- **Sous-tâches** (un commit par sous-tâche) :
+  - **T12a · Shell partagé · [x]** Déplacer `MotionRoot`, `.t2`, `DemoRequestProvider`, maillage, barre de progression, nav, pied de page et `ToTop` de `page.tsx` vers `layout.tsx`. Hors de `/`, les ancres de la nav et du pied de page deviennent `/#…` et la marque pointe vers `/`. Le suivi de la section active ne tourne que sur `/`.
+  - **T12b · Gabarit secteur + prototype Banques & Microfinance · [ ]** Route `solutions/[slug]` (`generateStaticParams`, `dynamicParams = false` pour une vraie 404, `generateMetadata` par secteur). Données à ajouter dans `solutions-data.ts` : liste complète des lieux (§ 3), module lié à chaque apport (à valider). Texte du bloc § 3.7. La modale démo s'ouvre avec le secteur présélectionné (`demoSector`). **Point de validation : Vital relit la page sur localhost.**
+  - **T12c · Les 5 autres secteurs · [ ]** Données seulement, même gabarit. Relire chaque ticket et sa série.
+  - **T12d · Gabarit module + 7 modules · [ ]** Route `fonctionnalites/[slug]`. Le doc § 4 donne deux lignes par module : texte enrichi rédigé à partir de ces lignes, marqué « à valider ». Secteurs liés déduits du lien apport → module de T12b. Captures quand Vital les fournit.
+  - **T12e · Ressources · [ ]** Route `ressources`. Texte rédigé à partir des angles et messages clés des § 5.1 et 5.2, marqué « à valider ».
+  - **T12f · Vérification · [ ]** `tsc`, `next build` (14 pages générées), tous les liens du pied de page et de la nav répondent, mobile, `prefers-reduced-motion`. Mettre à jour `NOTES.md`.
 
 ### T13 · Passe finale · [ ]
 - Relire toute la page pour la cohérence : « Planifier une démo » partout, séries de tickets, noms des modules, ancres de la nav.
