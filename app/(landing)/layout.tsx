@@ -24,8 +24,6 @@ export const metadata: Metadata = {
   title: "TONDE · Zéro cohue. Zéro incertitude. Une gestion de flux en temps réel.",
   description:
     "Pilotez vos guichets, informez vos usagers sur mobile et analysez vos temps de service. Une architecture haute disponibilité pensée pour les réalités du terrain africain.",
-  // Version en cours de validation : pas d'indexation tant qu'elle coexiste avec la landing actuelle.
-  robots: { index: false, follow: false },
 };
 export default function LandingV2Layout({ children }: { children: ReactNode }) {
   return <div className={`${sora.variable} ${plexMono.variable}`}>{children}</div>;

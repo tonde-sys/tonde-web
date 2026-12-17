@@ -13,7 +13,7 @@ import {
 import { Activity, ArrowRight, Armchair, Check, CloudOff, Megaphone, Network, Plus, ShieldCheck } from "lucide-react";
 import { useDemoRequest } from "@/components/landing-v2/demo-modal";
 import { features } from "@/components/landing-v2/features-data";
-import { plans } from "@/components/landing/pricing-section";
+import { plans } from "@/components/landing-v2/plans-data";
 import { sectors } from "@/lib/landing-content";
 import { AppChip, EASE, Kicker, Reveal, SectionTitle, Spine, TondeGlyph } from "@/components/landing-v2/primitives";
 import { Phone, SplashScreen } from "@/components/landing-v2/phone";
