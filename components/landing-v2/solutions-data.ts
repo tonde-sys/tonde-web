@@ -205,6 +205,17 @@ export const solutions: Solution[] = [
 
 export const getSolution = (slug: string) => solutions.find((solution) => solution.slug === slug);
 
+/**
+ * Secteurs qui utilisent un module, déduits du lien apport → module (`detail.modules`),
+ * avec les apports concernés. Suivra les liens tant qu'ils ne sont pas validés.
+ */
+export const solutionsUsing = (moduleSlug: string) =>
+  solutions.flatMap((solution) => {
+    const modules = solution.detail?.modules ?? [];
+    const contributions = solution.contributions.filter((_, index) => modules[index] === moduleSlug);
+    return contributions.length ? [{ solution, contributions }] : [];
+  });
+
 export const otherSector = {
   title: "Vous ne voyez pas votre secteur\u00a0?",
   titleEnd: "Quel que soit votre secteur, nous avons une solution.",

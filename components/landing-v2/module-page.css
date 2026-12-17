@@ -1,0 +1,119 @@
+/* ==========================================================================
+   TONDE · landing v2 · page de détail d'un module (/fonctionnalites/[slug], T12d)
+   Reprend le cadre de capture de la section Fonctionnalités (`features.css`)
+   et les lignes ticket et cartes de la page secteur (`solution-page.css`).
+   ========================================================================== */
+
+@layer components {
+  /* ── En-tête ────────────────────────────────────────────────────────── */
+  .t2-mp-head {
+    position: relative;
+    padding-top: clamp(104px, 15vh, 150px);
+    padding-bottom: clamp(48px, 8vh, 96px);
+  }
+
+  .t2-mp-head-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+  }
+
+  .t2-mp-head .t2-feat-sub {
+    margin-top: 18px;
+  }
+
+  .t2-mp-intro {
+    max-width: 620px;
+    margin: 18px 0 0;
+  }
+
+  /* ── Capture et points du doc ───────────────────────────────────────── */
+  .t2-mp-capture {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+    align-items: center;
+    gap: clamp(32px, 4.5vw, 72px);
+    margin-top: clamp(48px, 7vh, 80px);
+  }
+
+  /* Téléphone et borne sont étroits : le texte prend plus de place. */
+  .t2-mp-capture[data-frame="phone"],
+  .t2-mp-capture[data-frame="kiosk"] {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+
+  .t2-mp-device {
+    --pw: clamp(240px, 22vw, 290px);
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  .t2-mp-device .t2-feat-browser {
+    max-width: 780px;
+  }
+
+  .t2-mp-points {
+    margin-top: 0;
+  }
+
+  /* ── Capacités : titre et texte dans la ligne ticket ────────────────── */
+  .t2-mp-row {
+    grid-template-columns: var(--perf) minmax(0, 1fr);
+  }
+
+  .t2-mp-row-body {
+    padding: 18px 22px;
+  }
+
+  .t2 .t2-mp-row-body h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .t2-sp-row .t2-mp-row-body p {
+    margin-top: 4px;
+    padding: 0;
+  }
+
+  /* ── Secteurs ───────────────────────────────────────────────────────── */
+  .t2-mp-sector b {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .t2-mp-series {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 1px dashed rgba(0, 212, 255, 0.45);
+    border-radius: 8px;
+    color: var(--cyan);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  /* ── Démo ───────────────────────────────────────────────────────────── */
+  .t2-mp-cta .t2-h2 {
+    margin-bottom: 32px;
+  }
+
+  /* ── Responsive ─────────────────────────────────────────────────────── */
+  @media (max-width: 860px) {
+    .t2-mp-capture,
+    .t2-mp-capture[data-frame="phone"],
+    .t2-mp-capture[data-frame="kiosk"] {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+    }
+
+    .t2-mp-device {
+      --pw: min(280px, 70vw);
+    }
+  }
+}

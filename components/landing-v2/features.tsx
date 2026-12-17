@@ -38,7 +38,7 @@ const FIRST_FOCUS_MS = 1200;
 const ZOOM = 1.06;
 
 /** Zone active (0 ou 1), ou null tant que l'animation n'a pas commencé. */
-function useFocus(ref: RefObject<HTMLElement | null>) {
+export function useFocus(ref: RefObject<HTMLElement | null>) {
   const visible = useVisible(ref, "0px 0px -15% 0px");
   const reduced = usePrefersReducedMotion();
   const [active, setActive] = useState<0 | 1 | null>(null);
@@ -63,7 +63,7 @@ function useFocus(ref: RefObject<HTMLElement | null>) {
    Écran : capture (ou écran gris en attendant), zoom et cadre de mise au point
    ──────────────────────────────────────────────────────────────────────── */
 
-function Screen({ feature, active }: { feature: Feature; active: 0 | 1 | null }) {
+export function Screen({ feature, active }: { feature: Feature; active: 0 | 1 | null }) {
   const zone: FeatureZone | null = active === null ? null : feature.zones[active];
   const cx = zone ? (zone.x + zone.w / 2) / 100 : 0.5;
   const cy = zone ? (zone.y + zone.h / 2) / 100 : 0.5;
@@ -131,7 +131,7 @@ function Screen({ feature, active }: { feature: Feature; active: 0 | 1 | null })
    Cadres
    ──────────────────────────────────────────────────────────────────────── */
 
-function Frame({ feature, children }: { feature: Feature; children: ReactNode }) {
+export function Frame({ feature, children }: { feature: Feature; children: ReactNode }) {
   const label = feature.image
     ? `${feature.name} : capture de l'interface`
     : `${feature.name} : emplacement de la capture d'écran, à venir`;

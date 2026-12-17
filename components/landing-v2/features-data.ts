@@ -9,6 +9,20 @@ export type FeatureFrame = "browser" | "phone" | "kiosk";
 /** Zone de l'image, en pourcentage de l'écran du cadre. */
 export type FeatureZone = { x: number; y: number; w: number; h: number };
 
+/** Une capacité détaillée sur la page du module. */
+export type FeatureCapability = { title: string; text: string };
+
+/**
+ * Contenu de la page `/fonctionnalites/[slug]` (T12d). Le doc § 4 ne donne que deux lignes
+ * par module : l'introduction et les capacités sont rédigées à partir de ces lignes.
+ * Texte à valider par Vital.
+ */
+export type FeatureDetail = {
+  /** Phrase d'introduction sous le titre. */
+  intro: string;
+  capabilities: FeatureCapability[];
+};
+
 export type Feature = {
   slug: string;
   /** Nom du module, tel que dans le document. */
@@ -29,6 +43,7 @@ export type Feature = {
    * Tant qu'elle manque, le cadre affiche un écran gris.
    */
   image?: string;
+  detail: FeatureDetail;
 };
 
 export const features: Feature[] = [
@@ -40,6 +55,32 @@ export const features: Feature[] = [
       "Création de files multi-services, règles de priorité, transfert de tickets entre guichets, mise en attente et rappels automatisés.",
       "Gestion fluide des flux physiques et virtuels dans un seul tableau de bord.",
     ],
+    detail: {
+      intro:
+        "Toutes vos files, physiques et virtuelles, réunies dans un seul tableau de bord. Chaque service a sa file, ses règles de priorité et ses rappels.",
+      capabilities: [
+        {
+          title: "Files multi-services",
+          text: "Une file par service, chacune avec ses propres règles. Le client prend le bon ticket dès son arrivée.",
+        },
+        {
+          title: "Règles de priorité",
+          text: "Vous décidez qui passe en priorité\u00a0: rendez-vous, personnes vulnérables, clients VIP. La file s'ordonne d'elle-même.",
+        },
+        {
+          title: "Transfert et mise en attente",
+          text: "L'agent transfère un ticket vers un autre guichet, ou le met en attente pour le rappeler plus tard.",
+        },
+        {
+          title: "Rappels automatisés",
+          text: "Le client est rappelé automatiquement, sans que l'agent ait à le chercher dans la salle.",
+        },
+        {
+          title: "Physique et virtuel, un seul écran",
+          text: "Les tickets pris à la borne, à l'accueil ou sur mobile arrivent dans la même file et se pilotent depuis le même tableau de bord.",
+        },
+      ],
+    },
     frame: "browser",
     zones: [
       { x: 4, y: 8, w: 38, h: 84 },
@@ -54,6 +95,28 @@ export const features: Feature[] = [
       "Enregistrement rapide des visiteurs à l'entrée (motif de visite, hôte concerné, pièce d'identité ou badge si requis).",
       "Notification immédiate de l'agent ou du service concerné et journal de présence sécurisé.",
     ],
+    detail: {
+      intro:
+        "L'accueil sait qui entre, pour qui et pourquoi. Chaque visite est enregistrée, l'hôte est prévenu et la présence est consignée.",
+      capabilities: [
+        {
+          title: "Enregistrement à l'entrée",
+          text: "Le motif de la visite et l'hôte concerné se saisissent en quelques secondes à l'accueil.",
+        },
+        {
+          title: "Identité selon vos règles",
+          text: "Pièce d'identité ou badge, demandés seulement là où votre établissement l'exige.",
+        },
+        {
+          title: "Hôte prévenu",
+          text: "L'agent ou le service concerné reçoit une notification dès que son visiteur est enregistré.",
+        },
+        {
+          title: "Journal de présence sécurisé",
+          text: "Chaque entrée est consignée dans un journal sécurisé\u00a0: vous savez qui est sur place, et depuis quand.",
+        },
+      ],
+    },
     frame: "browser",
     zones: [
       { x: 4, y: 8, w: 46, h: 84 },
@@ -68,6 +131,28 @@ export const features: Feature[] = [
       "Ouverture/fermeture dynamique des guichets, affectation des compétences par agent et suivi de la charge de travail en direct.",
       "Rééquilibrage instantané des équipes dès qu'une file dépasse le seuil d'attente cible.",
     ],
+    detail: {
+      intro:
+        "Vos guichets s'ouvrent et se ferment selon l'affluence, et chaque agent sert les démarches qu'il maîtrise.",
+      capabilities: [
+        {
+          title: "Guichets ouverts à la demande",
+          text: "Un guichet s'ouvre quand l'affluence monte et se ferme quand elle retombe, sans réorganiser tout l'accueil.",
+        },
+        {
+          title: "Compétences par agent",
+          text: "Chaque agent est affecté aux services qu'il maîtrise\u00a0: il ne reçoit que les tickets qu'il sait traiter.",
+        },
+        {
+          title: "Charge de travail en direct",
+          text: "Vous voyez en temps réel ce que traite chaque agent et chaque guichet.",
+        },
+        {
+          title: "Rééquilibrage au seuil",
+          text: "Vous fixez un seuil d'attente cible par file. Dès qu'une file le dépasse, les équipes sont rééquilibrées.",
+        },
+      ],
+    },
     frame: "browser",
     zones: [
       { x: 4, y: 8, w: 92, h: 50 },
@@ -82,6 +167,28 @@ export const features: Feature[] = [
       "Planification de créneaux horaires par service, agence ou praticien avec contrôle de capacité.",
       "Intégration transparente des clients ayant rendez-vous dans la file active le jour J sans friction.",
     ],
+    detail: {
+      intro:
+        "Les rendez-vous se planifient à l'avance et rejoignent la file du jour, sans créer une seconde file à gérer.",
+      capabilities: [
+        {
+          title: "Créneaux par service, agence ou praticien",
+          text: "Chaque service, chaque agence ou chaque praticien publie ses propres créneaux horaires.",
+        },
+        {
+          title: "Contrôle de capacité",
+          text: "Chaque créneau a une capacité fixée\u00a0: on ne réserve pas plus de rendez-vous que l'équipe ne peut en recevoir.",
+        },
+        {
+          title: "Entrée dans la file le jour J",
+          text: "À son arrivée, le client qui a rendez-vous entre dans la file active, sans démarche de plus.",
+        },
+        {
+          title: "Une seule file à piloter",
+          text: "Clients avec et sans rendez-vous sont servis dans la même file, selon vos règles de priorité.",
+        },
+      ],
+    },
     frame: "phone",
     zones: [
       { x: 7, y: 14, w: 86, h: 42 },
@@ -96,6 +203,32 @@ export const features: Feature[] = [
       "Suivi précis des temps d'attente moyens, durées de traitement, taux d'abandon et heures de pointe.",
       "Rapports exportables par agence, par service ou sur l'ensemble d'un réseau multi-sites.",
     ],
+    detail: {
+      intro:
+        "Les chiffres de votre accueil, mesurés en continu\u00a0: temps d'attente, durées de traitement, abandons et heures de pointe.",
+      capabilities: [
+        {
+          title: "Temps d'attente moyens",
+          text: "Combien de temps vos clients attendent, par file, par service et par agence.",
+        },
+        {
+          title: "Durées de traitement",
+          text: "Le temps passé au guichet pour chaque démarche, pour repérer celles qui ralentissent la file.",
+        },
+        {
+          title: "Taux d'abandon",
+          text: "La part des clients qui quittent la file avant d'être servis.",
+        },
+        {
+          title: "Heures de pointe",
+          text: "Les moments où l'affluence monte, pour placer les bons effectifs au bon moment.",
+        },
+        {
+          title: "Rapports exportables",
+          text: "Par agence, par service ou pour tout un réseau multi-sites, à partager avec la direction.",
+        },
+      ],
+    },
     frame: "browser",
     zones: [
       { x: 4, y: 8, w: 92, h: 26 },
@@ -110,6 +243,28 @@ export const features: Feature[] = [
       "Interface tactile intuitive compatible avec les bornes physiques Android et tablettes durcies.",
       "Impression de tickets papier ou génération de QR code pour suivi instantané sur smartphone, avec mode haute résilience locale.",
     ],
+    detail: {
+      intro:
+        "Une borne tactile à l'entrée\u00a0: le client choisit son service et repart avec un ticket papier ou un QR code, même quand le réseau tombe.",
+      capabilities: [
+        {
+          title: "Interface tactile intuitive",
+          text: "De grands boutons et peu d'écrans\u00a0: le client choisit son service sans aide.",
+        },
+        {
+          title: "Bornes Android et tablettes durcies",
+          text: "L'interface fonctionne sur les bornes physiques Android comme sur les tablettes durcies.",
+        },
+        {
+          title: "Ticket papier ou QR code",
+          text: "Le client repart avec un ticket imprimé, ou scanne un QR code pour suivre son tour sur smartphone.",
+        },
+        {
+          title: "Haute résilience locale",
+          text: "Si la connexion est coupée, la borne continue de délivrer des tickets.",
+        },
+      ],
+    },
     frame: "kiosk",
     zones: [
       { x: 8, y: 16, w: 84, h: 50 },
@@ -124,6 +279,28 @@ export const features: Feature[] = [
       "Moteur événementiel basse latence synchronisant instantanément bornes, mobiles, postes agents et écrans TV.",
       "Architecture 100\u00a0% offline-first\u00a0: les opérations continuent localement sans internet et se resynchronisent automatiquement dès le rétablissement du réseau.",
     ],
+    detail: {
+      intro:
+        "Le moteur qui relie tout\u00a0: chaque événement d'une file arrive en temps réel sur les bornes, les mobiles, les postes agents et les écrans TV, avec ou sans internet.",
+      capabilities: [
+        {
+          title: "Moteur événementiel basse latence",
+          text: "Un ticket pris, appelé ou transféré est diffusé à l'instant sur tous les écrans concernés.",
+        },
+        {
+          title: "Tous les terminaux synchronisés",
+          text: "Bornes, mobiles, postes agents et écrans TV affichent le même état de la file, au même moment.",
+        },
+        {
+          title: "100\u00a0% offline-first",
+          text: "Sans internet, les opérations continuent localement\u00a0: on prend et on appelle des tickets comme d'habitude.",
+        },
+        {
+          title: "Resynchronisation automatique",
+          text: "Dès le retour du réseau, tout se resynchronise automatiquement, sans rien ressaisir.",
+        },
+      ],
+    },
     frame: "browser",
     zones: [
       { x: 4, y: 8, w: 56, h: 84 },
@@ -131,3 +308,5 @@ export const features: Feature[] = [
     ],
   },
 ];
+
+export const getFeature = (slug: string) => features.find((feature) => feature.slug === slug);
