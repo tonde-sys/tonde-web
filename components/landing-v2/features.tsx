@@ -1,20 +1,22 @@
 "use client";
 
 /**
- * Fonctionnalités (doc § 4) : les 7 modules, dans le design de l'ancienne
+ * Fonctionnalités (doc § 4) : les modules, dans le design de l'ancienne
  * section Signature (lignes qui alternent texte et visuel, reliées par des traces).
  *
  * Animation « signature » de chaque module : une fois le visuel à l'écran, un
  * cadre cyan fait le point sur la zone de la capture qui illustre le premier
  * point, puis le second ; la capture zoome légèrement vers cette zone et le
  * point correspondant s'allume. Suspendue hors écran, coupée en mouvement réduit.
+ * Analytics montre le tableau de bord direction recréé en code, qui s'anime seul.
  */
 
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { features, type Feature, type FeatureZone } from "@/components/landing-v2/features-data";
+import { AdminScreen } from "@/components/landing-v2/admin-screen";
+import { features, type Feature } from "@/components/landing-v2/features-data";
 import {
   EASE,
   GlowFilter,
@@ -37,85 +39,87 @@ const FIRST_FOCUS_MS = 1200;
 /** Zoom de la capture vers la zone mise en avant. */
 const ZOOM = 1.06;
 
-/** Zone active (0 ou 1), ou null tant que l'animation n'a pas commencé. */
-export function useFocus(ref: RefObject<HTMLElement | null>) {
+/** Zone active (0 ou 1), ou null tant que l'animation n'a pas commencé (ou si `enabled` est faux). */
+export function useFocus(ref: RefObject<HTMLElement | null>, enabled = true) {
   const visible = useVisible(ref, "0px 0px -15% 0px");
   const reduced = usePrefersReducedMotion();
   const [active, setActive] = useState<0 | 1 | null>(null);
+  const running = enabled && !reduced;
 
   useEffect(() => {
-    if (reduced) {
-      setActive(null);
-      return;
-    }
-    if (!visible) return;
+    if (!running || !visible) return;
     const timer = window.setTimeout(
       () => setActive((value) => (value === 0 ? 1 : 0)),
       active === null ? FIRST_FOCUS_MS : FOCUS_MS
     );
     return () => window.clearTimeout(timer);
-  }, [active, visible, reduced]);
+  }, [active, visible, running]);
 
-  return active;
+  return running ? active : null;
 }
 
 /* ────────────────────────────────────────────────────────────────────────
-   Écran : capture (ou écran gris en attendant), zoom et cadre de mise au point
+   Écran : capture (ou écran gris en attendant), zoom et cadre de mise au point.
+   Tout est posé dans le même calque que l'image : les zones sont en % de l'image.
    ──────────────────────────────────────────────────────────────────────── */
 
-export function Screen({ feature, active }: { feature: Feature; active: 0 | 1 | null }) {
-  const zone: FeatureZone | null = active === null ? null : feature.zones[active];
+export function Screen({
+  feature,
+  active,
+  sizes = "(max-width: 860px) 90vw, 620px",
+  eager = false,
+  children,
+}: {
+  feature: Feature;
+  active: 0 | 1 | null;
+  sizes?: string;
+  /** Image visible dès l'arrivée sur la page : chargée tout de suite. */
+  eager?: boolean;
+  /** Calques en plus (tutoriel de la page du module), dans le repère de l'image. */
+  children?: ReactNode;
+}) {
+  const zone = active === null ? null : feature.zones[active];
   const cx = zone ? (zone.x + zone.w / 2) / 100 : 0.5;
   const cy = zone ? (zone.y + zone.h / 2) / 100 : 0.5;
-  const scale = zone ? ZOOM : 1;
+  const image = feature.image;
+  // Dans le téléphone, le zoom ferait passer le haut de la capture sous l'îlot.
+  const zoom = zone && feature.frame !== "phone" ? ZOOM : 1;
 
   return (
-    <>
-      <motion.div
-        className="t2-feat-media"
-        initial={false}
-        animate={{ scale, originX: cx, originY: cy }}
-        transition={{ duration: 1.1, ease: EASE }}
-      >
-        {feature.image ? (
-          <Image
-            src={feature.image}
-            alt=""
-            fill
-            sizes="(max-width: 860px) 90vw, 560px"
-            className="t2-feat-img"
-          />
-        ) : (
-          <div className="t2-feat-placeholder">
-            {/* Emplacements des deux zones, pour situer la mise au point. */}
-            {feature.zones.map((z, index) => (
-              <span
-                key={index}
-                className="t2-feat-slot"
-                style={{ left: `${z.x}%`, top: `${z.y}%`, width: `${z.w}%`, height: `${z.h}%` }}
-              />
-            ))}
-            <span className="t2-feat-placeholder-label">
-              <b>{feature.name}</b>
-              <small>Capture à venir</small>
-            </span>
-          </div>
-        )}
-      </motion.div>
+    <motion.div
+      className="t2-feat-media"
+      data-image={image ? "true" : undefined}
+      style={image ? { aspectRatio: `${image.width} / ${image.height}` } : undefined}
+      initial={false}
+      animate={{ scale: zoom, originX: cx, originY: cy }}
+      transition={{ duration: 1.1, ease: EASE }}
+    >
+      {image ? (
+        <Image src={image.src} alt="" fill sizes={sizes} loading={eager ? "eager" : "lazy"} className="t2-feat-img" />
+      ) : (
+        <div className="t2-feat-placeholder">
+          {/* Emplacements des deux zones, pour situer la mise au point. */}
+          {feature.zones.map((z, index) => (
+            <span
+              key={index}
+              className="t2-feat-slot"
+              style={{ left: `${z.x}%`, top: `${z.y}%`, width: `${z.w}%`, height: `${z.h}%` }}
+            />
+          ))}
+          <span className="t2-feat-placeholder-label">
+            <b>{feature.name}</b>
+            <small>Capture à venir</small>
+          </span>
+        </div>
+      )}
 
-      {/* Cadre de mise au point : suit la zone, à la taille qu'elle a une fois zoomée. */}
+      {/* Cadre de mise au point : le reste de l'écran s'assombrit. */}
       <motion.span
         className="t2-feat-focus"
         initial={false}
         animate={
           zone
-            ? {
-                opacity: 1,
-                left: `${cx * 100 - (zone.w * ZOOM) / 2}%`,
-                top: `${cy * 100 - (zone.h * ZOOM) / 2}%`,
-                width: `${zone.w * ZOOM}%`,
-                height: `${zone.h * ZOOM}%`,
-              }
+            ? { opacity: 1, left: `${zone.x}%`, top: `${zone.y}%`, width: `${zone.w}%`, height: `${zone.h}%` }
             : { opacity: 0 }
         }
         transition={{ duration: 0.9, ease: EASE }}
@@ -123,7 +127,9 @@ export function Screen({ feature, active }: { feature: Feature; active: 0 | 1 | 
       >
         {active !== null && <i>{`0${active + 1}`}</i>}
       </motion.span>
-    </>
+
+      {children}
+    </motion.div>
   );
 }
 
@@ -131,15 +137,31 @@ export function Screen({ feature, active }: { feature: Feature; active: 0 | 1 | 
    Cadres
    ──────────────────────────────────────────────────────────────────────── */
 
-export function Frame({ feature, children }: { feature: Feature; children: ReactNode }) {
+/** Proportions de l'écran : celles de la capture, sinon celles du cadre par défaut. */
+const ratioStyle = (feature: Feature): CSSProperties | undefined =>
+  feature.image ? { aspectRatio: `${feature.image.width} / ${feature.image.height}` } : undefined;
+
+export function Frame({
+  feature,
+  printing = false,
+  children,
+}: {
+  feature: Feature;
+  /** Borne : le ticket papier sort de l'imprimante (étape 2 du tutoriel). */
+  printing?: boolean;
+  children: ReactNode;
+}) {
   const label = feature.image
     ? `${feature.name} : capture de l'interface`
     : `${feature.name} : emplacement de la capture d'écran, à venir`;
+  const withImage = feature.image ? "true" : undefined;
 
   if (feature.frame === "phone") {
     return (
       <Phone label={label} glow={false}>
-        <div className="t2-feat-screen t2-feat-screen--phone">{children}</div>
+        <div className="t2-feat-screen t2-feat-screen--phone" data-image={withImage}>
+          {children}
+        </div>
       </Phone>
     );
   }
@@ -147,14 +169,21 @@ export function Frame({ feature, children }: { feature: Feature; children: React
   if (feature.frame === "kiosk") {
     return (
       <div className="t2-feat-kiosk" role="img" aria-label={label}>
+        {/* Tablette durcie en paysage, sur un pied avec imprimante de tickets */}
         <div className="t2-feat-kiosk-body">
-          <div className="t2-feat-screen t2-feat-screen--kiosk">{children}</div>
-          {/* Fente d'impression : le ticket papier sort de la borne */}
-          <span className="t2-feat-kiosk-slot" aria-hidden="true">
-            <i />
-          </span>
+          <div className="t2-feat-screen t2-feat-screen--kiosk" data-image={withImage} style={ratioStyle(feature)}>
+            {children}
+          </div>
         </div>
-        <span className="t2-feat-kiosk-stand" aria-hidden="true" />
+        <span className="t2-feat-kiosk-neck" aria-hidden="true" />
+        <span className="t2-feat-kiosk-printer" data-printing={printing ? "true" : undefined} aria-hidden="true">
+          <span className="t2-feat-kiosk-slot" />
+          <span className="t2-feat-kiosk-ticket">
+            <b>A-043</b>
+            <small>Agence Centrale</small>
+          </span>
+        </span>
+        <span className="t2-feat-kiosk-foot" aria-hidden="true" />
       </div>
     );
   }
@@ -167,7 +196,19 @@ export function Frame({ feature, children }: { feature: Feature; children: React
         <i />
         <span>TONDE · {feature.name}</span>
       </div>
-      <div className="t2-feat-screen t2-feat-screen--wide">{children}</div>
+      <div className="t2-feat-screen t2-feat-screen--wide" data-image={withImage} style={ratioStyle(feature)}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/** Analytics : le tableau de bord direction de la landing, qui porte sa propre barre de fenêtre. */
+export function AdminFrame() {
+  const reduced = usePrefersReducedMotion();
+  return (
+    <div className="t2-feat-admin">
+      <AdminScreen reduced={reduced} />
     </div>
   );
 }
@@ -186,7 +227,8 @@ function FeatureRow({
   deviceRef: (node: HTMLDivElement | null) => void;
 }) {
   const rowRef = useRef<HTMLDivElement>(null);
-  const active = useFocus(rowRef);
+  const isAdmin = feature.frame === "admin";
+  const active = useFocus(rowRef, !isAdmin);
 
   return (
     <div
@@ -220,9 +262,13 @@ function FeatureRow({
         viewport={{ once: true, margin: "0px 0px -10% 0px" }}
         transition={{ duration: 1.1, ease: EASE }}
       >
-        <Frame feature={feature}>
-          <Screen feature={feature} active={active} />
-        </Frame>
+        {isAdmin ? (
+          <AdminFrame />
+        ) : (
+          <Frame feature={feature}>
+            <Screen feature={feature} active={active} />
+          </Frame>
+        )}
       </motion.div>
     </div>
   );
@@ -232,7 +278,7 @@ function FeatureRow({
    Traces entre les visuels (comme dans l'ancienne Signature)
    ──────────────────────────────────────────────────────────────────────── */
 
-const FRAME_SELECTOR = ".t2-feat-browser, .t2-phone, .t2-feat-kiosk";
+const FRAME_SELECTOR = ".t2-feat-browser, .t2-phone, .t2-feat-kiosk, .t2-feat-admin";
 
 function Connectors({
   container,
@@ -286,6 +332,9 @@ function Connectors({
    Section
    ──────────────────────────────────────────────────────────────────────── */
 
+/** Queue Engine n'apparaît pas ici : l'Écosystème l'explique déjà. */
+const landingFeatures = features.filter((feature) => !feature.hiddenOnLanding);
+
 export function Features() {
   const rowsRef = useRef<HTMLDivElement>(null);
   const deviceRefs = useRef<Array<HTMLDivElement | null>>([]);
@@ -315,7 +364,7 @@ export function Features() {
 
         <div ref={rowsRef} className="t2-feat-rows">
           <Connectors container={rowsRef} devices={deviceRefs} />
-          {features.map((feature, index) => (
+          {landingFeatures.map((feature, index) => (
             <FeatureRow
               key={feature.slug}
               feature={feature}

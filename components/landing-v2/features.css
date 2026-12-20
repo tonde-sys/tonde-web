@@ -150,8 +150,13 @@
   }
 
   .t2-feat-screen--kiosk {
-    aspect-ratio: 9 / 16;
+    aspect-ratio: 16 / 9;
     border-radius: 10px;
+  }
+
+  /* Les captures sont en thème clair : le fond de l'écran suit. */
+  .t2-feat-screen[data-image="true"] {
+    background: #f1f3f8;
   }
 
   /* Dans le téléphone, l'écran du cadre est déjà dimensionné. */
@@ -164,6 +169,13 @@
     position: absolute;
     inset: 0;
     will-change: transform;
+  }
+
+  /* Téléphone : la capture commence sous l'îlot ; le bas, vide, est rogné. */
+  .t2-feat-screen--phone .t2-feat-media[data-image="true"] {
+    top: 6.5%;
+    bottom: auto;
+    height: auto;
   }
 
   .t2-feat-img {
@@ -288,60 +300,111 @@
     text-overflow: ellipsis;
   }
 
-  /* ── Cadre borne (kiosque Android, ticket papier) ──────────────────── */
+  /* ── Cadre borne : tablette durcie en paysage, pied et imprimante ──── */
   .t2-feat-kiosk {
     display: flex;
     flex-direction: column;
     align-items: center;
+    width: 100%;
+    max-width: 560px;
   }
 
   .t2-feat-kiosk-body {
-    width: clamp(200px, 18vw, 240px);
-    padding: 14px 14px 30px;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 12px;
     border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 22px;
+    border-radius: 20px;
     background: linear-gradient(160deg, #2a3147, #0f1420 40%, #0a0e18);
     box-shadow: 0 34px 80px rgba(0, 0, 0, 0.55);
   }
 
-  .t2-feat-kiosk-slot {
+  .t2-feat-kiosk-neck {
+    width: 34px;
+    height: 26px;
+    background: linear-gradient(90deg, #161c2c, #222a3e 50%, #0f1420);
+  }
+
+  /* Imprimante : la fente sur la face avant, le ticket qui en sort. */
+  .t2-feat-kiosk-printer {
     position: relative;
-    display: block;
-    width: 46%;
-    height: 6px;
-    margin: 16px auto 0;
+    display: flex;
+    justify-content: center;
+    width: 42%;
+    height: 38px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px 10px 6px 6px;
+    background: linear-gradient(180deg, #222a3e, #121828);
+  }
+
+  .t2-feat-kiosk-slot {
+    position: absolute;
+    bottom: 9px;
+    z-index: 1;
+    width: 64%;
+    height: 5px;
     border-radius: 3px;
     background: #05070d;
   }
 
-  /* Le ticket papier qui dépasse de la fente */
-  .t2-feat-kiosk-slot i {
+  .t2-feat-kiosk-ticket {
     position: absolute;
-    top: 3px;
-    left: 12%;
-    width: 76%;
-    height: 16px;
-    border-radius: 0 0 3px 3px;
-    background: rgba(230, 234, 247, 0.82);
+    top: calc(100% - 11px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 2px;
+    width: 52%;
+    height: 14px;
+    overflow: hidden;
+    padding-bottom: 6px;
+    border-radius: 0 0 4px 4px;
+    background: #eef1f8;
+    color: #0a0e1a;
+    font-family: var(--font-mono);
+    transition: height 0.9s var(--ease);
   }
 
-  .t2-feat-kiosk-stand {
-    position: relative;
-    width: 38px;
-    height: 64px;
-    background: linear-gradient(90deg, #161c2c, #222a3e 50%, #0f1420);
+  .t2-feat-kiosk-ticket b {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1;
   }
 
-  .t2-feat-kiosk-stand::after {
-    content: "";
-    position: absolute;
-    bottom: -8px;
-    left: 50%;
-    width: 140px;
+  .t2-feat-kiosk-ticket small {
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    opacity: 0.6;
+  }
+
+  /* Au repos, seul le bord du ticket dépasse : le texte n'apparaît qu'à l'impression. */
+  .t2-feat-kiosk-ticket > * {
+    opacity: 0;
+    transition: opacity 0.4s 0.3s;
+  }
+
+  .t2-feat-kiosk-printer[data-printing="true"] .t2-feat-kiosk-ticket {
+    height: 62px;
+  }
+
+  .t2-feat-kiosk-printer[data-printing="true"] .t2-feat-kiosk-ticket > * {
+    opacity: 1;
+  }
+
+  .t2-feat-kiosk-foot {
+    width: 66%;
     height: 10px;
+    margin-top: 2px;
     border-radius: 100px;
     background: #1a2032;
-    transform: translateX(-50%);
+  }
+
+  /* ── Analytics : tableau de bord recréé en code ────────────────────── */
+  .t2-feat-admin {
+    width: 100%;
+    max-width: 620px;
   }
 
   /* ── Petits écrans : texte puis visuel ─────────────────────────────── */
@@ -363,9 +426,7 @@
       --pw: min(280px, 70vw);
     }
 
-    .t2-feat-kiosk-body {
-      width: min(220px, 60vw);
-    }
+
   }
 
   @media (prefers-reduced-motion: reduce) {

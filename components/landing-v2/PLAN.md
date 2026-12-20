@@ -276,7 +276,12 @@ Remplace `signature.tsx` (« Les détails qui comptent » / « Ce qui rend TONDE
   - **T12d · Gabarit module + 7 modules · [x] (texte à valider, captures à venir)** Route `fonctionnalites/[slug]`. Le doc § 4 donne deux lignes par module : texte enrichi rédigé à partir de ces lignes, marqué « à valider ». Secteurs liés déduits du lien apport → module de T12b. Captures quand Vital les fournit.
     - Fait : `module-page.tsx` + `module-page.css`, texte dans `features-data.ts` (`detail` : `intro`, `capabilities`), secteurs par `solutionsUsing` (`solutions-data.ts`). Cadre et mise au point repris de `features.tsx` (`Frame`, `Screen`, `useFocus`), écran gris tant que `image` manque.
     - Workforce n'est relié à aucun apport : le bloc « Secteurs » est masqué sur sa page.
-    - Reste : déposer les captures dans `public/landing-v2/modules/`, remplir `image` et recaler les `zones` de chaque module.
+    - Captures reçues (zip de Vital) pour Visitor Management, Workforce, Bornes physiques et Appointments & Slots, dans `public/landing-v2/modules/`. Zones calées sur chaque image (en % de l'image).
+    - Page module : la capture est jouée comme un tutoriel en deux étapes (doigt ou curseur qui touche l'élément, mise au point, bulle « Étape n / 2 » avec le point du doc, barre d'étapes cliquable). Geste propre : cloche (visiteurs), pastille seuil dépassé puis agent réaffecté (Workforce), ticket papier qui sort de la borne (Bornes).
+    - Analytics : le tableau de bord direction codé (`admin-screen.tsx`) à la place d'une capture, sur la landing et sur sa page.
+    - Bornes : cadre passé en tablette durcie en paysage, sur pied avec imprimante.
+    - Queue Engine retiré de la section Fonctionnalités de la landing (l'Écosystème l'explique) ; sa page reste, liée depuis les secteurs et le pied de page.
+    - Reste : capture de Queue Management (écran gris en attendant).
   - **T12e · Ressources · [ ]** Route `ressources`. Texte rédigé à partir des angles et messages clés des § 5.1 et 5.2, marqué « à valider ».
   - **T12f · Vérification · [ ]** `tsc`, `next build` (14 pages générées), tous les liens du pied de page et de la nav répondent, mobile, `prefers-reduced-motion`. Mettre à jour `NOTES.md`.
 

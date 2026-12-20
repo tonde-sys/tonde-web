@@ -22,7 +22,8 @@ Nouvelle landing, séparée de l'actuelle (`/`). Rien dans `components/landing` 
 
 ## Pages de détail (T12)
 - `/solutions/[slug]` (`solution-page.tsx`) : les 6 secteurs du doc § 3.
-- `/fonctionnalites/[slug]` (`module-page.tsx`) : les 7 modules du doc § 4. En-tête (module n / 7, nom, sous-titre, introduction), capture avec la mise au point de la landing et les deux points du doc, capacités en lignes ticket, secteurs déduits des liens apport → module, autres modules, « Planifier une démo ». Introduction et capacités rédigées à partir du doc : à valider par Vital. Captures à venir.
+- `/fonctionnalites/[slug]` (`module-page.tsx`) : les 7 modules du doc § 4. En-tête (module n / 7, nom, sous-titre, introduction), tutoriel en deux étapes sur la capture (doigt ou curseur, mise au point, bulle, barre d'étapes cliquable ; sous 640 px, le texte passe sous le cadre), capacités en lignes ticket, secteurs déduits des liens apport → module, autres modules, « Planifier une démo ». Analytics montre le tableau de bord codé. Introduction et capacités rédigées à partir du doc : à valider par Vital. Capture de Queue Management à venir.
+- Section Fonctionnalités de la landing : 6 modules (Queue Engine retiré, l'Écosystème l'explique). Captures dans `public/landing-v2/modules/`.
 
 ## Modale « ticket » (`demo-modal.tsx` + `demo-modal.css`)
 - Deux modes : démo (par défaut) et contact (`open({ mode: "contact" })`, bouton « Nous contacter »).

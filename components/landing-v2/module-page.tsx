@@ -1,41 +1,258 @@
 "use client";
 
 /**
- * Page de détail d'un module (`/fonctionnalites/[slug]`, T12d) : en-tête, capture avec la mise
- * au point animée de la landing, capacités, secteurs qui l'utilisent, autres modules, démo.
+ * Page de détail d'un module (`/fonctionnalites/[slug]`, T12d) : en-tête, tutoriel en deux étapes
+ * sur la capture, capacités, secteurs qui l'utilisent, autres modules, démo.
  */
 
-import { useRef } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowRight, CalendarCheck } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, CalendarCheck, MousePointer2 } from "lucide-react";
 import { useDemoRequest } from "@/components/landing-v2/demo-modal";
 import { features, type Feature } from "@/components/landing-v2/features-data";
-import { Frame, Screen, useFocus } from "@/components/landing-v2/features";
-import { EASE, HeroTitle, Kicker, Reveal, SectionTitle } from "@/components/landing-v2/primitives";
+import { AdminFrame, Frame, Screen } from "@/components/landing-v2/features";
+import {
+  EASE,
+  HeroTitle,
+  Kicker,
+  Reveal,
+  SectionTitle,
+  usePrefersReducedMotion,
+  useVisible,
+} from "@/components/landing-v2/primitives";
 import { solutionsUsing } from "@/components/landing-v2/solutions-data";
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
-/** La capture et les deux points du doc § 4 : le point mis au point sur l'image s'allume. */
-function Capture({ feature }: { feature: Feature }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const active = useFocus(ref);
+/* ────────────────────────────────────────────────────────────────────────
+   Tutoriel en deux étapes : le doigt (ou le curseur) va toucher l'élément,
+   l'écran fait le point dessus et une bulle explique l'étape.
+   ──────────────────────────────────────────────────────────────────────── */
+
+/** Durée d'une étape, en millisecondes. */
+const STEP_MS = 6500;
+/** Moment du toucher dans l'étape, en secondes : le doigt a fini son trajet. */
+const TAP_AT = 1.1;
+
+type Step = 0 | 1;
+
+/** Étape courante ; avance seule quand le tutoriel est à l'écran, jamais en mouvement réduit. */
+function useTour(ref: RefObject<HTMLElement | null>) {
+  const visible = useVisible(ref, "0px 0px -10% 0px");
+  const reduced = usePrefersReducedMotion();
+  const [step, setStep] = useState<Step>(0);
+  // Change à chaque clic sur une étape : relance l'étape et sa barre de progression.
+  const [run, setRun] = useState(0);
+  const playing = visible && !reduced;
+
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setTimeout(() => setStep((value) => (value === 0 ? 1 : 0)), STEP_MS);
+    return () => window.clearTimeout(timer);
+  }, [step, run, playing]);
+
+  const go = (next: Step) => {
+    setStep(next);
+    setRun((value) => value + 1);
+  };
+  return { step, run, go, playing, reduced };
+}
+
+/** Vrai à partir de `delay` ms après chaque changement de `key` (tout de suite en mouvement réduit). */
+function useAfter(key: string, delay: number, reduced: boolean) {
+  const [done, setDone] = useState(reduced);
+  useEffect(() => {
+    if (reduced) {
+      setDone(true);
+      return;
+    }
+    setDone(false);
+    const timer = window.setTimeout(() => setDone(true), delay);
+    return () => window.clearTimeout(timer);
+  }, [key, delay, reduced]);
+  return done;
+}
+
+/** Workforce, étape 2 : la file dépasse son seuil, puis un agent est réaffecté. */
+function Rebalance({ feature, runKey, reduced }: { feature: Feature; runKey: string; reduced: boolean }) {
+  const shown = useAfter(runKey, TAP_AT * 1000 + 200, reduced);
+  const solved = useAfter(runKey, TAP_AT * 1000 + 1900, reduced);
+  const zone = feature.zones[1];
+  if (!shown) return null;
   return (
-    <div ref={ref} className="t2-mp-capture" data-frame={feature.frame}>
+    <span
+      className="t2-tour-chip"
+      data-tone={solved ? "good" : "bad"}
+      style={{ left: `${zone.x + zone.w - 1.5}%`, top: `${zone.y + 2.5}%` }}
+    >
+      <i />
+      {solved ? "Agent F → Guichet 02" : "Caisse · seuil dépassé"}
+    </span>
+  );
+}
+
+function TourLayer({
+  feature,
+  step,
+  run,
+  reduced,
+}: {
+  feature: Feature;
+  step: Step;
+  run: number;
+  reduced: boolean;
+}) {
+  const zone = feature.zones[step];
+  const tap = zone.tap ?? { x: zone.x + zone.w / 2, y: zone.y + zone.h / 2 };
+  const runKey = `${step}-${run}`;
+  const touch = feature.frame !== "browser";
+  // La bulle se pose sous la zone s'il reste de la place, sinon au-dessus ;
+  // décalée de sa propre largeur au prorata du centre de la zone pour rester dans l'écran.
+  const center = zone.x + zone.w / 2;
+  const below = zone.y + zone.h <= 62;
+  const bubble = {
+    left: `${center}%`,
+    top: `${below ? zone.y + zone.h + 2 : zone.y - 2}%`,
+    "--bx": `-${center}%`,
+    "--by": below ? "0%" : "-100%",
+  } as CSSProperties;
+  const extra = step === 1 ? feature.extra : undefined;
+
+  return (
+    <>
+      <motion.span
+        className="t2-tour-pointer"
+        data-kind={touch ? "touch" : "cursor"}
+        initial={{ left: "72%", top: "96%" }}
+        animate={{ left: `${tap.x}%`, top: `${tap.y}%` }}
+        transition={reduced ? { duration: 0 } : { duration: 0.9, ease: EASE, delay: 0.2 }}
+        aria-hidden="true"
+      >
+        <motion.span
+          key={runKey}
+          className="t2-tour-press"
+          animate={reduced ? undefined : { scale: [1, 0.78, 1] }}
+          transition={{ duration: 0.35, delay: TAP_AT }}
+        >
+          {touch ? <i /> : <MousePointer2 />}
+        </motion.span>
+      </motion.span>
+
+      {!reduced && (
+        <motion.span
+          key={`ripple-${runKey}`}
+          className="t2-tour-ripple"
+          style={{ left: `${tap.x}%`, top: `${tap.y}%` }}
+          initial={{ scale: 0.2, opacity: 0 }}
+          animate={{ scale: [0.2, 2.4], opacity: [0.85, 0] }}
+          transition={{ duration: 0.8, delay: TAP_AT + 0.05, ease: "easeOut" }}
+          aria-hidden="true"
+        />
+      )}
+
+      {extra?.kind === "bell" && !reduced && (
+        <span className="t2-tour-bell" style={{ left: `${extra.x}%`, top: `${extra.y}%` }} aria-hidden="true">
+          <motion.i
+            key={`bell-${runKey}`}
+            initial={{ scale: 0.6, opacity: 0 }}
+            animate={{ scale: [0.6, 2.2], opacity: [0.9, 0] }}
+            transition={{ duration: 1, delay: TAP_AT + 0.4, repeat: 2, repeatDelay: 0.2 }}
+          />
+        </span>
+      )}
+      {extra?.kind === "rebalance" && <Rebalance key={runKey} feature={feature} runKey={runKey} reduced={reduced} />}
+
+      <span className="t2-tour-bubble-anchor" style={bubble} aria-hidden="true">
+        <AnimatePresence mode="wait">
+          <motion.span
+            key={`bubble-${runKey}`}
+            className="t2-tour-bubble"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, transition: { duration: 0.2 } }}
+            transition={{ duration: 0.45, ease: EASE, delay: reduced ? 0 : TAP_AT + 0.25 }}
+          >
+            <small>Étape {step + 1} / 2</small>
+            {feature.points[step]}
+          </motion.span>
+        </AnimatePresence>
+      </span>
+    </>
+  );
+}
+
+/** La capture du module, jouée comme un tutoriel en deux étapes. */
+function Tour({ feature }: { feature: Feature }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { step, run, go, playing, reduced } = useTour(ref);
+  const printing = useAfter(`${step}-${run}`, TAP_AT * 1000 + 150, reduced) && step === 1 && feature.extra?.kind === "print";
+
+  return (
+    <div ref={ref} className="t2-mp-tour" data-frame={feature.frame}>
       <motion.div
         className="t2-mp-device"
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1.1, ease: EASE, delay: 0.5 }}
       >
-        <Frame feature={feature}>
-          <Screen feature={feature} active={active} />
+        <Frame feature={feature} printing={printing}>
+          <Screen feature={feature} active={step} sizes="(max-width: 860px) 92vw, 900px" eager>
+            <TourLayer feature={feature} step={step} run={run} reduced={reduced} />
+          </Screen>
         </Frame>
+      </motion.div>
+
+      {/* Sur petit écran, le texte de l'étape passe sous le cadre au lieu de la bulle. */}
+      <p className="t2-tour-caption" aria-hidden="true">
+        <span className="t2-tour-step-num">{pad(step + 1)}</span> {feature.points[step]}
+      </p>
+
+      <div className="t2-tour-steps" role="group" aria-label={`Tutoriel ${feature.name}, en deux étapes`}>
+        {feature.points.map((point, index) => (
+          <button
+            key={index}
+            type="button"
+            className="t2-tour-step"
+            aria-pressed={step === index}
+            onClick={() => go(index as Step)}
+          >
+            <span className="t2-tour-step-num" aria-hidden="true">
+              {pad(index + 1)}
+            </span>
+            Étape {index + 1}
+            <span className="sr-only"> : {point}</span>
+            <span className="t2-tour-step-bar" aria-hidden="true">
+              {step === index && (
+                <b
+                  key={`${run}-${playing}`}
+                  data-playing={playing ? "true" : undefined}
+                  style={{ animationDuration: `${STEP_MS}ms` }}
+                />
+              )}
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Analytics : le tableau de bord codé s'anime seul ; les deux points restent à côté. */
+function AdminCapture({ feature }: { feature: Feature }) {
+  return (
+    <div className="t2-mp-capture" data-frame={feature.frame}>
+      <motion.div
+        className="t2-mp-device"
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1.1, ease: EASE, delay: 0.5 }}
+      >
+        <AdminFrame />
       </motion.div>
       <ol className="t2-feat-points t2-mp-points">
         {feature.points.map((point, index) => (
-          <li key={index} data-active={active === index ? "true" : undefined}>
+          <li key={index}>
             <span className="t2-feat-num" aria-hidden="true">{`0${index + 1}`}</span>
             {point}
           </li>
@@ -74,7 +291,7 @@ export function ModulePage({ feature }: { feature: Feature }) {
               <p className="t2-lead t2-mp-intro">{feature.detail.intro}</p>
             </motion.div>
           </div>
-          <Capture feature={feature} />
+          {feature.frame === "admin" ? <AdminCapture feature={feature} /> : <Tour feature={feature} />}
         </div>
       </section>
 
