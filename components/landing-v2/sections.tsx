@@ -18,7 +18,7 @@ import { plans } from "@/components/landing-v2/plans-data";
 import { sectors } from "@/lib/landing-content";
 import { AppChip, EASE, Kicker, Reveal, SectionTitle, Spine, TondeGlyph } from "@/components/landing-v2/primitives";
 import { Phone, SplashScreen } from "@/components/landing-v2/phone";
-import { sectionHref, useIsHome } from "@/components/landing-v2/site-chrome";
+import { useIsHome } from "@/components/landing-v2/site-chrome";
 import { solutions } from "@/components/landing-v2/solutions-data";
 
 /* ────────────────────────────────────────────────────────────────────────
@@ -431,14 +431,11 @@ export function Closing() {
   );
 }
 
-/**
- * Q2 (PLAN.md) : la page /ressources (À propos, Notre histoire, FAQ) arrive en phase 2 (T12).
- * En attendant, seule la FAQ existe, dans la page.
- */
-const RESOURCE_LINKS: Array<{ label: string; href: string } | { label: string; id: string }> = [
+/** Q2 (PLAN.md) : les trois rubriques de la page /ressources. */
+const RESOURCE_LINKS = [
   { label: "À propos", href: "/ressources#a-propos" },
   { label: "Notre histoire", href: "/ressources#notre-histoire" },
-  { label: "FAQ", id: "faq" },
+  { label: "FAQ", href: "/ressources#faq" },
 ];
 
 export function Footer() {
@@ -485,7 +482,7 @@ export function Footer() {
             <ul>
               {RESOURCE_LINKS.map((link) => (
                 <li key={link.label}>
-                  <Link href={"id" in link ? sectionHref(home, link.id) : link.href}>{link.label}</Link>
+                  <Link href={link.href}>{link.label}</Link>
                 </li>
               ))}
             </ul>

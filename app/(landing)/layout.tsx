@@ -9,6 +9,7 @@ import "@/components/landing-v2/solutions.css";
 import "@/components/landing-v2/features.css";
 import "@/components/landing-v2/solution-page.css";
 import "@/components/landing-v2/module-page.css";
+import "@/components/landing-v2/resources-page.css";
 import { DemoRequestProvider } from "@/components/landing-v2/demo-modal";
 import { MeshBackground } from "@/components/landing-v2/mesh-background";
 import { MotionRoot, SpotlightDelegate } from "@/components/landing-v2/primitives";

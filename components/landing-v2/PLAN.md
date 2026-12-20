@@ -56,8 +56,9 @@ Cocher la tâche ici quand elle est faite, puis committer.
 6. Écosystème (`hub.tsx`, puce et 6 cartes), remis juste après les Fonctionnalités à la demande de Vital, `#ecosysteme`
 7. Imaginez (gardé)
 8. Tarifs (gardé), `#tarifs`
-9. FAQ (doc § 5.3), `#faq`
-10. CTA final et pied de page
+9. CTA final et pied de page
+
+La FAQ (doc § 5.3) a quitté la landing pour la page `/ressources` (demande de Vital, T12e).
 
 ## Questions encore ouvertes
 
@@ -268,7 +269,7 @@ Remplace `signature.tsx` (« Les détails qui comptent » / « Ce qui rend TONDE
 - **Design validé par Vital :**
   - Secteur : en-tête (ligne de fait mono, titre avec un mot surligné, lieux en mono, « Planifier une démo », téléphone avec un ticket du secteur) ; défi qui s'allume mot à mot ; apports en lignes numérotées façon ticket, reliées aux modules ; cartes des modules utilisés ; bloc § 3.7 ; liens vers les autres secteurs.
   - Module : en-tête (nom, sous-titre) ; capture dans son cadre avec la mise au point animée (écran gris sans image) ; capacités ; secteurs qui l'utilisent ; autres modules ; « Planifier une démo ».
-  - Ressources : page de lecture, `#a-propos` et `#notre-histoire`, renvoi vers la FAQ de la landing.
+  - Ressources : page de lecture, `#a-propos`, `#notre-histoire` et `#faq` (la FAQ quitte la landing, demande de Vital).
 - **Sous-tâches** (un commit par sous-tâche) :
   - **T12a · Shell partagé · [x]** Déplacer `MotionRoot`, `.t2`, `DemoRequestProvider`, maillage, barre de progression, nav, pied de page et `ToTop` de `page.tsx` vers `layout.tsx`. Hors de `/`, les ancres de la nav et du pied de page deviennent `/#…` et la marque pointe vers `/`. Le suivi de la section active ne tourne que sur `/`.
   - **T12b · Gabarit secteur + prototype Banques & Microfinance · [x] (à relire par Vital)** Route `solutions/[slug]` (`generateStaticParams`, `dynamicParams = false` pour une vraie 404, `generateMetadata` par secteur). Données à ajouter dans `solutions-data.ts` : liste complète des lieux (§ 3), module lié à chaque apport (à valider). Texte du bloc § 3.7. La modale démo s'ouvre avec le secteur présélectionné (`demoSector`). **Point de validation : Vital relit la page sur localhost.**
@@ -282,7 +283,10 @@ Remplace `signature.tsx` (« Les détails qui comptent » / « Ce qui rend TONDE
     - Bornes : cadre passé en tablette durcie en paysage, sur pied avec imprimante.
     - Queue Engine retiré de la section Fonctionnalités de la landing (l'Écosystème l'explique) ; sa page reste, liée depuis les secteurs et le pied de page.
     - Reste : capture de Queue Management (écran gris en attendant).
-  - **T12e · Ressources · [ ]** Route `ressources`. Texte rédigé à partir des angles et messages clés des § 5.1 et 5.2, marqué « à valider ».
+  - **T12e · Ressources · [x] (texte et informations facultatives à valider)** Route `ressources`. Texte rédigé à partir des angles et messages clés des § 5.1 et 5.2, marqué « à valider ».
+    - Fait : `resources-page.tsx` + `resources-page.css`, texte dans `resources-data.ts`. En-tête avec sommaire, À propos (texte, fiche, deux piliers), Notre histoire (fil qui se remplit au défilement, 4 étapes), FAQ déplacée de la landing, appel final.
+    - Informations facultatives, provisoires, à corriger par Vital dans `resources-data.ts` : `companyFacts` (Fondée 2025, Siège Bujumbura, Marchés Burundi · RDC, Plateformes) et les repères `when` de l'histoire (remplaçables par des années). Supprimer une ligne de `companyFacts` la retire de la page.
+    - Nav : « Ressources » pointe vers `/ressources` et reste allumé sur la page. Pied de page : À propos, Notre histoire et FAQ vers les ancres de `/ressources`.
   - **T12f · Vérification · [ ]** `tsc`, `next build` (14 pages générées), tous les liens du pied de page et de la nav répondent, mobile, `prefers-reduced-motion`. Mettre à jour `NOTES.md`.
 
 ### T13 · Passe finale · [ ]

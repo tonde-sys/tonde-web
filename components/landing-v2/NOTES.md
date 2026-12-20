@@ -18,11 +18,12 @@ Nouvelle landing, séparée de l'actuelle (`/`). Rien dans `components/landing` 
 3. Comment ça marche : 5 étapes figées au scroll (ticket par mobile, QR, borne ou SMS ; suivi mobile et écrans TV ; appel au guichet ; service ; Analytics). Téléphone synchronisé, qui cède sa place au tableau de bord (`AdminScreen`) à la 5e étape
 4. Fonctionnalités (`features.tsx`) : les 7 modules du doc § 4, lignes alternées texte / visuel reliées par des traces. Captures dans un cadre navigateur, téléphone ou borne (écran gris en attendant), mise au point animée sur deux zones de la capture
 5. Écosystème : puce centrale reliée à 6 cartes
-6. Imaginez, Tarifs, FAQ, CTA final
+6. Imaginez, Tarifs, CTA final (la FAQ est sur `/ressources`)
 
 ## Pages de détail (T12)
 - `/solutions/[slug]` (`solution-page.tsx`) : les 6 secteurs du doc § 3.
 - `/fonctionnalites/[slug]` (`module-page.tsx`) : les 7 modules du doc § 4. En-tête (module n / 7, nom, sous-titre, introduction), tutoriel en deux étapes sur la capture (doigt ou curseur, mise au point, bulle, barre d'étapes cliquable ; sous 640 px, le texte passe sous le cadre), capacités en lignes ticket, secteurs déduits des liens apport → module, autres modules, « Planifier une démo ». Analytics montre le tableau de bord codé. Introduction et capacités rédigées à partir du doc : à valider par Vital. Capture de Queue Management à venir.
+- `/ressources` (`resources-page.tsx`) : À propos, Notre histoire (fil qui se remplit au défilement), FAQ, appel final. Textes et informations facultatives dans `resources-data.ts`, à valider par Vital.
 - Section Fonctionnalités de la landing : 6 modules (Queue Engine retiré, l'Écosystème l'explique). Captures dans `public/landing-v2/modules/`.
 
 ## Modale « ticket » (`demo-modal.tsx` + `demo-modal.css`)

@@ -1,7 +1,7 @@
 import { Features } from "@/components/landing-v2/features";
 import { Hero } from "@/components/landing-v2/hero";
 import { Hub } from "@/components/landing-v2/hub";
-import { Closing, Faq, Imagine, Pricing } from "@/components/landing-v2/sections";
+import { Closing, Imagine, Pricing } from "@/components/landing-v2/sections";
 import { Solutions } from "@/components/landing-v2/solutions";
 import { Statement } from "@/components/landing-v2/statement";
 import { Steps } from "@/components/landing-v2/steps";
@@ -20,7 +20,7 @@ export default function LandingV2() {
       <Hub />
       <Imagine />
       <Pricing />
-      <Faq />
+      {/* La FAQ est sur /ressources (demande de Vital). */}
       <Closing />
     </>
   );
