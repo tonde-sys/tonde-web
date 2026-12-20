@@ -261,7 +261,7 @@ Remplace `signature.tsx` (« Les détails qui comptent » / « Ce qui rend TONDE
   - Contact.
 - **CTA final :** « Planifier une démo » et « Nous contacter ».
 
-### T12 · Pages de détail (phase suivante, hors landing) · [ ]
+### T12 · Pages de détail (phase suivante, hors landing) · [x]
 - `/solutions/[slug]` pour les 6 secteurs, avec le contenu du doc § 3.
 - `/fonctionnalites/[slug]` pour les 7 modules, avec le doc § 4 et les images.
 - Ressources (selon Q2) : À propos (§ 5.1), Notre histoire (§ 5.2), FAQ (§ 5.3).
@@ -287,7 +287,9 @@ Remplace `signature.tsx` (« Les détails qui comptent » / « Ce qui rend TONDE
     - Fait : `resources-page.tsx` + `resources-page.css`, texte dans `resources-data.ts`. En-tête avec sommaire, À propos (texte, fiche, deux piliers), Notre histoire (fil qui se remplit au défilement, 4 étapes), FAQ déplacée de la landing, appel final.
     - Informations facultatives, provisoires, à corriger par Vital dans `resources-data.ts` : `companyFacts` (Fondée 2025, Siège Bujumbura, Marchés Burundi · RDC, Plateformes) et les repères `when` de l'histoire (remplaçables par des années). Supprimer une ligne de `companyFacts` la retire de la page.
     - Nav : « Ressources » pointe vers `/ressources` et reste allumé sur la page. Pied de page : À propos, Notre histoire et FAQ vers les ancres de `/ressources`.
-  - **T12f · Vérification · [ ]** `tsc`, `next build` (14 pages générées), tous les liens du pied de page et de la nav répondent, mobile, `prefers-reduced-motion`. Mettre à jour `NOTES.md`.
+  - **T12f · Vérification · [x]** `tsc`, `next build` (14 pages générées), tous les liens du pied de page et de la nav répondent, mobile, `prefers-reduced-motion`. Mettre à jour `NOTES.md`.
+    - Fait : `tsc` et `next build` passent. 15 pages vitrine générées (accueil, 6 secteurs, 7 modules, `/ressources`). Sur `next start` : les 14 liens de la nav et du pied de page répondent 200, les ancres existent, un slug inconnu répond 404. Pas de débordement à 412 px. Mouvement réduit : le tutoriel n'avance plus seul, le fil de l'histoire est plein. Console propre.
+    - Titre « Appointments & Slots » : correct dans le navigateur. Le « &amp; » vu plus tôt venait de l'affichage des sorties de commande, pas du site.
 
 ### T13 · Passe finale · [ ]
 - Relire toute la page pour la cohérence : « Planifier une démo » partout, séries de tickets, noms des modules, ancres de la nav.
