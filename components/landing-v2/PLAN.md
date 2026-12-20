@@ -56,8 +56,9 @@ Cocher la tâche ici quand elle est faite, puis committer.
 6. Écosystème (`hub.tsx`, puce et 6 cartes), remis juste après les Fonctionnalités à la demande de Vital, `#ecosysteme`
 7. Imaginez (gardé)
 8. Tarifs (gardé), `#tarifs`
-9. FAQ (doc § 5.3), `#faq`
-10. CTA final et pied de page
+9. CTA final et pied de page
+
+La FAQ (doc § 5.3) a quitté la landing pour la page `/ressources` (demande de Vital, T12e).
 
 ## Questions encore ouvertes
 
@@ -260,12 +261,35 @@ Remplace `signature.tsx` (« Les détails qui comptent » / « Ce qui rend TONDE
   - Contact.
 - **CTA final :** « Planifier une démo » et « Nous contacter ».
 
-### T12 · Pages de détail (phase suivante, hors landing) · [ ]
+### T12 · Pages de détail (phase suivante, hors landing) · [x]
 - `/solutions/[slug]` pour les 6 secteurs, avec le contenu du doc § 3.
 - `/fonctionnalites/[slug]` pour les 7 modules, avec le doc § 4 et les images.
 - Ressources (selon Q2) : À propos (§ 5.1), Notre histoire (§ 5.2), FAQ (§ 5.3).
-- Réutiliser le shell v2 (`app/v2/layout.tsx`, nav, pied de page, maillage) et la même grammaire visuelle.
-- À découper en sous-tâches au moment de s'y mettre.
+- Réutiliser le shell v2 (`app/(landing)/layout.tsx`, nav, pied de page, maillage) et la même grammaire visuelle.
+- **Design validé par Vital :**
+  - Secteur : en-tête (ligne de fait mono, titre avec un mot surligné, lieux en mono, « Planifier une démo », téléphone avec un ticket du secteur) ; défi qui s'allume mot à mot ; apports en lignes numérotées façon ticket, reliées aux modules ; cartes des modules utilisés ; bloc § 3.7 ; liens vers les autres secteurs.
+  - Module : en-tête (nom, sous-titre) ; capture dans son cadre avec la mise au point animée (écran gris sans image) ; capacités ; secteurs qui l'utilisent ; autres modules ; « Planifier une démo ».
+  - Ressources : page de lecture, `#a-propos`, `#notre-histoire` et `#faq` (la FAQ quitte la landing, demande de Vital).
+- **Sous-tâches** (un commit par sous-tâche) :
+  - **T12a · Shell partagé · [x]** Déplacer `MotionRoot`, `.t2`, `DemoRequestProvider`, maillage, barre de progression, nav, pied de page et `ToTop` de `page.tsx` vers `layout.tsx`. Hors de `/`, les ancres de la nav et du pied de page deviennent `/#…` et la marque pointe vers `/`. Le suivi de la section active ne tourne que sur `/`.
+  - **T12b · Gabarit secteur + prototype Banques & Microfinance · [x] (à relire par Vital)** Route `solutions/[slug]` (`generateStaticParams`, `dynamicParams = false` pour une vraie 404, `generateMetadata` par secteur). Données à ajouter dans `solutions-data.ts` : liste complète des lieux (§ 3), module lié à chaque apport (à valider). Texte du bloc § 3.7. La modale démo s'ouvre avec le secteur présélectionné (`demoSector`). **Point de validation : Vital relit la page sur localhost.**
+  - **T12c · Les 5 autres secteurs · [x] (liens apport → module à valider)** Données seulement, même gabarit. Relire chaque ticket et sa série. Workforce n'est relié à aucun apport pour l'instant.
+  - **T12d · Gabarit module + 7 modules · [x] (texte à valider, captures à venir)** Route `fonctionnalites/[slug]`. Le doc § 4 donne deux lignes par module : texte enrichi rédigé à partir de ces lignes, marqué « à valider ». Secteurs liés déduits du lien apport → module de T12b. Captures quand Vital les fournit.
+    - Fait : `module-page.tsx` + `module-page.css`, texte dans `features-data.ts` (`detail` : `intro`, `capabilities`), secteurs par `solutionsUsing` (`solutions-data.ts`). Cadre et mise au point repris de `features.tsx` (`Frame`, `Screen`, `useFocus`), écran gris tant que `image` manque.
+    - Workforce n'est relié à aucun apport : le bloc « Secteurs » est masqué sur sa page.
+    - Captures reçues (zip de Vital) pour Visitor Management, Workforce, Bornes physiques et Appointments & Slots, dans `public/landing-v2/modules/`. Zones calées sur chaque image (en % de l'image).
+    - Page module : la capture est jouée comme un tutoriel en deux étapes (doigt ou curseur qui touche l'élément, mise au point, bulle « Étape n / 2 » avec le point du doc, barre d'étapes cliquable). Geste propre : cloche (visiteurs), pastille seuil dépassé puis agent réaffecté (Workforce), ticket papier qui sort de la borne (Bornes).
+    - Analytics : le tableau de bord direction codé (`admin-screen.tsx`) à la place d'une capture, sur la landing et sur sa page.
+    - Bornes : cadre passé en tablette durcie en paysage, sur pied avec imprimante.
+    - Queue Engine retiré de la section Fonctionnalités de la landing (l'Écosystème l'explique) ; sa page reste, liée depuis les secteurs et le pied de page.
+    - Reste : capture de Queue Management (écran gris en attendant).
+  - **T12e · Ressources · [x] (texte et informations facultatives à valider)** Route `ressources`. Texte rédigé à partir des angles et messages clés des § 5.1 et 5.2, marqué « à valider ».
+    - Fait : `resources-page.tsx` + `resources-page.css`, texte dans `resources-data.ts`. En-tête avec sommaire, À propos (texte, fiche, deux piliers), Notre histoire (fil qui se remplit au défilement, 4 étapes), FAQ déplacée de la landing, appel final.
+    - Informations facultatives, provisoires, à corriger par Vital dans `resources-data.ts` : `companyFacts` (Fondée 2025, Siège Bujumbura, Marchés Burundi · RDC, Plateformes) et les repères `when` de l'histoire (remplaçables par des années). Supprimer une ligne de `companyFacts` la retire de la page.
+    - Nav : « Ressources » pointe vers `/ressources` et reste allumé sur la page. Pied de page : À propos, Notre histoire et FAQ vers les ancres de `/ressources`.
+  - **T12f · Vérification · [x]** `tsc`, `next build` (14 pages générées), tous les liens du pied de page et de la nav répondent, mobile, `prefers-reduced-motion`. Mettre à jour `NOTES.md`.
+    - Fait : `tsc` et `next build` passent. 15 pages vitrine générées (accueil, 6 secteurs, 7 modules, `/ressources`). Sur `next start` : les 14 liens de la nav et du pied de page répondent 200, les ancres existent, un slug inconnu répond 404. Pas de débordement à 412 px. Mouvement réduit : le tutoriel n'avance plus seul, le fil de l'histoire est plein. Console propre.
+    - Titre « Appointments & Slots » : correct dans le navigateur. Le « &amp; » vu plus tôt venait de l'affichage des sorties de commande, pas du site.
 
 ### T13 · Passe finale · [ ]
 - Relire toute la page pour la cohérence : « Planifier une démo » partout, séries de tickets, noms des modules, ancres de la nav.

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
+import Link from "next/link";
 import {
   AnimatePresence,
   animate,
@@ -17,6 +18,7 @@ import { plans } from "@/components/landing-v2/plans-data";
 import { sectors } from "@/lib/landing-content";
 import { AppChip, EASE, Kicker, Reveal, SectionTitle, Spine, TondeGlyph } from "@/components/landing-v2/primitives";
 import { Phone, SplashScreen } from "@/components/landing-v2/phone";
+import { useIsHome } from "@/components/landing-v2/site-chrome";
 import { solutions } from "@/components/landing-v2/solutions-data";
 
 /* ────────────────────────────────────────────────────────────────────────
@@ -429,30 +431,28 @@ export function Closing() {
   );
 }
 
-/**
- * Q2 (PLAN.md) : la page /ressources (À propos, Notre histoire, FAQ) arrive en phase 2 (T12).
- * En attendant, seule la FAQ existe, dans la page.
- */
+/** Q2 (PLAN.md) : les trois rubriques de la page /ressources. */
 const RESOURCE_LINKS = [
   { label: "À propos", href: "/ressources#a-propos" },
   { label: "Notre histoire", href: "/ressources#notre-histoire" },
-  { label: "FAQ", href: "#faq" },
+  { label: "FAQ", href: "/ressources#faq" },
 ];
 
 export function Footer() {
   const { open: openDemo } = useDemoRequest();
+  const home = useIsHome();
   const year = new Date().getFullYear();
   return (
     <footer className="t2-footer">
       <div className="t2-container">
         <div className="t2-footer-grid">
           <div>
-            <a href="#top" className="t2-brand">
+            <Link href={home ? "#top" : "/"} className="t2-brand">
               <span className="t2-chip t2-chip--xs" aria-hidden="true">
                 <TondeGlyph strokeWidth={9} />
               </span>
               TONDE
-            </a>
+            </Link>
             <p className="mt-4 max-w-xs text-[14px] leading-relaxed text-(--muted)">
               Transformer l&apos;attente en dignité, pour les institutions qui accueillent du public.
             </p>
@@ -462,7 +462,7 @@ export function Footer() {
             <ul>
               {solutions.map((solution) => (
                 <li key={solution.slug}>
-                  <a href={`/solutions/${solution.slug}`}>{solution.short}</a>
+                  <Link href={`/solutions/${solution.slug}`}>{solution.short}</Link>
                 </li>
               ))}
             </ul>
@@ -472,7 +472,7 @@ export function Footer() {
             <ul>
               {features.map((feature) => (
                 <li key={feature.slug}>
-                  <a href={`/fonctionnalites/${feature.slug}`}>{feature.name}</a>
+                  <Link href={`/fonctionnalites/${feature.slug}`}>{feature.name}</Link>
                 </li>
               ))}
             </ul>
@@ -481,8 +481,8 @@ export function Footer() {
             <h4>Ressources</h4>
             <ul>
               {RESOURCE_LINKS.map((link) => (
-                <li key={link.href}>
-                  <a href={link.href}>{link.label}</a>
+                <li key={link.label}>
+                  <Link href={link.href}>{link.label}</Link>
                 </li>
               ))}
             </ul>

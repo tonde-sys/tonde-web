@@ -1,17 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { ArrowRight, ArrowUp, Menu, X } from "lucide-react";
 import { useDemoRequest } from "@/components/landing-v2/demo-modal";
 import { AppChip, EASE } from "@/components/landing-v2/primitives";
 
-export const NAV_LINKS = [
+/** Une section de la page d'accueil (`id`) ou une page à part (`href`). */
+type NavLink = { label: string; id: string; href?: string };
+
+export const NAV_LINKS: NavLink[] = [
   { id: "solutions", label: "Solutions" },
   { id: "fonctionnalites", label: "Fonctionnalités" },
   { id: "tarifs", label: "Tarifs" },
-  // Q2 (PLAN.md) : en attendant la page /ressources, le lien pointe vers la FAQ.
-  { id: "faq", label: "Ressources" },
+  // Q2 (PLAN.md) : page /ressources (À propos, Notre histoire, FAQ).
+  { id: "ressources", label: "Ressources", href: "/ressources" },
 ];
 
 function useActiveSection(ids: string[]) {
@@ -39,13 +44,29 @@ function useActiveSection(ids: string[]) {
   return active;
 }
 
-const LINK_IDS = NAV_LINKS.map((link) => link.id);
+const LINK_IDS = NAV_LINKS.filter((link) => !link.href).map((link) => link.id);
+/** Hors de `/`, il n'y a aucune section à suivre. */
+const NO_IDS: string[] = [];
+const MotionLink = motion.create(Link);
+
+/** Le shell est partagé : les ancres de la page d'accueil deviennent `/#…` sur les autres pages. */
+export function useIsHome() {
+  return usePathname() === "/";
+}
+
+export const sectionHref = (home: boolean, id: string) => (home ? `#${id}` : `/#${id}`);
+
+const linkHref = (home: boolean, link: NavLink) => link.href ?? sectionHref(home, link.id);
 
 export function Navigation() {
   const { open: openDemo } = useDemoRequest();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const active = useActiveSection(LINK_IDS);
+  const pathname = usePathname();
+  const home = pathname === "/";
+  const section = useActiveSection(home ? LINK_IDS : NO_IDS);
+  // Sur une page à part (Ressources), son lien reste allumé.
+  const active = NAV_LINKS.find((link) => link.href && pathname.startsWith(link.href))?.id ?? section;
   const burgerRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
 
@@ -76,18 +97,29 @@ export function Navigation() {
     <>
       <header className="t2-nav" data-scrolled={scrolled || menuOpen}>
         <div className="t2-nav-inner">
-          <a href="#top" className="t2-brand" aria-label="TONDE, retour en haut de page">
-            <AppChip size="xs" />
-            <span>TONDE</span>
-          </a>
+          {home ? (
+            <a href="#top" className="t2-brand" aria-label="TONDE, retour en haut de page">
+              <AppChip size="xs" />
+              <span>TONDE</span>
+            </a>
+          ) : (
+            <Link href="/" className="t2-brand" aria-label="TONDE, retour à l'accueil">
+              <AppChip size="xs" />
+              <span>TONDE</span>
+            </Link>
+          )}
 
           <nav aria-label="Sections de la page">
             <ul className="t2-nav-links">
               {NAV_LINKS.map((link) => (
                 <li key={link.id}>
-                  <a href={`#${link.id}`} className="t2-nav-link" aria-current={active === link.id ? "true" : undefined}>
+                  <Link
+                    href={linkHref(home, link)}
+                    className="t2-nav-link"
+                    aria-current={active === link.id ? "true" : undefined}
+                  >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -136,10 +168,10 @@ export function Navigation() {
           >
             <nav aria-label="Sections de la page">
               {NAV_LINKS.map((link, index) => (
-                <motion.a
+                <MotionLink
                   key={link.id}
                   ref={index === 0 ? firstLinkRef : undefined}
-                  href={`#${link.id}`}
+                  href={linkHref(home, link)}
                   className="t2-menu-link"
                   onClick={() => setMenuOpen(false)}
                   initial={{ opacity: 0, y: 16 }}
@@ -148,7 +180,7 @@ export function Navigation() {
                 >
                   {link.label}
                   <ArrowRight aria-hidden="true" />
-                </motion.a>
+                </MotionLink>
               ))}
             </nav>
             <div className="mt-auto flex w-full flex-col gap-3">
