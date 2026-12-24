@@ -26,6 +26,7 @@ export interface BookingQuery {
   date?: string;
   service_id?: string;
   status?: BookingStatus | "all";
+  origin?: string;
 }
 
 export interface RdvStats {
@@ -60,6 +61,7 @@ export async function listBookings(
   if (query.date) params.set("date", query.date);
   if (query.service_id) params.set("service_id", query.service_id);
   if (query.status && query.status !== "all") params.set("status", query.status);
+  if (query.origin && query.origin !== "all") params.set("origin", query.origin);
   const qs = params.toString();
   const result = await tondeApi<Booking[]>(
     `/organizations/${orgId}/branches/${branchId}/bookings${qs ? `?${qs}` : ""}`,
@@ -70,15 +72,32 @@ export async function listBookings(
   return { ok: true, bookings: unwrapped.data };
 }
 
+export interface StaffBookingInput {
+  customer_name: string;
+  customer_phone?: string;
+  customer_email?: string;
+  notes?: string;
+  service_id?: string;
+  client_action_id?: string;
+  user_id?: string | null;
+  origin?: string;
+}
+
 export async function createBooking(
   orgId: string,
   branchId: string,
   slotId: string,
-  payload: { customer_name: string; customer_phone?: string; customer_email?: string; notes?: string },
+  payload: StaffBookingInput,
 ): Promise<{ ok: true; booking: Booking } | { ok: false; message: string }> {
+  const idempotencyKey = payload.client_action_id;
   const result = await tondeApi<Booking>(
     `/organizations/${orgId}/branches/${branchId}/slots/${slotId}/bookings`,
-    { method: "POST", body: payload, token: sessionToken() },
+    {
+      method: "POST",
+      body: payload,
+      token: sessionToken(),
+      extraHeaders: idempotencyKey ? { "Idempotency-Key": idempotencyKey } : undefined,
+    },
   );
   const unwrapped = unwrap<Booking>(result);
   if (!unwrapped.ok) return unwrapped;

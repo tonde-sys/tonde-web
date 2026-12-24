@@ -3,15 +3,16 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import {
   CalendarClock, Plus, Sparkles, Pencil, Trash2, CalendarDays,
-  Clock, Users, CheckCircle2, XCircle, Filter, Search, Loader2,
+  Clock, Users, CheckCircle2, XCircle, Filter, Search, Loader2, ShieldCheck,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useTondeStore } from '@/store/tonde-store';
 import {
   listSlots, createSlot, generateSlots, updateSlot, deleteSlot,
-  type SlotQuery, type AvailabilityRow,
 } from '@/lib/slot-api';
 import type { Slot, SlotStatus, SlotCreatePayload, SlotGeneratePayload } from '@/types/tonde';
+import { resolveRdvContext, type BranchServiceOption } from '@/lib/rdv-context';
+import { SlotRulesPanel } from '@/components/slots/slot-rules-panel';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // TYPES & CONST
@@ -85,8 +86,8 @@ function buildMockSlots(): Slot[] {
 // HELPERS
 // ─────────────────────────────────────────────────────────────────────────────
 
-function serviceName(slot: Slot): string {
-  return SERVICES.find((s) => s.id === slot.service_id)?.name ?? 'Service';
+function serviceName(slot: Slot, options: BranchServiceOption[] = SERVICES): string {
+  return slot.service_name || options.find((s) => s.id === slot.service_id)?.name || 'Service';
 }
 
 function StatCard({
@@ -119,12 +120,13 @@ function StatCard({
 // ─────────────────────────────────────────────────────────────────────────────
 
 function GenerateDialog({
-  open, onClose, onSubmit, busy,
+  open, onClose, onSubmit, busy, services,
 }: {
   open: boolean;
   onClose: () => void;
   onSubmit: (payload: SlotGeneratePayload) => void;
   busy: boolean;
+  services: BranchServiceOption[];
 }) {
   const [serviceId, setServiceId] = useState(SERVICES[0].id);
   const [date, setDate] = useState(todayISO());
@@ -132,6 +134,14 @@ function GenerateDialog({
   const [end, setEnd] = useState('17:00');
   const [step, setStep] = useState('30');
   const [capacity, setCapacity] = useState('1');
+  const [resourceId, setResourceId] = useState('');
+
+  useEffect(() => {
+    if (open) {
+      setServiceId((prev) => (services.some((s) => s.id === prev) ? prev : services[0]?.id ?? ''));
+      setResourceId('');
+    }
+  }, [open, services]);
 
   return (
     <AnimatePresence>
@@ -165,7 +175,7 @@ function GenerateDialog({
               <label className="block">
                 <span className="app-label mb-1.5 block">Service</span>
                 <select value={serviceId} onChange={(e) => setServiceId(e.target.value)} className="app-input w-full">
-                  {SERVICES.map((s) => (
+                  {services.map((s) => (
                     <option key={s.id} value={s.id}>{s.name}</option>
                   ))}
                 </select>
@@ -194,6 +204,10 @@ function GenerateDialog({
                 <span className="app-label mb-1.5 block">Capacité</span>
                 <input type="number" min="1" value={capacity} onChange={(e) => setCapacity(e.target.value)} className="app-input w-full" />
               </label>
+              <label className="col-span-2 block">
+                <span className="app-label mb-1.5 block">Ressource / professionnel (facultatif, T1)</span>
+                <input type="text" value={resourceId} onChange={(e) => setResourceId(e.target.value)} placeholder="Laisser vide pour un créneau collectif" className="app-input w-full" />
+              </label>
             </div>
 
             <div className="mt-6 flex items-center justify-end gap-2">
@@ -204,6 +218,7 @@ function GenerateDialog({
                 onClick={() => onSubmit({
                   service_id: serviceId, date, start_time: start, end_time: end,
                   step_minutes: Number(step), capacity: Number(capacity),
+                  resource_id: resourceId.trim() || null,
                 })}
                 className="app-btn app-btn-primary"
               >
@@ -223,19 +238,21 @@ function GenerateDialog({
 // ─────────────────────────────────────────────────────────────────────────────
 
 function SlotFormDialog({
-  open, onClose, onSubmit, busy, initial,
+  open, onClose, onSubmit, busy, initial, services,
 }: {
   open: boolean;
   onClose: () => void;
   onSubmit: (payload: SlotCreatePayload) => void;
   busy: boolean;
   initial?: Slot | null;
+  services: BranchServiceOption[];
 }) {
   const [serviceId, setServiceId] = useState(SERVICES[0].id);
   const [date, setDate] = useState(todayISO());
   const [start, setStart] = useState('09:00');
   const [end, setEnd] = useState('09:30');
   const [capacity, setCapacity] = useState('1');
+  const [resourceId, setResourceId] = useState('');
 
   useEffect(() => {
     if (open) {
@@ -245,15 +262,17 @@ function SlotFormDialog({
         setStart(initial.start_time);
         setEnd(initial.end_time);
         setCapacity(String(initial.capacity));
+        setResourceId(initial.resource_id ?? '');
       } else {
-        setServiceId(SERVICES[0].id);
+        setServiceId(services[0]?.id ?? SERVICES[0].id);
         setDate(todayISO());
         setStart('09:00');
         setEnd('09:30');
         setCapacity('1');
+        setResourceId('');
       }
     }
-  }, [open, initial]);
+  }, [open, initial, services]);
 
   return (
     <AnimatePresence>
@@ -289,7 +308,7 @@ function SlotFormDialog({
               <label className="block">
                 <span className="app-label mb-1.5 block">Service</span>
                 <select value={serviceId} onChange={(e) => setServiceId(e.target.value)} className="app-input w-full">
-                  {SERVICES.map((s) => (
+                  {services.map((s) => (
                     <option key={s.id} value={s.id}>{s.name}</option>
                   ))}
                 </select>
@@ -310,6 +329,10 @@ function SlotFormDialog({
                 <span className="app-label mb-1.5 block">Capacité</span>
                 <input type="number" min="1" value={capacity} onChange={(e) => setCapacity(e.target.value)} className="app-input w-full" />
               </label>
+              <label className="col-span-2 block">
+                <span className="app-label mb-1.5 block">Ressource / professionnel (facultatif, T1)</span>
+                <input type="text" value={resourceId} onChange={(e) => setResourceId(e.target.value)} placeholder="Identifiant ressource (optionnel)" className="app-input w-full" />
+              </label>
             </div>
 
             <div className="mt-6 flex items-center justify-end gap-2">
@@ -319,6 +342,7 @@ function SlotFormDialog({
                 disabled={busy}
                 onClick={() => onSubmit({
                   service_id: serviceId, date, start_time: start, end_time: end, capacity: Number(capacity),
+                  resource_id: resourceId.trim() || null,
                 })}
                 className="app-btn app-btn-primary"
               >
@@ -338,13 +362,14 @@ function SlotFormDialog({
 // ─────────────────────────────────────────────────────────────────────────────
 
 function DeleteDialog({
-  open, onClose, onConfirm, busy, slot,
+  open, onClose, onConfirm, busy, slot, services,
 }: {
   open: boolean;
   onClose: () => void;
   onConfirm: () => void;
   busy: boolean;
   slot: Slot | null;
+  services: BranchServiceOption[];
 }) {
   return (
     <AnimatePresence>
@@ -372,7 +397,7 @@ function DeleteDialog({
                 <h2 className="font-editorial text-[16px] font-bold text-brand-soil">Supprimer le créneau</h2>
                 <p className="mt-1 text-[12px] leading-relaxed text-brand-soil/55">
                   {slot && (
-                    <>Le créneau <span className="font-semibold text-brand-soil/80">{serviceName(slot)}</span>
+                    <>Le créneau <span className="font-semibold text-brand-soil/80">{serviceName(slot, services)}</span>
                       du <span className="font-semibold text-brand-soil/80">{slot.date}</span>
                       ({slot.start_time}–{slot.end_time}) sera définitivement retiré.</>
                   )}
@@ -419,9 +444,15 @@ function StatusBadge({ status }: { status: SlotStatus }) {
 
 export default function SlotsPage() {
   const { organization, activeBranch } = useTondeStore();
+  const [viewTab, setViewTab] = useState<'slots' | 'rules'>('slots');
   const [slots, setSlots] = useState<Slot[]>(() => buildMockSlots());
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useState<{ ok: boolean; msg: string } | null>(null);
+  const [rdvCtx, setRdvCtx] = useState<{
+    connected: boolean; orgId: string; branchId: string; branchName: string; services: BranchServiceOption[];
+  }>({
+    connected: false, orgId: organization.id, branchId: activeBranch.id, branchName: activeBranch.name, services: SERVICES,
+  });
 
   // Filtres
   const [search, setSearch] = useState('');
@@ -444,18 +475,37 @@ export default function SlotsPage() {
 
   const showToast = useCallback((ok: boolean, msg: string) => setToast({ ok, msg }), []);
 
+  useEffect(() => {
+    let cancelled = false;
+    resolveRdvContext(organization.id, activeBranch.id, activeBranch.name).then((ctx) => {
+      if (cancelled) return;
+      setRdvCtx({
+        connected: ctx.connected,
+        orgId: ctx.orgId,
+        branchId: ctx.branchId,
+        branchName: ctx.branchName,
+        services: ctx.connected && ctx.services.length > 0 ? ctx.services : SERVICES,
+      });
+    });
+    return () => { cancelled = true; };
+  }, [organization.id, activeBranch.id, activeBranch.name]);
+
+  const apiOrgId = rdvCtx.orgId;
+  const apiBranchId = rdvCtx.branchId;
+  const serviceOptions = rdvCtx.services;
+
   const filtered = useMemo(() => {
     return slots.filter((s) => {
       if (statusFilter !== 'all' && s.status !== statusFilter) return false;
       if (serviceFilter !== 'all' && s.service_id !== serviceFilter) return false;
       if (search) {
         const q = search.toLowerCase();
-        const hay = `${serviceName(s)} ${s.date} ${s.start_time}-${s.end_time}`.toLowerCase();
+        const hay = `${serviceName(s, serviceOptions)} ${s.date} ${s.start_time}-${s.end_time}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
-  }, [slots, statusFilter, serviceFilter, search]);
+  }, [slots, statusFilter, serviceFilter, search, serviceOptions]);
 
   const stats = useMemo(() => {
     return {
@@ -468,23 +518,26 @@ export default function SlotsPage() {
 
   const refresh = useCallback(async () => {
     setLoading(true);
-    const res = await listSlots(organization.id, activeBranch.id, {});
-    if (res.ok && res.slots.length > 0) {
+    const res = await listSlots(apiOrgId, apiBranchId, {});
+    if (res.ok && (rdvCtx.connected || res.slots.length > 0)) {
       setSlots(res.slots);
     }
     setLoading(false);
-  }, [organization.id, activeBranch.id]);
+  }, [apiOrgId, apiBranchId, rdvCtx.connected]);
 
-  // Première charge : on tente l'API, sinon on garde les mock.
   useEffect(() => { refresh(); }, [refresh]);
 
   const handleGenerate = async (payload: SlotGeneratePayload) => {
     setBusy(true);
-    const res = await generateSlots(organization.id, activeBranch.id, payload);
+    const res = await generateSlots(apiOrgId, apiBranchId, payload);
     if (res.ok) {
-      setSlots((prev) => [...res.slots, ...prev]);
-      showToast(true, `${res.slots.length} créneaux générés`);
+      await refresh();
+      showToast(true, res.slots.length === 0
+        ? 'Aucun créneau généré : date couverte par une règle de fermeture/férié'
+        : `${res.slots.length} créneaux générés`);
       setGenOpen(false);
+    } else if (rdvCtx.connected) {
+      showToast(false, res.message || 'Génération refusée par le serveur');
     } else {
       // Démo : génération locale si le backend est absent.
       const local: Slot[] = [];
@@ -523,8 +576,9 @@ export default function SlotsPage() {
   const handleCreateOrUpdate = async (payload: SlotCreatePayload) => {
     setBusy(true);
     if (editSlot) {
-      const res = await updateSlot(organization.id, activeBranch.id, editSlot.id, {
+      const res = await updateSlot(apiOrgId, apiBranchId, editSlot.id, {
         start_time: payload.start_time, end_time: payload.end_time, capacity: payload.capacity,
+        resource_id: payload.resource_id,
       });
       if (res.ok) {
         setSlots((prev) => prev.map((s) => (s.id === editSlot.id ? res.slot : s)));
@@ -532,20 +586,22 @@ export default function SlotsPage() {
         setFormOpen(false);
         setEditSlot(null);
       } else {
-        showToast(false, 'Échec modification');
+        showToast(false, res.message || 'Échec modification');
       }
     } else {
-      const res = await createSlot(organization.id, activeBranch.id, payload);
+      const res = await createSlot(apiOrgId, apiBranchId, payload);
       if (res.ok) {
-        setSlots((prev) => [res.slot, ...prev]);
+        await refresh();
         showToast(true, 'Créneau créé');
         setFormOpen(false);
+      } else if (rdvCtx.connected) {
+        showToast(false, res.message || 'Création refusée par le serveur');
       } else {
-        // Démo : création locale.
+        // Démo : création locale uniquement hors connexion au backend.
         const local: Slot = {
           id: `slot-${Date.now()}`,
-          org_id: organization.id,
-          branch_id: activeBranch.id,
+          org_id: apiOrgId,
+          branch_id: apiBranchId,
           service_id: payload.service_id,
           date: payload.date,
           start_time: payload.start_time,
@@ -554,11 +610,12 @@ export default function SlotsPage() {
           capacity: payload.capacity ?? 1,
           booked_count: 0,
           is_active: true,
+          resource_id: payload.resource_id ?? null,
           created_at: new Date().toISOString(),
           updated_at: new Date().toISOString(),
         };
         setSlots((prev) => [local, ...prev]);
-        showToast(true, 'Créneau créé');
+        showToast(true, 'Créneau créé (démo local)');
         setFormOpen(false);
       }
     }
@@ -568,15 +625,13 @@ export default function SlotsPage() {
   const handleDelete = async () => {
     if (!deleteSlotTarget) return;
     setBusy(true);
-    const res = await deleteSlot(organization.id, activeBranch.id, deleteSlotTarget.id);
-    if (res.ok) {
+    const res = await deleteSlot(apiOrgId, apiBranchId, deleteSlotTarget.id);
+    if (res.ok || !rdvCtx.connected) {
       setSlots((prev) => prev.filter((s) => s.id !== deleteSlotTarget.id));
-      showToast(true, 'Créneau supprimé');
+      showToast(true, rdvCtx.connected ? 'Créneau supprimé / fermé' : 'Créneau supprimé (démo local)');
       setDeleteSlotTarget(null);
     } else {
-      setSlots((prev) => prev.filter((s) => s.id !== deleteSlotTarget.id));
-      showToast(true, 'Créneau supprimé');
-      setDeleteSlotTarget(null);
+      showToast(false, res.message || 'Suppression refusée (réservations actives ?)');
     }
     setBusy(false);
   };
@@ -597,31 +652,70 @@ export default function SlotsPage() {
           <div>
             <h1 className="font-editorial text-[26px] font-bold leading-tight text-brand-soil">Gestion des créneaux</h1>
             <p className="text-[13px] text-brand-soil/50">
-              Créneaux horaires — {activeBranch.name}
+              Créneaux horaires — {rdvCtx.branchName}
+              <span className="ml-2 text-[11px] font-medium" style={{ color: rdvCtx.connected ? '#059669' : '#64708a' }}>
+                {rdvCtx.connected ? '• Serveur connecté' : '• Mode démo'}
+              </span>
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={refresh}
-            disabled={loading}
-            className="app-btn app-btn-outline"
-          >
-            {loading ? <Loader2 size={13} className="animate-spin" /> : <CalendarDays size={13} />}
-            Actualiser
-          </button>
-          <button type="button" onClick={() => setGenOpen(true)} className="app-btn app-btn-accent">
-            <Sparkles size={13} />
-            Générer
-          </button>
-          <button type="button" onClick={() => { setEditSlot(null); setFormOpen(true); }} className="app-btn app-btn-primary">
-            <Plus size={13} />
-            Nouveau
-          </button>
-        </div>
+        {viewTab === 'slots' && (
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={refresh}
+              disabled={loading}
+              className="app-btn app-btn-outline"
+            >
+              {loading ? <Loader2 size={13} className="animate-spin" /> : <CalendarDays size={13} />}
+              Actualiser
+            </button>
+            <button type="button" onClick={() => setGenOpen(true)} className="app-btn app-btn-accent">
+              <Sparkles size={13} />
+              Générer
+            </button>
+            <button type="button" onClick={() => { setEditSlot(null); setFormOpen(true); }} className="app-btn app-btn-primary">
+              <Plus size={13} />
+              Nouveau
+            </button>
+          </div>
+        )}
       </motion.div>
 
+      {/* ─ Sous-onglets matérialisés / règles (T3) ─ */}
+      <div className="mb-5 inline-flex rounded-xl bg-brand-forest/6 p-1">
+        <button
+          type="button"
+          onClick={() => setViewTab('slots')}
+          className={`flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-[12px] font-semibold transition-all ${
+            viewTab === 'slots' ? 'bg-white text-brand-soil shadow-sm' : 'text-brand-soil/55'
+          }`}
+        >
+          <CalendarClock size={13} /> Créneaux matérialisés
+        </button>
+        <button
+          type="button"
+          onClick={() => setViewTab('rules')}
+          className={`flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-[12px] font-semibold transition-all ${
+            viewTab === 'rules' ? 'bg-white text-brand-soil shadow-sm' : 'text-brand-soil/55'
+          }`}
+        >
+          <ShieldCheck size={13} /> Règles &amp; exceptions (T3)
+        </button>
+      </div>
+
+      {viewTab === 'rules' && (
+        <SlotRulesPanel
+          orgId={apiOrgId}
+          branchId={apiBranchId}
+          branchName={rdvCtx.branchName}
+          services={serviceOptions}
+          connected={rdvCtx.connected}
+          showToast={showToast}
+        />
+      )}
+
+      {viewTab === 'slots' && (<>
       {/* ─ Stats ─ */}
       <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <StatCard icon={CalendarClock} label="Total" value={stats.total} tone="rgba(108,71,255,0.10)" index={0} />
@@ -657,7 +751,7 @@ export default function SlotsPage() {
           className="app-input w-auto"
         >
           <option value="all">Tous les services</option>
-          {SERVICES.map((s) => (
+          {serviceOptions.map((s) => (
             <option key={s.id} value={s.id}>{s.name}</option>
           ))}
         </select>
@@ -703,7 +797,12 @@ export default function SlotsPage() {
                     transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
                   >
                     <td className="app-num text-[13px] font-medium text-brand-soil/80">{slot.date}</td>
-                    <td className="text-[13px] text-brand-soil/80">{serviceName(slot)}</td>
+                    <td className="text-[13px] text-brand-soil/80">
+                      {serviceName(slot, serviceOptions)}
+                      {slot.resource_id && (
+                        <span className="block text-[10px] text-brand-soil/45">Ressource : {slot.resource_id}</span>
+                      )}
+                    </td>
                     <td className="app-num text-[13px] text-brand-soil/70">{slot.start_time} – {slot.end_time}</td>
                     <td className="app-num text-[13px] text-brand-soil/70">
                       {slot.booked_count}/{slot.capacity}
@@ -743,6 +842,7 @@ export default function SlotsPage() {
           </table>
         </div>
       </motion.div>
+      </>)}
 
       {/* ─ Toast ─ */}
       <AnimatePresence>
@@ -764,13 +864,14 @@ export default function SlotsPage() {
         )}
       </AnimatePresence>
 
-      <GenerateDialog open={genOpen} onClose={() => setGenOpen(false)} onSubmit={handleGenerate} busy={busy} />
+      <GenerateDialog open={genOpen} onClose={() => setGenOpen(false)} onSubmit={handleGenerate} busy={busy} services={serviceOptions} />
       <SlotFormDialog
         open={formOpen}
         onClose={() => { setFormOpen(false); setEditSlot(null); }}
         onSubmit={handleCreateOrUpdate}
         busy={busy}
         initial={editSlot}
+        services={serviceOptions}
       />
       <DeleteDialog
         open={deleteSlotTarget !== null}
@@ -778,6 +879,7 @@ export default function SlotsPage() {
         onConfirm={handleDelete}
         busy={busy}
         slot={deleteSlotTarget}
+        services={serviceOptions}
       />
     </div>
   );
