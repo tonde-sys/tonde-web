@@ -121,6 +121,10 @@ export interface Slot {
   capacity: number;
   booked_count: number;
   is_active: boolean;
+  published?: boolean;
+  resource_id?: string | null;
+  service_name?: string | null;
+  available?: boolean;
   created_at: string;
   updated_at: string;
 }
@@ -131,6 +135,7 @@ export interface SlotCreatePayload {
   start_time: string;
   end_time: string;
   capacity?: number;
+  resource_id?: string | null;
 }
 
 export interface SlotUpdatePayload {
@@ -139,6 +144,7 @@ export interface SlotUpdatePayload {
   is_active?: boolean;
   start_time?: string;
   end_time?: string;
+  resource_id?: string | null;
 }
 
 export interface SlotGeneratePayload {
@@ -148,6 +154,7 @@ export interface SlotGeneratePayload {
   end_time: string;
   step_minutes: number;
   capacity?: number;
+  resource_id?: string | null;
 }
 
 export interface Booking {
@@ -163,6 +170,50 @@ export interface Booking {
   customer_email: string | null;
   status: BookingStatus;
   notes: string | null;
+  origin?: string;
+  reference_code?: string | null;
+  service_name?: string | null;
+  start_time?: string | null;
+  end_time?: string | null;
+  expires_at?: string | null;
   created_at: string;
   updated_at: string;
 }
+
+// Tâche 3 — règles de génération (fériés, fermetures, horaires spéciaux, absences)
+export type SlotRuleType = "holiday" | "closure" | "special_hours" | "absence";
+
+export interface SlotRule {
+  id: string;
+  org_id: string;
+  branch_id: string;
+  service_id: string | null;
+  resource_id: string | null;
+  rule_type: SlotRuleType;
+  start_date: string;
+  end_date: string;
+  weekdays: number[] | null;
+  start_time: string | null;
+  end_time: string | null;
+  label: string | null;
+  is_active: boolean;
+  created_by?: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface SlotRuleCreatePayload {
+  rule_type: SlotRuleType;
+  start_date: string;
+  end_date?: string | null;
+  weekdays?: number[] | null;
+  start_time?: string | null;
+  end_time?: string | null;
+  service_id?: string | null;
+  resource_id?: string | null;
+  label?: string | null;
+}
+
+export type SlotRuleUpdatePayload = Partial<SlotRuleCreatePayload> & {
+  is_active?: boolean;
+};
