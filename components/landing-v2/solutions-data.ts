@@ -6,6 +6,24 @@
 /** Animation « signature » de la scène, tirée de l'apport principal du secteur. */
 export type SolutionSignature = "plate" | "offline" | "slot" | "journey" | "stamp" | "eta";
 
+/**
+ * Contenu de la page `/solutions/[slug]` (T12). Absent tant que la page du secteur n'existe pas :
+ * seuls les secteurs qui en ont un sont générés.
+ */
+export type SolutionDetail = {
+  /** Fin du `hook`, surlignée dans le titre de la page. */
+  mark: string;
+  /** Lieux du secteur, tels que dans la parenthèse du doc § 3. */
+  places: string[];
+  /**
+   * Module (slug de `features-data.ts`) lié à chaque apport, dans l'ordre de `contributions`.
+   * Liens proposés, à valider par Vital.
+   */
+  modules: string[];
+  /** Ticket affiché dans le téléphone de l'en-tête. */
+  phone: { ticket: string; org: string; service: string };
+};
+
 export type Solution = {
   slug: string;
   /** Série des tickets : l'initiale du secteur. */
@@ -29,6 +47,7 @@ export type Solution = {
   signature: SolutionSignature;
   /** Valeur du champ secteur de la modale démo (`lib/demo-request`, `sectorOptions`). */
   demoSector: string;
+  detail?: SolutionDetail;
 };
 
 export const solutions: Solution[] = [
@@ -50,6 +69,12 @@ export const solutions: Solution[] = [
     ports: ["Essence", "Gasoil", "Flottes"],
     signature: "plate",
     demoSector: "autre",
+    detail: {
+      mark: "plus de bouchon devant la station.",
+      places: ["Stations de carburant", "Concessions", "Ateliers mécaniques", "Centres de contrôle technique", "Pièces détachées"],
+      modules: ["bornes-physiques", "queue-management", "visitor-management"],
+      phone: { ticket: "A-031", org: "Station Horizon • Centre-ville", service: "Essence" },
+    },
   },
   {
     slug: "banques-microfinance",
@@ -69,6 +94,12 @@ export const solutions: Solution[] = [
     ports: ["Caisse", "Crédit", "Service client"],
     signature: "offline",
     demoSector: "banques",
+    detail: {
+      mark: "la file continue.",
+      places: ["Agences bancaires", "IMF", "Caisses", "Transferts"],
+      modules: ["queue-management", "appointments-slots", "queue-engine"],
+      phone: { ticket: "B-042", org: "Banque Horizon • Agence Centre-ville", service: "Caisse" },
+    },
   },
   {
     slug: "education",
@@ -88,6 +119,12 @@ export const solutions: Solution[] = [
     ports: ["Scolarité", "Comptabilité", "Secrétariat"],
     signature: "slot",
     demoSector: "universites",
+    detail: {
+      mark: "passe à son heure.",
+      places: ["Universités", "Instituts supérieurs", "Scolarité", "Examens"],
+      modules: ["appointments-slots", "queue-engine", "analytics"],
+      phone: { ticket: "E-024", org: "Université Horizon • Campus central", service: "Scolarité" },
+    },
   },
   {
     slug: "hopitaux-cliniques",
@@ -107,6 +144,12 @@ export const solutions: Solution[] = [
     ports: ["Accueil", "Consultation", "Labo", "Pharmacie"],
     signature: "journey",
     demoSector: "sante",
+    detail: {
+      mark: "tout le parcours patient.",
+      places: ["Consultations", "Triage", "Laboratoire", "Imagerie", "Pharmacie"],
+      modules: ["queue-management", "queue-engine", "queue-engine"],
+      phone: { ticket: "H-017", org: "Clinique Horizon • Site principal", service: "Consultation" },
+    },
   },
   {
     slug: "secteur-public",
@@ -126,6 +169,12 @@ export const solutions: Solution[] = [
     ports: ["État civil", "Passeports", "Impôts"],
     signature: "stamp",
     demoSector: "administrations",
+    detail: {
+      mark: "chaque ordre traçable.",
+      places: ["Administrations", "Mairies", "Impôts", "États civils", "Guichets citoyens"],
+      modules: ["queue-management", "queue-engine", "analytics"],
+      phone: { ticket: "P-058", org: "Mairie Horizon • Guichet citoyen", service: "État civil" },
+    },
   },
   {
     slug: "telecom",
@@ -145,8 +194,27 @@ export const solutions: Solution[] = [
     ports: ["SIM/KYC", "Assistance", "Mobile money", "Espace B2B"],
     signature: "eta",
     demoSector: "telecoms",
+    detail: {
+      mark: "quand revenir.",
+      places: ["Agences opérateurs", "Identification SIM/KYC", "Mobile money", "SAV"],
+      modules: ["queue-management", "queue-engine", "queue-engine"],
+      phone: { ticket: "T-036", org: "Opérateur Horizon • Agence Centre-ville", service: "SIM/KYC" },
+    },
   },
 ];
+
+export const getSolution = (slug: string) => solutions.find((solution) => solution.slug === slug);
+
+/**
+ * Secteurs qui utilisent un module, déduits du lien apport → module (`detail.modules`),
+ * avec les apports concernés. Suivra les liens tant qu'ils ne sont pas validés.
+ */
+export const solutionsUsing = (moduleSlug: string) =>
+  solutions.flatMap((solution) => {
+    const modules = solution.detail?.modules ?? [];
+    const contributions = solution.contributions.filter((_, index) => modules[index] === moduleSlug);
+    return contributions.length ? [{ solution, contributions }] : [];
+  });
 
 export const otherSector = {
   title: "Vous ne voyez pas votre secteur\u00a0?",

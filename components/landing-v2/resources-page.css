@@ -1,0 +1,230 @@
+/* ==========================================================================
+   TONDE · landing v2 · page Ressources (/ressources, T12e)
+   Page de lecture : sommaire en mono, fiche façon talon de ticket, fil de
+   l'histoire qui se remplit au défilement, FAQ reprise de la landing.
+   ========================================================================== */
+
+@layer components {
+  /* Les ancres passent sous la navigation fixe. */
+  .t2 #a-propos,
+  .t2 #notre-histoire,
+  .t2 #faq {
+    scroll-margin-top: 40px;
+  }
+
+  /* ── En-tête et sommaire ────────────────────────────────────────────── */
+  .t2-res-head {
+    position: relative;
+    padding-top: clamp(104px, 15vh, 150px);
+    padding-bottom: clamp(32px, 6vh, 64px);
+  }
+
+  .t2-res-lead {
+    max-width: 600px;
+    margin: 22px 0 32px;
+  }
+
+  .t2-res-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .t2-res-toc a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 16px 9px 12px;
+    border: 1px solid rgba(230, 234, 247, 0.12);
+    border-radius: 999px;
+    color: var(--muted-2);
+    font-size: 13.5px;
+    transition:
+      border-color 0.25s,
+      color 0.25s;
+  }
+
+  .t2-res-toc a span {
+    color: var(--cyan);
+    font-family: var(--font-mono);
+    font-weight: 500;
+  }
+
+  .t2-res-toc a:hover {
+    border-color: rgba(230, 234, 247, 0.4);
+    color: var(--text);
+  }
+
+  /* ── À propos ───────────────────────────────────────────────────────── */
+  .t2-res-about {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+    align-items: start;
+    gap: clamp(32px, 5vw, 80px);
+  }
+
+  .t2-res-about .t2-h2 {
+    margin-bottom: 26px;
+  }
+
+  .t2-res-para {
+    max-width: 640px;
+    margin: 0 0 16px;
+  }
+
+  /* Fiche : talon de ticket, lignes séparées par des pointillés. */
+  .t2-res-facts {
+    padding: 22px 24px;
+    border: 1px solid rgba(230, 234, 247, 0.1);
+    border-radius: 12px;
+    background: rgba(13, 18, 34, 0.9);
+  }
+
+  .t2-res-facts dl {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+  }
+
+  .t2-res-facts dl > div {
+    display: grid;
+    gap: 2px;
+    padding-bottom: 14px;
+    border-bottom: 2px dashed rgba(230, 234, 247, 0.08);
+  }
+
+  .t2-res-facts dl > div:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .t2-res-facts dt {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .t2-res-facts dd {
+    margin: 0;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 14px;
+  }
+
+  .t2-res-pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 16px;
+    margin: clamp(40px, 6vh, 64px) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .t2-res-pillars li,
+  .t2-res-pillars li > div {
+    height: 100%;
+  }
+
+  .t2-res-pillar {
+    padding: 24px;
+    border: 1px solid rgba(230, 234, 247, 0.1);
+    border-radius: 14px;
+    background: rgba(13, 18, 34, 0.9);
+  }
+
+  .t2-res-pillar > span {
+    color: var(--cyan);
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+
+  .t2 .t2-res-pillar h3 {
+    margin: 10px 0 8px;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .t2-res-pillar p {
+    margin: 0;
+    color: var(--muted-2);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── Notre histoire : fil qui se remplit ────────────────────────────── */
+  .t2-res-timeline {
+    position: relative;
+    display: grid;
+    gap: clamp(36px, 6vh, 56px);
+    margin: 0;
+    padding: 0 0 0 44px;
+    list-style: none;
+  }
+
+  .t2-res-rail {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 9px;
+    width: 2px;
+    background: rgba(230, 234, 247, 0.1);
+  }
+
+  .t2-res-rail i {
+    position: absolute;
+    inset: 0;
+    background: var(--cyan);
+    box-shadow: 0 0 12px rgba(0, 212, 255, 0.5);
+    transform-origin: top;
+  }
+
+  .t2-res-step {
+    position: relative;
+  }
+
+  .t2-res-dot {
+    position: absolute;
+    top: 3px;
+    left: -40px;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--cyan);
+    border-radius: 50%;
+    background: var(--cyan);
+  }
+
+  .t2-res-step small {
+    color: var(--cyan);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .t2 .t2-res-step h3 {
+    margin: 8px 0 8px;
+    font-size: clamp(19px, 1.8vw, 24px);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .t2-res-step p {
+    max-width: 640px;
+    margin: 0;
+    color: var(--muted-2);
+    font-size: 15.5px;
+    line-height: 1.65;
+  }
+
+  /* ── Responsive ─────────────────────────────────────────────────────── */
+  @media (max-width: 860px) {
+    .t2-res-about {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 
 /**
  * Maillage TONDE : une sphère en fil de fer (parallèles + méridiens), déformée
@@ -19,6 +20,8 @@ import { useEffect, useRef } from "react";
  */
 
 const DROP_EVENT = "t2:drop";
+/** Changement de page : le maillage relit les sections `data-orb` de la nouvelle page. */
+const ROUTE_EVENT = "t2:route";
 
 /** Fait tomber une goutte sur le maillage, au point (clientX, clientY) de l'écran. */
 export function requestDrop(clientX: number, clientY: number) {
@@ -313,6 +316,7 @@ function parseOrb(value: string | undefined): Orb | null {
 
 export function MeshBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -646,6 +650,16 @@ export function MeshBackground() {
       }
     };
 
+    // Le maillage vit dans le layout : après un changement de page, ses sections ne sont plus dans le DOM.
+    let routeTimer = 0;
+    const onRoute = () => {
+      window.clearTimeout(routeTimer);
+      routeTimer = window.setTimeout(() => {
+        collectSections();
+        pickTarget();
+      }, 120);
+    };
+
     const onContextLost = (event: Event) => {
       event.preventDefault();
       cancelAnimationFrame(raf);
@@ -665,6 +679,7 @@ export function MeshBackground() {
 
     window.addEventListener("resize", onResize);
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener(ROUTE_EVENT, onRoute);
     canvas.addEventListener("webglcontextlost", onContextLost);
 
     if (reduceMotion) {
@@ -683,8 +698,10 @@ export function MeshBackground() {
     return () => {
       cancelAnimationFrame(raf);
       window.clearTimeout(recollect);
+      window.clearTimeout(routeTimer);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener(ROUTE_EVENT, onRoute);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointerup", onPointerUp);
@@ -700,6 +717,11 @@ export function MeshBackground() {
       gl.deleteProgram(ringProgram);
     };
   }, []);
+
+  // Déclaré après l'effet principal : l'écouteur existe déjà quand l'événement part.
+  useEffect(() => {
+    window.dispatchEvent(new Event(ROUTE_EVENT));
+  }, [pathname]);
 
   return (
     <>

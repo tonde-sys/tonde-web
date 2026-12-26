@@ -487,7 +487,20 @@ export function TicketQr({ scanning = false }: { scanning?: boolean }) {
   );
 }
 
-export function LiveTicketScreen({ theme = "dark", scanning = false }: { theme?: AppTheme; scanning?: boolean }) {
+/** Le ticket de la page d'accueil (A-042, banque) par défaut ; les pages secteur donnent le leur. */
+export function LiveTicketScreen({
+  theme = "dark",
+  scanning = false,
+  ticket = "A-042",
+  org = "Banque Horizon • Agence Centre-ville",
+  service = "Dépôts et retraits",
+}: {
+  theme?: AppTheme;
+  scanning?: boolean;
+  ticket?: string;
+  org?: string;
+  service?: string;
+}) {
   return (
     <div className={cx("t2-app", theme === "light" && "t2-app--light")}>
       <span className="t2-live-band" />
@@ -502,7 +515,7 @@ export function LiveTicketScreen({ theme = "dark", scanning = false }: { theme?:
       <span className="t2-live-title">Votre ticket</span>
       <div className="t2-live-ticket">
         <div className="t2-live-num">
-          <b>A-042</b>
+          <b>{ticket}</b>
           <motion.span
             className="t2-live-status"
             initial={{ scale: 0.6, opacity: 0 }}
@@ -519,8 +532,8 @@ export function LiveTicketScreen({ theme = "dark", scanning = false }: { theme?:
               <Landmark />
             </span>
             <span>
-              <b>Banque Horizon • Agence Centre-ville</b>
-              <small>Dépôts et retraits</small>
+              <b>{org}</b>
+              <small>{service}</small>
             </span>
           </div>
           <div className="t2-live-time">
