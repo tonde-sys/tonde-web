@@ -13,11 +13,16 @@ export type ApiResult<T> =
 
 export async function tondeApi<T>(
   path: string,
-  init: { method?: string; body?: unknown; token?: string | null } = {},
+  init: { method?: string; body?: unknown; token?: string | null; extraHeaders?: Record<string, string> } = {},
 ): Promise<ApiResult<T>> {
   const { apiUrl } = getTondeEnv();
   const headers = new Headers({ "Content-Type": "application/json" });
   if (init.token) headers.set("Authorization", `Bearer ${init.token}`);
+  if (init.extraHeaders) {
+    for (const [key, value] of Object.entries(init.extraHeaders)) {
+      if (value) headers.set(key, value);
+    }
+  }
   let response: Response;
   try {
     response = await fetch(`${apiUrl}/api/v1${path}`, {

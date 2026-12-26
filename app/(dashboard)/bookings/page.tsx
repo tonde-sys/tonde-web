@@ -2,16 +2,18 @@
 
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import {
-  Bookmark, CheckCircle2, XCircle, UserX, ClipboardCheck, Bell,
-  Clock, CheckCheck, RotateCcw, Pencil, Trash2, Filter, Search, Loader2,
+  Bookmark, CheckCircle2, XCircle, UserX, Bell,
+  Clock, CheckCheck, RotateCcw, Filter, Search, Loader2, UserPlus,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useTondeStore } from '@/store/tonde-store';
 import {
-  listBookings, transitionBooking, getRdvStats,
-  type BookingQuery, type RdvStats,
+  listBookings, transitionBooking, createBooking, type StaffBookingInput,
 } from "@/lib/booking-api";
-import type { Booking, BookingStatus } from "@/types/tonde";
+import { listSlots } from "@/lib/slot-api";
+import type { Booking, BookingStatus, Slot } from "@/types/tonde";
+import { resolveRdvContext, type BranchServiceOption } from "@/lib/rdv-context";
+import { StaffBookingDialog } from "@/components/bookings/staff-booking-dialog";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // CONST
@@ -42,8 +44,8 @@ const SERVICES = [
   { id: 'svc-5', name: 'VIP Conseil' },
 ];
 
-function serviceName(b: Booking): string {
-  return SERVICES.find((s) => s.id === b.service_id)?.name ?? 'Service';
+function serviceName(b: Booking, options: BranchServiceOption[] = SERVICES): string {
+  return b.service_name || options.find((s) => s.id === b.service_id)?.name || 'Service';
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -75,31 +77,19 @@ function buildMockBookings(): Booking[] {
     service_id: d[1],
     slot_id: `slot-${i + 1}`,
     date: d[0],
-    user_id: null,
+    user_id: i % 3 === 1 ? null : `user-demo-${i + 1}`,
     customer_name: d[2],
     customer_phone: d[4],
     customer_email: null,
     status: d[3],
     notes: null,
+    origin: i % 3 === 1 ? 'staff_created' : 'self_service',
+    service_name: SERVICES.find((s) => s.id === d[1])?.name ?? 'Service',
+    start_time: `${String(9 + i).padStart(2, '0')}:00`,
+    end_time: `${String(9 + i).padStart(2, '0')}:30`,
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
   }));
-}
-
-function buildMockStats(): RdvStats {
-  const list = buildMockBookings();
-  const count = (s: BookingStatus) => list.filter((b) => b.status === s).length;
-  const completed = count('completed');
-  const total = list.length;
-  return {
-    total,
-    confirmed: count('confirmed'),
-    cancelled: count('cancelled'),
-    completed,
-    absent: count('absent'),
-    pending: count('pending'),
-    completion_rate: total > 0 ? Math.round((completed / total) * 100) : 0,
-  };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -137,11 +127,25 @@ function StatCard({
 // ─────────────────────────────────────────────────────────────────────────────
 
 function StatusBadge({ status }: { status: BookingStatus }) {
-  const cfg = STATUS_CONFIG[status];
+  const cfg = STATUS_CONFIG[status] ?? STATUS_CONFIG.pending;
   return (
     <span className="app-badge" style={{ backgroundColor: cfg.bg, color: cfg.color }}>
       <span className="h-1 w-1 rounded-full" style={{ backgroundColor: cfg.dot }} aria-hidden="true" />
       {cfg.label}
+    </span>
+  );
+}
+
+function OriginBadge({ origin }: { origin?: string }) {
+  const staff = origin === 'staff_created';
+  return (
+    <span
+      className="app-badge"
+      style={staff
+        ? { backgroundColor: 'rgba(124,58,237,0.10)', color: '#7c3aed' }
+        : { backgroundColor: 'rgba(15,118,110,0.10)', color: '#0f766e' }}
+    >
+      {staff ? 'Accueil / Agent' : 'App mobile'}
     </span>
   );
 }
@@ -176,13 +180,19 @@ function ActionBtn({
 export default function BookingsPage() {
   const { organization, activeBranch } = useTondeStore();
   const [bookings, setBookings] = useState<Booking[]>(() => buildMockBookings());
-  const [stats, setStats] = useState<RdvStats>(() => buildMockStats());
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useState<{ ok: boolean; msg: string } | null>(null);
+  const [staffDialogOpen, setStaffDialogOpen] = useState(false);
+  const [rdvCtx, setRdvCtx] = useState<{
+    connected: boolean; orgId: string; branchId: string; branchName: string; services: BranchServiceOption[];
+  }>({
+    connected: false, orgId: organization.id, branchId: activeBranch.id, branchName: activeBranch.name, services: SERVICES,
+  });
 
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<BookingStatus | 'all'>('all');
   const [serviceFilter, setServiceFilter] = useState<string>('all');
+  const [originFilter, setOriginFilter] = useState<string>('all');
 
   useEffect(() => {
     if (!toast) return;
@@ -192,46 +202,134 @@ export default function BookingsPage() {
 
   const showToast = useCallback((ok: boolean, msg: string) => setToast({ ok, msg }), []);
 
+  useEffect(() => {
+    let cancelled = false;
+    resolveRdvContext(organization.id, activeBranch.id, activeBranch.name).then((ctx) => {
+      if (cancelled) return;
+      setRdvCtx({
+        connected: ctx.connected,
+        orgId: ctx.orgId,
+        branchId: ctx.branchId,
+        branchName: ctx.branchName,
+        services: ctx.connected && ctx.services.length > 0 ? ctx.services : SERVICES,
+      });
+    });
+    return () => { cancelled = true; };
+  }, [organization.id, activeBranch.id, activeBranch.name]);
+
+  const apiOrgId = rdvCtx.orgId;
+  const apiBranchId = rdvCtx.branchId;
+  const serviceOptions = rdvCtx.services;
+
+  const stats = useMemo(() => {
+    const count = (s: BookingStatus) => bookings.filter((b) => b.status === s).length;
+    const completed = count('completed');
+    const total = bookings.length;
+    return {
+      total,
+      confirmed: count('confirmed'),
+      cancelled: count('cancelled'),
+      completed,
+      absent: count('absent'),
+      pending: count('pending'),
+      completion_rate: total > 0 ? Math.round((completed / total) * 100) : 0,
+    };
+  }, [bookings]);
+
   const filtered = useMemo(() => {
     return bookings.filter((b) => {
       if (statusFilter !== 'all' && b.status !== statusFilter) return false;
       if (serviceFilter !== 'all' && b.service_id !== serviceFilter) return false;
+      if (originFilter !== 'all' && (b.origin ?? 'self_service') !== originFilter) return false;
       if (search) {
         const q = search.toLowerCase();
-        const hay = `${b.customer_name} ${serviceName(b)} ${b.date}`.toLowerCase();
+        const hay = `${b.customer_name} ${serviceName(b, serviceOptions)} ${b.date} ${b.customer_phone ?? ''} ${b.reference_code ?? ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
-  }, [bookings, statusFilter, serviceFilter, search]);
+  }, [bookings, statusFilter, serviceFilter, originFilter, search, serviceOptions]);
 
   const refresh = useCallback(async () => {
     setLoading(true);
-    const [bRes, sRes] = await Promise.all([
-      listBookings(organization.id, activeBranch.id, {}),
-      getRdvStats(organization.id, activeBranch.id),
-    ]);
-    if (bRes.ok && bRes.bookings.length > 0) setBookings(bRes.bookings);
-    if (sRes.ok) setStats(sRes.stats);
+    const bRes = await listBookings(apiOrgId, apiBranchId, {});
+    if (bRes.ok && (rdvCtx.connected || bRes.bookings.length > 0)) setBookings(bRes.bookings);
     setLoading(false);
-  }, [organization.id, activeBranch.id]);
+  }, [apiOrgId, apiBranchId, rdvCtx.connected]);
 
   useEffect(() => { refresh(); }, [refresh]);
 
-  const handleTransition = async (booking: Booking, action: "confirm" | "cancel" | "mark-absent" | "complete" | "remind") => {
-    const res = await transitionBooking(organization.id, activeBranch.id, booking.id, action);
+  const loadSlotsForStaff = useCallback(async (serviceId: string, date: string): Promise<Slot[]> => {
+    if (!rdvCtx.connected) {
+      const now = new Date().toISOString();
+      return ['09:00', '09:30', '10:00', '10:30', '14:00', '14:30'].map((start, idx) => {
+        const [h, m] = start.split(':').map(Number);
+        const end = `${String(h).padStart(2, '0')}:${String(m + 30).padStart(2, '0')}`;
+        return {
+          id: `demo-slot-${serviceId}-${idx}`,
+          org_id: apiOrgId, branch_id: apiBranchId, service_id: serviceId,
+          date, start_time: start, end_time: end, status: 'available' as const,
+          capacity: 2, booked_count: idx === 2 ? 2 : 0, is_active: true,
+          created_at: now, updated_at: now,
+        };
+      });
+    }
+    const res = await listSlots(apiOrgId, apiBranchId, { date, service_id: serviceId });
+    if (!res.ok) {
+      showToast(false, `Créneaux indisponibles : ${res.message}`);
+      return [];
+    }
+    return res.slots;
+  }, [rdvCtx.connected, apiOrgId, apiBranchId, showToast]);
+
+  const submitStaffBooking = useCallback(async (
+    slotId: string,
+    payload: StaffBookingInput,
+  ): Promise<{ ok: boolean; message?: string }> => {
+    if (!rdvCtx.connected) {
+      const now = new Date().toISOString();
+      const service = serviceOptions.find((s) => s.id === payload.service_id) ?? serviceOptions[0];
+      const local: Booking = {
+        id: `bk-staff-${Date.now()}`,
+        org_id: apiOrgId, branch_id: apiBranchId,
+        service_id: service?.id ?? 'svc-1', slot_id: slotId,
+        date: new Date().toISOString().slice(0, 10),
+        user_id: null, customer_name: payload.customer_name,
+        customer_phone: payload.customer_phone ?? null,
+        customer_email: payload.customer_email ?? null,
+        status: 'confirmed', notes: payload.notes ?? null,
+        origin: 'staff_created', service_name: service?.name ?? 'Service',
+        created_at: now, updated_at: now,
+      };
+      setBookings((prev) => [local, ...prev]);
+      showToast(true, 'RDV staff enregistré (mode démo local)');
+      return { ok: true };
+    }
+    const res = await createBooking(apiOrgId, apiBranchId, slotId, payload);
     if (res.ok) {
-      setBookings((prev) => prev.map((b) => (b.id === booking.id ? res.booking : b)));
+      setBookings((prev) => [res.booking, ...prev.filter((b) => b.id !== res.booking.id)]);
+      showToast(true, `RDV enregistré${res.booking.reference_code ? ` — code ${res.booking.reference_code}` : ''}`);
+      return { ok: true };
+    }
+    return { ok: false, message: res.message || 'Le serveur a refusé la réservation.' };
+  }, [rdvCtx.connected, apiOrgId, apiBranchId, serviceOptions, showToast]);
+
+  const handleTransition = async (booking: Booking, action: "confirm" | "cancel" | "mark-absent" | "complete" | "remind") => {
+    const res = await transitionBooking(apiOrgId, apiBranchId, booking.id, action);
+    if (res.ok) {
+      setBookings((prev) => prev.map((b) => (b.id === booking.id ? { ...b, ...res.booking } : b)));
       showToast(true, ACTION_LABELS[action].label);
+    } else if (rdvCtx.connected) {
+      showToast(false, res.message || 'Transition refusée par le serveur');
     } else {
-      // Démo : transition locale.
+      // Démo hors ligne uniquement : transition locale.
       const newStatus: BookingStatus =
         action === 'confirm' ? 'confirmed' :
         action === 'cancel' ? 'cancelled' :
         action === 'mark-absent' ? 'absent' :
         action === 'complete' ? 'completed' : booking.status;
       setBookings((prev) => prev.map((b) => (b.id === booking.id ? { ...b, status: newStatus } : b)));
-      showToast(true, ACTION_LABELS[action].label);
+      showToast(true, `${ACTION_LABELS[action].label} (démo local)`);
     }
   };
 
@@ -258,19 +356,28 @@ export default function BookingsPage() {
           <div>
             <h1 className="font-editorial text-[26px] font-bold leading-tight text-brand-soil">Gestion des réservations</h1>
             <p className="text-[13px] text-brand-soil/50">
-              Réservations RDV — {activeBranch.name}
+              Réservations RDV — {rdvCtx.branchName}
+              <span className="ml-2 text-[11px] font-medium" style={{ color: rdvCtx.connected ? '#059669' : '#64708a' }}>
+                {rdvCtx.connected ? '• Serveur connecté' : '• Mode démo'}
+              </span>
             </p>
           </div>
         </div>
-        <button
-          type="button"
-          onClick={refresh}
-          disabled={loading}
-          className="app-btn app-btn-outline"
-        >
-          {loading ? <Loader2 size={13} className="animate-spin" /> : <RotateCcw size={13} />}
-          Actualiser
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button type="button" onClick={() => setStaffDialogOpen(true)} className="app-btn app-btn-primary">
+            <UserPlus size={14} />
+            Nouveau RDV (staff)
+          </button>
+          <button
+            type="button"
+            onClick={refresh}
+            disabled={loading}
+            className="app-btn app-btn-outline"
+          >
+            {loading ? <Loader2 size={13} className="animate-spin" /> : <RotateCcw size={13} />}
+            Actualiser
+          </button>
+        </div>
       </motion.div>
 
       {/* ─ Stats ─ */}
@@ -331,9 +438,19 @@ export default function BookingsPage() {
           className="app-input w-auto"
         >
           <option value="all">Tous les services</option>
-          {SERVICES.map((s) => (
+          {serviceOptions.map((s) => (
             <option key={s.id} value={s.id}>{s.name}</option>
           ))}
+        </select>
+        <select
+          value={originFilter}
+          onChange={(e) => setOriginFilter(e.target.value)}
+          className="app-input w-auto"
+          aria-label="Filtrer par origine"
+        >
+          <option value="all">Toutes les origines</option>
+          <option value="self_service">App mobile (self_service)</option>
+          <option value="staff_created">Staff — guichet/tél. (staff_created)</option>
         </select>
         <div className="relative flex-1 sm:ml-auto sm:w-[220px]">
           <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-soil/35" />
@@ -360,6 +477,7 @@ export default function BookingsPage() {
                 <th>Date</th>
                 <th>Service</th>
                 <th>Client</th>
+                <th>Origine</th>
                 <th>Statut</th>
                 <th className="text-right">Actions</th>
               </tr>
@@ -377,14 +495,30 @@ export default function BookingsPage() {
                       exit={{ opacity: 0, scale: 0.97 }}
                       transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
                     >
-                      <td className="app-num text-[13px] font-medium text-brand-soil/80">{booking.date}</td>
-                      <td className="text-[13px] text-brand-soil/80">{serviceName(booking)}</td>
+                      <td className="app-num text-[13px] font-medium text-brand-soil/80">
+                        {booking.date}
+                        {booking.start_time && (
+                          <span className="block text-[11px] font-normal text-brand-soil/50">
+                            {booking.start_time}{booking.end_time ? `–${booking.end_time}` : ''}
+                          </span>
+                        )}
+                      </td>
+                      <td className="text-[13px] text-brand-soil/80">{serviceName(booking, serviceOptions)}</td>
                       <td className="text-[13px] text-brand-soil/80">
                         <span className="font-medium">{booking.customer_name}</span>
                         {booking.customer_phone && (
                           <span className="app-num ml-2 text-[11px] text-brand-soil/45">{booking.customer_phone}</span>
                         )}
+                        {booking.reference_code && (
+                          <span className="block text-[10px] text-brand-soil/40">Réf : {booking.reference_code}</span>
+                        )}
+                        {booking.status === 'pending' && booking.expires_at && (
+                          <span className="block text-[10px] text-[#d97706]">
+                            Place bloquée (TTL) — expire à {new Date(booking.expires_at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}
+                          </span>
+                        )}
                       </td>
+                      <td><OriginBadge origin={booking.origin} /></td>
                       <td><StatusBadge status={booking.status} /></td>
                       <td>
                         <div className="flex items-center justify-end gap-1.5">
@@ -406,7 +540,7 @@ export default function BookingsPage() {
               </AnimatePresence>
               {filtered.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="py-12 text-center">
+                  <td colSpan={6} className="py-12 text-center">
                     <p className="text-[13px] text-brand-soil/45">Aucune réservation trouvée.</p>
                   </td>
                 </tr>
@@ -415,6 +549,15 @@ export default function BookingsPage() {
           </table>
         </div>
       </motion.div>
+
+      <StaffBookingDialog
+        open={staffDialogOpen}
+        onClose={() => setStaffDialogOpen(false)}
+        services={serviceOptions}
+        connected={rdvCtx.connected}
+        loadSlots={loadSlotsForStaff}
+        onSubmit={submitStaffBooking}
+      />
 
       {/* ─ Toast ─ */}
       <AnimatePresence>
