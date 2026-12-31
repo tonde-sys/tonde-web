@@ -2,6 +2,12 @@
 
 > Décision Option A validée : ce repository utilise Next.js App Router.
 
+## 0. Design Dashboard Admin — LECTURE OBLIGATOIRE
+
+> **Chantier `admin_design` (depuis le 31/12/2026) :** avant toute création, modification ou revue d'un écran du Dashboard Admin (`app/(dashboard)/**` et `components/admin/**`), tu DOIS lire intégralement **`docs/design/ADMIN_DASHBOARD_DESIGN.md`** et ouvrir les captures sources dans `docs/design/references/mote-*.png`.
+> Direction validée : UX/UI et typographie inspirés des références « Mote » (workspace clair, sidebar Midnight sombre, tableaux denses 13px, drawer latéral, rail d'insights, capsule bulk noire) **en conservant nos couleurs TONDE** (`#6C47FF`, `#00D4FF`, `#0A0E1A`, `#F7F8FA`).
+> **Migration PAGE PAR PAGE uniquement** : ne jamais refondre plusieurs pages d'un coup sans validation, et ne jamais modifier le design du site public / landing (`app/(landing)`).
+
 ## Règles obligatoires
 
 ### 1. TypeScript strict — jamais de `any`
