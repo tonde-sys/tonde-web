@@ -432,8 +432,8 @@ Contenu adapté à TONDE (exemple Aperçu / Files) :
    - Liste de 4 lignes (`mt-3 space-y-3`) : vignette carrée `h-8 w-8 rounded-md bg-[#F1F3F7] flex items-center justify-center` avec icône Lucide du domaine (`Wallet` retrait, `CreditCard` dépôt, `FileText` dossier, `Star` VIP — `size={14} text-[#64708A]`), à droite texte sur 1–2 lignes (`text-[12px] font-medium text-brand-soil leading-tight line-clamp-2` + sous-info optionnelle `text-[11px] text-[#94A3B8]` ex `AWT 9m`), et tout à droite le compteur `text-[13px] font-semibold tabular-nums text-brand-soil` (ex: `86`).
 
 **Responsive du rail droit :**
-- ≥ `1440px` (`2xl` ou `xl` selon densité : dès que l'espace table restant ≥ 760px) : affiché en colonne à droite `hidden xl:block w-[300px]`.
-- < `1280px` : replié ; un bouton secondary dans la ligne d'outils `Synthèse` (icône `PanelRight`) ouvre ce même contenu dans un **drawer à droite** (ou panneau repliable au-dessus du tableau sur mobile). **Jamais** laisser le rail compresser la table à moins de 720px de large.
+- ≥ `1400px` (`min-[1400px]` : garantit un espace table restant ≥ 760px une fois sidebar 248px, paddings 56px et rail+gap 324px déduits) : affiché en colonne à droite `hidden min-[1400px]:block w-[300px]`.
+- < `1400px` : replié ; un bouton secondary dans la ligne d'outils `Synthèse` (icône `PanelRight`) ouvre ce même contenu dans un **drawer à droite** (ou panneau repliable au-dessus du tableau sur mobile). **Jamais** laisser le rail compresser la table à moins de 720px de large.
 
 ---
 
@@ -673,7 +673,7 @@ Agence Siège (BUJ-001) · ● En direct                            [Synthèse �
 
 C'est la page qui reproduit **le plus littéralement la composition de l'image 4** : colonne principale riche à gauche + rail de synthèse fixe à droite.
 
-- **Layout général :** `flex gap-6 items-start` → colonne principale `flex-1 min-w-0` + rail droit `hidden xl:block w-[300px] shrink-0` (avec toggle `Synthèse` permettant de masquer/afficher le rail sur desktop pour laisser respirer la colonne principale).
+- **Layout général :** `flex gap-6 items-start` → colonne principale `flex-1 min-w-0` + rail droit `hidden min-[1400px]:block w-[300px] shrink-0` (avec toggle `Synthèse` permettant de masquer/afficher le rail sur grand desktop ≥ 1400px et ouvrant le drawer `Synthèse` en dessous de 1400px).
 - **En-tête de page :**
   - `h1` **`Aperçu`** (plutôt que le long `Vue d'ensemble de l'agence` en 32px — le nom de l'agence est déjà dans le sélecteur en haut de la sidebar et dans le sous-titre).
   - Sous-titre : `Banque de la République — Siège · Mardi 31 décembre` (données dynamiques date).
@@ -1079,4 +1079,45 @@ Cocher mentalement (et vérifier sur capture d'écran) chaque point :
 
 ---
 
-*Fin de la charte v1.0 — TONDE Web Admin « Mote Clean × TONDE ». Toute évolution de cette charte doit être discutée avec le propriétaire du projet et mise à jour dans ce fichier sur la branche `admin_design`.*
+## 13. NOTES D'IMPLÉMENTATION v1.1 — PILOTE `/queue` (validé techniquement, en attente de validation produit)
+
+Cette section consigne les arbitrages concrets faits lors de la réalisation du pilote `/queue` et du nouveau Shell admin. Elle fait foi pour les pages suivantes.
+
+### 13.1 Shell admin et navigation
+- **`app/(dashboard)/layout.tsx`** monte désormais `TondeStoreProvider` + `AdminShell` (sidebar Midnight `248px` / repliée `68px`, pas de topbar desktop, barre `h-14` mobile uniquement).
+- **`⌘K` (Ctrl+K)** : palette `cmdk` avec pages autorisées par `enabledModules` + rôle, actions rapides (`Créer un ticket manuel` → `/queue?new=1`), changement d'agence active, et **recherche dans les tickets indexés** (mis en cache `sessionStorage` par `/queue` via `lib/admin-ticket-index.ts` en attendant W-03). Les clics ticket naviguent vers `/queue?search=<code>` : la page lit `useSearchParams()` à l'intérieur d'une frontière `<Suspense>` (fallback `QueuePageSkeleton`) et nettoie l'URL par `router.replace('/queue', { scroll: false })` — réactif même quand on est déjà sur `/queue`.
+- **Test RBAC sans backend** : le menu profil propose `Rôle RBAC (test)` (`ADMIN_ORG`, `ADMIN_AGENCE`, `SUPERVISEUR`, `AGENT`) pour vérifier immédiatement le masquage des actions interdites. À retirer lors du branchement W-01.
+- **Honnêteté `Démo` (W-03)** : aucun indicateur « En direct » mensonger. Pied de sidebar = pastille ambre `Mode démo` + chip `local` ; badge `Données fictives (Démo)` dans l'en-tête `/queue` avec popover expliquant les dépendances (`W-01`, `W-02`, `W-03`, `B-12`).
+
+### 13.2 Règles métier appliquées sur `/queue`
+- **Raccourci clavier contextuel `A`** (plutôt que `Ctrl+A`, qui sélectionnerait tout le texte de la page) sur le bouton d'action principal du drawer : `Appeler` → `Prendre en charge` → `Terminer`. Inactif si focus dans un input/textarea, avec modificateur, ou si un drawer/modal Radix est ouvert (`[role="dialog"][data-state="open"]`).
+- **Statuts officiels uniquement** (`TicketStatus`) et niveaux de priorité officiels (`standard | priority | vip | urgent`). Aucune valeur `TRANSFERRED` ajoutée à `TicketStatus`.
+- **Événements WS jamais inventés** : `WsEventType` ne contient ni `TICKET_COMPLETED` ni `SERVICE_STARTED`. Dans le journal **local UI uniquement**, `TicketEventType` distingue des types UI internes clairement nommés (`SERVICE_STARTED`, `TICKET_COMPLETED`, `PRIORITY_CHANGED`, `AGENT_REASSIGNED`) et les libellés affichés sont toujours en français (« Service terminé », etc.), jamais des codes bruts. Pour la persistance backend, les événements `QUEUE_UPDATE` portent la mise à jour — **contrat exact à confirmer (voir §13.4)**.
+- **Préfixes de tickets cohérents avec l'écran TV (branche Siège)** : `urgent` → `U` ; sinon service `VIP` → `V` ; Ouverture/Prêt/Crédit → `C` ; Mobile Money/Renseignements → `M` ; Retrait/Dépôt/Virement/Change/Caisse → `A` ; sinon `R`. Numérotation = max existant du préfixe + 1 sur 3 chiffres.
+- **Cohérence guichets ↔ tickets** : `Guichet` ne stocke pas de `currentTicket` — le ticket courant est **dérivé** des tickets `CALLED`/`SERVING` (max 1 actif par guichet). Pause/fermeture d'un guichet occupé bloquée avec toast explicite. Badge `Débordé` dérivé du chrono de service > `sla.maxHandleMinutes`. Alignement TV Siège au chargement : `G-04` fermé, `G-07` en pause, guichets actifs TV `G-01, G-02, G-03, G-05, G-06, G-08`.
+- **Transfert** : remet le ticket en `WAITING` sur le service cible (orientation vers un guichet préféré possible, sans appel automatique) ; note bleue honnête dans la modale l'expliquant. Limites d'éligibilité : `WAITING`, `CALLED`, `ABSENT` (pas en plein service).
+- **Simulation de flux** : désactivée par défaut. Quand activée, les nouveaux tickets sont **tamponnés** derrière la pilule noire `+ N nouveaux tickets · Afficher` (aucune ligne qui saute sous la souris). Le tri par attente n'est pas recalculé chaque seconde.
+
+### 13.3 Pièges techniques résolus (à ne pas reproduire)
+- **Empilement Drawer + Modal Radix** : `DismissableLayerContext` gère nativement les couches. Nos z-index (`Quick-Preview z-30` non modale < `Drawer z-40` modal < `Modale z-50` modal) permettent d'ouvrir `Transférer` / `Réaffecter` / `Dossier incomplet` par-dessus un drawer : `Escape` ne ferme que la couche la plus haute. La Quick-Preview est non modale et masquée dès qu'un drawer s'ouvre (pour ne jamais rester derrière son voile).
+- **Hydratation React (#418) sur les chronos** : interdiction de `Date.now()` dans le rendu initial SSR. Utiliser `DEMO_BASE_TIME` (`queue-utils.ts`) pour `useNow` et `buildDemoTickets`, puis un recalage unique au montage client (`rebaseTicketTimestamps` protégé par ref, compatible StrictMode) qui préserve les durées écoulées et affiche les vraies heures du jour.
+- **Débordement horizontal mobile invisible au test `body.scrollWidth`** : un `<span className="sr-only">` (`position: absolute`) dans un conteneur `overflow-x-auto` **non positionné** se positionne par rapport au viewport initial et fait exploser `document.documentElement.scrollWidth` (ex. `963` à 390 px de viewport) malgré `overflow-x: hidden` sur `body` (propagé au viewport).
+  - **Règle** : toujours mettre `relative` sur tout wrapper `overflow-x-auto` contenant des éléments positionnés en absolu (`sr-only` compris), et `overflow-x-clip` sur le `<main>` du Shell.
+- **Couleur d'accent cyan globale** : `--accent: #00d4ff` du `globals.css` partagé rend les focus natifs Radix et checkboxes navigateur cyan. Toujours surcharger explicitement (`focus-visible:ring-brand-forest/40`, checkboxes custom Ink `#0B0F17` ou `accent-[#0B0F17]`).
+
+### 13.4 🔗 DÉPENDANCES INTER-COUCHE (à signaler à Vital — aucun endpoint inventé ici)
+Pour brancher `/queue` sur le vrai backend (`W-01` session réelle, `W-02` URL API, `W-03` cockpit sur API), les points suivants doivent être confirmés dans `tonde-docs/api-contract.md` (fichier **absent de cette machine**) et/ou par le backend :
+
+1. **Lecture des files par agence (`W-03`)** : route de liste des tickets d'une branche (`WAITING` + actifs + historique du jour), filtres/pagination serveur, et présence des champs utilisés par le design : `priority` (4 niveaux), `channel` (borne/mobile/guichet/RDV), `lang` (FR/RN/SW/EN), `has_appointment` / heure de RDV, `notes` (motif incomplet), `guichet` assigné, `called_at` / `serving_at` / `completed_at` (indispensables pour AWT/AHT/SLA exacts — le client ne doit pas deviner les durées).
+2. **Commandes ticket (unitaires et/ou batch)** : appel + assignation guichet (et **gestion du conflit** si deux agents appellent le même ticket : code métier dans `error.detail.code`), rappel, prise en charge, clôture normale, clôture `INCOMPLETE` avec motif obligatoire, absence, changement de priorité, transfert vers service/guichet. Préciser si le batch est une route unique ou des appels unitaires.
+3. **Sémantique `B-12` (`priority` / `TRANSFERRED`)** : confirmer la liste exacte des statuts côté base (`TRANSFERRED` existe-t-il en persistance ?) et le comportement au transfert (le ticket garde-t-il sa priorité, sa position d'arrivée, son `code` préfixé du service d'origine ou reçoit-il un nouveau code ?). Aujourd'hui l'UI remet en `WAITING` avec priorité conservée — à aligner.
+4. **Contrat WebSocket des clôtures et états** : `WsEventType` (`types/tonde.ts`) ne liste pas `TICKET_COMPLETED` ni d'event de prise en charge explicite hors `QUEUE_UPDATE` / `TICKET_CALLED` — confirmer quels events déclenchent `DONE` / `INCOMPLETE` / `SERVING` côté TV et Admin pour synchroniser l'écran salle et `/queue` en temps réel sans polling approximatif.
+5. **Cycle de vie guichet et agent** : endpoints/événements officiels pour ouverture, pause, fermeture, réaffectation d'agent (`GUICHET_STATUS` et `AGENT_PAUSE` existent dans `WsEventType` — confirmer payloads et permissions) et règle backend en cas de pause d'un guichet avec ticket `CALLED` non résolu.
+6. **RBAC fin et téléphone visiteur** : la matrice actuelle déduit `canReassign`, `canViewPhone` (masqué `SUPERVISEUR` et `AGENT`), `canPriority` des 6 `UserRole`. Confirmer les rôles réels du JWT et si le numéro de téléphone visiteur doit être masqué côté serveur selon le rôle (sécurité ≠ simple masquage UI).
+7. **Export PDF du jour** : l'export CSV est fonctionnel côté client ; l'entrée `PDF du jour` est volontairement désactivée (`bientôt disponible`) tant qu'aucune lib PDF (jsPDF non installé) ni route d'export serveur n'a été retenue par Vital.
+
+`TACHES.md` n'est volontairement pas modifié sur la branche de design `admin_design` (ce chantier ne livre pas `W-03` lui-même ; la ligne concernée sera mise à jour lors de la PR de branchement API vers `main`).
+
+---
+
+*Fin de la charte v1.1 — TONDE Web Admin « Mote Clean × TONDE ». Toute évolution de cette charte doit être discutée avec le propriétaire du projet et mise à jour dans ce fichier sur la branche `admin_design`.*
