@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { Menu, Search } from 'lucide-react';
 import { Toaster } from 'sonner';
 import { cn } from '@/lib/utils';
+import { SCROLLBAR_LIGHT } from '@/lib/admin-scrollbar';
 import { AdminSidebar } from './admin-sidebar';
 import { CommandPalette } from './command-palette';
 import { NotificationsPopover } from './sidebar-selectors';
@@ -31,7 +32,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-brand-canvas font-sans text-brand-soil antialiased">
+    <div className="flex h-screen overflow-hidden bg-white font-sans text-brand-soil antialiased">
       {/* Sidebar desktop */}
       <aside
         className={cn(
@@ -72,7 +73,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Ouvrir le menu"
-              className="flex h-8 w-8 items-center justify-center rounded-lg text-brand-soil hover:bg-[#F1F3F7]"
+              className="flex h-8 w-8 items-center justify-center rounded-[4px] text-brand-soil hover:bg-[#F1F3F7]"
             >
               <Menu size={18} />
             </button>
@@ -83,15 +84,15 @@ export function AdminShell({ children }: { children: ReactNode }) {
               type="button"
               onClick={() => setPaletteOpen(true)}
               aria-label="Rechercher"
-              className="flex h-8 w-8 items-center justify-center rounded-lg text-[#64708A] hover:bg-[#F1F3F7]"
+              className="flex h-8 w-8 items-center justify-center rounded-[4px] text-[#64708A] hover:bg-[#F1F3F7]"
             >
               <Search size={16} />
             </button>
-            <NotificationsPopover />
+            <NotificationsPopover tone="light" />
           </div>
         </header>
 
-        <main className="min-h-0 flex-1 overflow-y-auto overflow-x-clip bg-brand-canvas [scrollbar-width:thin]">{children}</main>
+        <main className={cn('min-h-0 flex-1 overflow-y-auto overflow-x-clip bg-white', SCROLLBAR_LIGHT)}>{children}</main>
       </div>
 
       <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
@@ -102,7 +103,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
         closeButton
         toastOptions={{
           classNames: {
-            toast: '!rounded-xl !border-[#E5E8EF] !bg-white !text-brand-soil !shadow-[0_12px_32px_-12px_rgba(10,14,26,0.18)] !text-[13px]',
+            toast: '!rounded-[5px] !border-[#E5E8EF] !bg-white !text-brand-soil !shadow-[0_12px_32px_-12px_rgba(10,14,26,0.18)] !text-[13px]',
             description: '!text-[#64708A] !text-[12px]',
           },
         }}

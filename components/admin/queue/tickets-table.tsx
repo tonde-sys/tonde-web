@@ -92,23 +92,23 @@ export function TicketsTable({
       : <ArrowUpDown size={11} className="shrink-0 opacity-40" />;
 
   return (
-    <div className="overflow-hidden rounded-xl border border-[#E5E8EF] bg-white">
+    <div className="bg-white">
       <div className="relative overflow-x-auto">
         <table className="w-full min-w-[760px] border-collapse text-left">
           <thead>
-            <tr className="border-b border-[#EEF1F6]">
-              <th className="h-10 w-9 pl-3 pr-1">
+            <tr className="border-b border-[#E5E8EF]">
+              <th className="h-9 w-9 pl-3 pr-1">
                 <CheckboxBox checked={allPageSelected} mixed={!allPageSelected && somePageSelected} onToggle={toggleAllPage} label="Tout sélectionner sur la page" />
               </th>
-              <th className="h-10 px-1.5"><button type="button" onClick={() => toggleSort('code')} className={thBtn}>Ticket {sortIcon('code')}</button></th>
-              <th className="h-10 px-1.5 text-[12px] font-medium text-[#64708A]">Visiteur</th>
-              <th className="h-10 px-1.5 text-[12px] font-medium text-[#64708A]">Service</th>
-              <th className="h-10 px-1.5 text-[12px] font-medium text-[#64708A]">Priorité</th>
-              <th className="h-10 px-1.5 text-[12px] font-medium text-[#64708A]">Statut</th>
-              <th className="h-10 px-1.5 text-[12px] font-medium text-[#64708A]">Guichet</th>
-              <th className="h-10 px-1.5"><button type="button" onClick={() => toggleSort('wait')} className={thBtn}>Attente {sortIcon('wait')}</button></th>
-              <th className="h-10 px-1.5"><button type="button" onClick={() => toggleSort('arrival')} className={thBtn}>Arrivée {sortIcon('arrival')}</button></th>
-              <th className="h-10 w-9 pr-3 text-right text-[12px] font-medium text-[#64708A]"><span className="sr-only">Actions</span></th>
+              <th className="h-9 px-1.5"><button type="button" onClick={() => toggleSort('code')} className={thBtn}>Ticket {sortIcon('code')}</button></th>
+              <th className="h-9 px-1.5 text-[12px] font-medium text-[#64708A]">Visiteur</th>
+              <th className="h-9 px-1.5 text-[12px] font-medium text-[#64708A]">Service</th>
+              <th className="h-9 px-1.5 text-[12px] font-medium text-[#64708A]">Priorité</th>
+              <th className="h-9 px-1.5 text-[12px] font-medium text-[#64708A]">Statut</th>
+              <th className="h-9 px-1.5 text-[12px] font-medium text-[#64708A]">Guichet</th>
+              <th className="h-9 px-1.5"><button type="button" onClick={() => toggleSort('wait')} className={thBtn}>Attente {sortIcon('wait')}</button></th>
+              <th className="h-9 px-1.5"><button type="button" onClick={() => toggleSort('arrival')} className={thBtn}>Arrivée {sortIcon('arrival')}</button></th>
+              <th className="h-9 w-9 pr-3 text-right text-[12px] font-medium text-[#64708A]"><span className="sr-only">Actions</span></th>
             </tr>
           </thead>
           <tbody>
@@ -128,7 +128,7 @@ export function TicketsTable({
                     actions.onOpenDrawer(t.id);
                   }}
                   className={cn(
-                    'h-12 cursor-pointer border-b border-[#EEF1F6] transition-colors last:border-b-0',
+                    'h-11 cursor-pointer border-b border-[#EEF1F6] transition-colors last:border-b-0',
                     selected ? 'bg-brand-forest/[0.045] hover:bg-brand-forest/[0.07]' : 'hover:bg-[#F8FAFC]',
                   )}
                 >
@@ -177,7 +177,7 @@ export function TicketsTable({
 
       {tickets.length === 0 && (
         <div className="flex min-h-[280px] flex-col items-center justify-center px-6 py-12 text-center">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F1F3F7] text-[#94A3B8]"><ListOrdered size={18} /></span>
+          <span className="flex h-10 w-10 items-center justify-center rounded-[4px] bg-[#F1F3F7] text-[#94A3B8]"><ListOrdered size={18} /></span>
           <p className="mt-3 text-[14px] font-semibold text-brand-soil">Aucun ticket dans cette vue</p>
           <p className="mt-1 max-w-sm text-[13px] text-[#64708A]">
             {hasActiveFilters ? 'Aucun ticket ne correspond aux filtres sélectionnés pour le moment.' : 'Les tickets apparaîtront ici dès leur émission.'}

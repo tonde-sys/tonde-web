@@ -8,6 +8,8 @@ import { ArrowUpRight, Building2, CornerDownLeft, FilePlus2, Megaphone, Search, 
 import { useTondeStore } from '@/store/tonde-store';
 import { MODULE_REGISTRY } from '@/lib/modules';
 import { readQueueTicketIndex, type TicketIndexEntry } from '@/lib/admin-ticket-index';
+import { cn } from '@/lib/utils';
+import { SCROLLBAR_LIGHT } from '@/lib/admin-scrollbar';
 import { ALL_NAV_ITEMS } from './nav-config';
 import { TICKET_STATUS_LABELS } from '@/components/admin/ui/admin-badge';
 import type { TicketStatus } from '@/types/tonde';
@@ -53,7 +55,7 @@ export function CommandPalette({
   ];
 
   const itemClass =
-    'flex cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2 text-[13px] text-brand-soil select-none data-[selected=true]:bg-[#F1F3F7] [&_svg]:text-[#64708A]';
+    'flex cursor-pointer items-center gap-3 rounded-[4px] px-2.5 py-1.5 text-[12.5px] text-brand-soil select-none data-[selected=true]:bg-[#F1F3F7] [&_svg]:text-[#64708A]';
 
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
@@ -61,7 +63,7 @@ export function CommandPalette({
         <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-[#0B0F17]/25 data-[state=open]:animate-in data-[state=open]:fade-in-0 duration-150" />
         <DialogPrimitive.Content
           aria-describedby={undefined}
-          className="fixed top-[14vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-[540px] -translate-x-1/2 overflow-hidden rounded-xl border border-[#E5E8EF] bg-white shadow-[0_24px_64px_-16px_rgba(10,14,26,0.25)] outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 duration-150"
+          className="fixed top-[14vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-[540px] -translate-x-1/2 overflow-hidden rounded-[6px] border border-[#E5E8EF] bg-white shadow-[0_24px_64px_-16px_rgba(10,14,26,0.25)] outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 duration-150"
         >
           <DialogPrimitive.Title className="sr-only">Recherche et commandes TONDE</DialogPrimitive.Title>
           <Command label="Recherche globale TONDE" loop shouldFilter>
@@ -73,9 +75,9 @@ export function CommandPalette({
                 placeholder="Rechercher une page, une agence, une action…"
                 className="h-full flex-1 bg-transparent text-[14px] text-brand-soil outline-none placeholder:text-[#94A3B8]"
               />
-              <kbd className="rounded border border-[#E5E8EF] bg-[#F8FAFC] px-1.5 py-0.5 font-mono text-[10px] text-[#94A3B8]">ESC</kbd>
+              <kbd className="rounded-[3px] border border-[#E5E8EF] bg-[#F8FAFC] px-1.5 py-0.5 font-mono text-[10px] text-[#94A3B8]">ESC</kbd>
             </div>
-            <Command.List className="max-h-[360px] overflow-y-auto p-2">
+            <Command.List className={cn('max-h-[360px] overflow-y-auto p-2', SCROLLBAR_LIGHT)}>
               <Command.Empty className="py-8 text-center text-[13px] text-[#64708A]">
                 Aucun résultat pour « {query} »
               </Command.Empty>

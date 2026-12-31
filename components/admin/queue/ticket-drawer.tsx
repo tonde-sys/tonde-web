@@ -104,70 +104,54 @@ export function TicketDrawer({
             </AdminButton>
           )}
           {showCallSecondary && (
-            <AdminButton variant="secondary" icon={BellRing} onClick={() => actions.onCall(ticket.id)}>
+            <AdminButton variant="soft" icon={BellRing} shortcut="A" onClick={() => actions.onCall(ticket.id)}>
               Rappeler
             </AdminButton>
           )}
           {showTransferSecondary && !showTransferPrimary && (
-            <AdminButton variant="secondary" icon={ArrowRightLeft} onClick={() => actions.onTransfer([ticket.id])}>
+            <AdminButton variant="soft" icon={ArrowRightLeft} onClick={() => actions.onTransfer([ticket.id])}>
               Transférer
             </AdminButton>
           )}
           {canPriority && (
             <Menu>
               <MenuTrigger asChild>
-                <AdminButton variant="secondary" icon={Flag}>Priorité</AdminButton>
+                <AdminButton variant="soft" icon={Flag}>Priorité</AdminButton>
               </MenuTrigger>
               <MenuContent align="start" className="w-[168px]">
                 <PriorityMenuItems current={ticket.priority} onSelect={(p) => actions.onChangePriority([ticket.id], p)} />
               </MenuContent>
             </Menu>
           )}
-          <div className="ml-auto">
-            <TicketActionMenu
-              ticket={ticket}
-              permissions={permissions}
-              actions={actions}
-              trigger={<AdminButton variant="secondary" size="icon" aria-label="Plus d’actions"><MoreHorizontal size={15} /></AdminButton>}
-            />
-          </div>
+          <TicketActionMenu
+            ticket={ticket}
+            permissions={permissions}
+            actions={actions}
+            trigger={<AdminButton variant="soft" size="icon" className="ml-1" aria-label="Plus d’actions"><MoreHorizontal size={14} /></AdminButton>}
+          />
         </>
       }
-      footer={
-        <div className="flex items-center justify-between text-[11px] text-[#64708A]">
-          <span>{branchLabel} · {branchCode}</span>
-          {permissions.canCall && (ticket.status === 'WAITING' || ticket.status === 'CALLED') ? (
-            <span className="flex items-center gap-2">
-              <kbd className="rounded border border-[#E5E8EF] bg-[#F8FAFC] px-1.5 py-0.5 font-mono text-[10px] text-brand-soil">A</kbd>
-              <span>{ticket.status === 'WAITING' ? 'Appeler' : 'Rappeler'}</span>
-            </span>
-          ) : <span>Fermer avec Échap</span>}
-        </div>
+      tabs={
+        <>
+          {(['details', 'timeline'] as const).map((key) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setTab(key)}
+              className={cn(
+                '-mb-px border-b-2 pb-2.5 text-[12.5px] transition-colors cursor-pointer',
+                tab === key ? 'border-[#0B0F17] font-semibold text-brand-soil' : 'border-transparent font-medium text-[#64708A] hover:text-brand-soil',
+              )}
+            >
+              {key === 'details' ? 'Parcours' : 'Chronologie'}
+              <span className="ml-1 font-normal text-[#94A3B8]">
+                {key === 'details' ? 2 + ticket.extraServices.length : ticket.events.length}
+              </span>
+            </button>
+          ))}
+        </>
       }
     >
-      <div className="-mx-5 -mt-5 mb-5 flex gap-5 border-b border-[#EEF1F6] px-5 pt-0.5">
-        <button
-          type="button"
-          onClick={() => setTab('details')}
-          className={cn(
-            '-mb-px border-b-2 pb-3 text-[13px] font-medium transition-colors cursor-pointer',
-            tab === 'details' ? 'border-[#0B0F17] font-semibold text-brand-soil' : 'border-transparent text-[#64708A] hover:text-brand-soil',
-          )}
-        >
-          Détails
-        </button>
-        <button
-          type="button"
-          onClick={() => setTab('timeline')}
-          className={cn(
-            '-mb-px border-b-2 pb-3 text-[13px] font-medium transition-colors cursor-pointer',
-            tab === 'timeline' ? 'border-[#0B0F17] font-semibold text-brand-soil' : 'border-transparent text-[#64708A] hover:text-brand-soil',
-          )}
-        >
-          Chronologie <span className="ml-1 font-normal text-[#94A3B8]">{ticket.events.length}</span>
-        </button>
-      </div>
-
       {tab === 'details' ? (
         <div className="space-y-6">
           <ParcoursSection ticket={ticket} guichets={guichets} now={now} />

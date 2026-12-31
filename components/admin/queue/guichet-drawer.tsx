@@ -57,7 +57,7 @@ export function GuichetDrawer({
             )}
             {permissions.canManageGuichet && g.state !== 'closed' && (
               <AdminButton
-                variant="secondary"
+                variant="soft"
                 icon={g.state === 'pause' ? Play : Pause}
                 onClick={() => onSetGuichetState(g.id, g.state === 'pause' ? 'online' : 'pause')}
               >
@@ -66,7 +66,7 @@ export function GuichetDrawer({
             )}
             {permissions.canManageGuichet && (
               <AdminButton
-                variant={g.state === 'closed' ? 'secondary' : 'danger'}
+                variant={g.state === 'closed' ? 'soft' : 'danger'}
                 icon={Power}
                 onClick={() => onSetGuichetState(g.id, g.state === 'closed' ? 'online' : 'closed')}
               >
@@ -74,16 +74,16 @@ export function GuichetDrawer({
               </AdminButton>
             )}
             {permissions.canReassign && (
-              <AdminButton variant="secondary" icon={UserCog} onClick={() => setReassignOpen(true)}>Réaffecter</AdminButton>
+              <AdminButton variant="soft" icon={UserCog} onClick={() => setReassignOpen(true)}>Réaffecter</AdminButton>
             )}
           </>
         }
       >
         <div className="space-y-6">
           <section>
-            <h3 className="mb-3 text-[14px] font-semibold text-brand-soil">Agent assigné</h3>
-            <div className="flex items-center gap-3 rounded-lg border border-[#EEF1F6] bg-[#FAFBFC] p-3">
-              <AvatarInitials name={g.agentName} size={36} />
+            <h3 className="mb-3 text-[13px] font-bold text-brand-soil">Agent assigné</h3>
+            <div className="flex items-center gap-3">
+              <AvatarInitials name={g.agentName} size={40} />
               <div className="min-w-0 flex-1">
                 <p className="text-[13px] font-semibold text-brand-soil">{g.agentName}</p>
                 <p className="text-[11px] text-[#64708A]">{g.state === 'pause' ? 'En pause' : g.state === 'closed' ? 'Poste fermé' : 'En ligne sur le poste'}</p>
@@ -92,7 +92,7 @@ export function GuichetDrawer({
             <h4 className="mt-4 mb-2 text-[12px] font-semibold text-brand-soil">Services couverts</h4>
             <div className="flex flex-wrap gap-1.5">
               {g.services.map((s) => (
-                <span key={s} className="rounded-md bg-[#F1F3F7] px-2 py-1 text-[11px] font-medium text-[#475569]">{s}</span>
+                <span key={s} className="rounded-[3px] bg-[#F3F4F6] px-2 py-1 text-[11px] font-medium text-[#475569]">{s}</span>
               ))}
             </div>
             <div className="mt-3 flex items-center justify-between text-[11px] text-[#94A3B8]">
@@ -103,9 +103,9 @@ export function GuichetDrawer({
           <div className="border-t border-[#EEF1F6]" />
 
           <section>
-            <h3 className="mb-3 text-[14px] font-semibold text-brand-soil">Ticket en cours</h3>
+            <h3 className="mb-3 text-[13px] font-bold text-brand-soil">Ticket en cours</h3>
             {active ? (
-              <div className="rounded-xl border border-[#E5E8EF] p-3.5">
+              <div className="border-y border-[#EEF1F6] py-3">
                 <div className="flex items-center justify-between">
                   <button
                     type="button"
@@ -119,30 +119,30 @@ export function GuichetDrawer({
                 </div>
                 <p className="mt-1 text-[12px] text-[#64708A]">{active.service} · {active.clientName ?? 'Visiteur anonyme'}</p>
                 <div className="mt-3 flex gap-2">
-                  <AdminButton variant="secondary" size="sm" onClick={() => { onClose(); onOpenTicket(active.id); }}>Fiche complète</AdminButton>
+                  <AdminButton variant="soft" size="sm" onClick={() => { onClose(); onOpenTicket(active.id); }}>Fiche complète</AdminButton>
                   <AdminButton variant="ghost" size="sm" onClick={() => onPreviewTicket(active.id)}>Aperçu rapide</AdminButton>
                 </div>
               </div>
             ) : (
-              <p className="rounded-lg bg-[#F8FAFC] px-3 py-3 text-[12px] text-[#64708A]">Aucun ticket actif sur ce guichet.</p>
+              <p className="py-2 text-[12px] text-[#64708A]">Aucun ticket actif sur ce guichet.</p>
             )}
           </section>
 
           <section>
             <div className="mb-2 flex items-center justify-between">
-              <h3 className="text-[14px] font-semibold text-brand-soil">File concernée par ce guichet</h3>
+              <h3 className="text-[13px] font-bold text-brand-soil">File concernée par ce guichet</h3>
               <span className="text-[12px] text-[#94A3B8]">{queueForGuichet.length}</span>
             </div>
             {queueForGuichet.length === 0 ? (
               <p className="text-[12px] text-[#64708A]">Aucun visiteur en attente pour les services couverts.</p>
             ) : (
-              <ul className="divide-y divide-[#F1F3F7] rounded-xl border border-[#EEF1F6]">
+              <ul className="divide-y divide-[#EEF1F6] border-y border-[#EEF1F6]">
                 {queueForGuichet.slice(0, 8).map((t) => (
                   <li key={t.id}>
                     <button
                       type="button"
                       onClick={() => { onClose(); onOpenTicket(t.id); }}
-                      className="flex w-full items-center justify-between px-3 py-2.5 text-left hover:bg-[#F8FAFC] cursor-pointer"
+                      className="flex w-full items-center justify-between px-1 py-2.5 text-left hover:bg-[#F8FAFC] cursor-pointer"
                     >
                       <span className="flex items-center gap-2.5">
                         <span className="font-mono text-[12px] font-semibold text-brand-soil">{t.code}</span>
@@ -158,7 +158,7 @@ export function GuichetDrawer({
 
           {recentHistory.length > 0 && (
             <section>
-              <h3 className="mb-2 text-[14px] font-semibold text-brand-soil">Passages récents</h3>
+              <h3 className="mb-2 text-[13px] font-bold text-brand-soil">Passages récents</h3>
               <ul className="space-y-2">
                 {recentHistory.map((t) => (
                   <li key={t.id} className="flex items-center justify-between text-[12px]">

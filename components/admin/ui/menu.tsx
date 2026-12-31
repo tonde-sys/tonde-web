@@ -21,7 +21,7 @@ export function MenuContent({
         align={align}
         sideOffset={sideOffset}
         className={cn(
-          'z-50 min-w-[196px] overflow-hidden rounded-xl border border-[#E5E8EF] bg-white p-1 text-brand-soil shadow-[0_12px_32px_-12px_rgba(10,14,26,0.16)] outline-none',
+          'z-50 min-w-[196px] overflow-hidden rounded-[5px] border border-[#E5E8EF] bg-white p-1 text-brand-soil shadow-[0_10px_28px_-10px_rgba(10,14,26,0.16)] outline-none',
           'data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 duration-150',
           className,
         )}
@@ -39,7 +39,7 @@ export function MenuItem({
   return (
     <DropdownMenu.Item
       className={cn(
-        'flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-[12px] font-medium outline-none select-none transition-colors',
+        'flex cursor-pointer items-center gap-2.5 rounded-[3px] px-2.5 py-1.5 text-[12px] font-medium outline-none select-none transition-colors',
         'focus:bg-[#F1F3F7] data-[disabled]:pointer-events-none data-[disabled]:opacity-45 [&_svg]:shrink-0',
         destructive
           ? 'text-[#BE123C] focus:bg-[#F43F5E]/[0.08] focus:text-[#BE123C]'
@@ -74,7 +74,7 @@ export function MenuCheckboxItem({
     <DropdownMenu.CheckboxItem
       checked={checked}
       className={cn(
-        'relative flex cursor-pointer items-center gap-2 rounded-lg py-2 pr-2.5 pl-8 text-[12px] font-medium text-brand-soil outline-none select-none focus:bg-[#F1F3F7]',
+        'relative flex cursor-pointer items-center gap-2 rounded-[3px] py-1.5 pr-2.5 pl-8 text-[12px] font-medium text-brand-soil outline-none select-none focus:bg-[#F1F3F7]',
         className,
       )}
       {...props}
@@ -93,7 +93,7 @@ export function MenuSubTrigger({ className, children, ...props }: ComponentProps
   return (
     <DropdownMenu.SubTrigger
       className={cn(
-        'flex cursor-pointer items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-[12px] font-medium text-brand-soil outline-none focus:bg-[#F1F3F7]',
+        'flex cursor-pointer items-center justify-between gap-2 rounded-[3px] px-2.5 py-1.5 text-[12px] font-medium text-brand-soil outline-none focus:bg-[#F1F3F7]',
         className,
       )}
       {...props}
@@ -115,7 +115,7 @@ export function MenuSubPanel({
       <DropdownMenu.SubContent
         sideOffset={4}
         className={cn(
-          'z-50 min-w-[160px] rounded-xl border border-[#E5E8EF] bg-white p-1 shadow-[0_12px_32px_-12px_rgba(10,14,26,0.16)] outline-none',
+          'z-50 min-w-[160px] rounded-[5px] border border-[#E5E8EF] bg-white p-1 shadow-[0_10px_28px_-10px_rgba(10,14,26,0.16)] outline-none',
           className,
         )}
         {...props}

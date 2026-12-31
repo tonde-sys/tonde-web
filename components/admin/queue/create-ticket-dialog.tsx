@@ -74,7 +74,7 @@ export function CreateTicketDialog({
       maxWidthClass="max-w-[540px]"
       footer={
         <>
-          <AdminButton variant="secondary" onClick={() => onOpenChange(false)}>Annuler</AdminButton>
+          <AdminButton variant="soft" onClick={() => onOpenChange(false)}>Annuler</AdminButton>
           <AdminButton variant="primary" icon={Plus} loading={isSubmitting} onClick={handleSubmit(submit)}>
             Créer le ticket
           </AdminButton>
@@ -141,8 +141,8 @@ export function CreateTicketDialog({
               ))}
             </select>
           </div>
-          <label className="flex h-10 cursor-pointer items-center gap-2.5 rounded-lg border border-[#E5E8EF] px-3 text-[12px] font-medium text-brand-soil">
-            <input type="checkbox" {...register('hasAppointment')} className="h-4 w-4 rounded accent-[#0B0F17]" />
+          <label className="flex h-9 cursor-pointer items-center gap-2.5 rounded-[4px] border border-[#E5E8EF] px-3 text-[12px] font-medium text-brand-soil">
+            <input type="checkbox" {...register('hasAppointment')} className="h-4 w-4 rounded-[3px] accent-[#0B0F17]" />
             Visiteur avec rendez-vous
           </label>
         </div>

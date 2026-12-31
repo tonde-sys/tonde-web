@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils';
 
 function KeyRow({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="grid grid-cols-[112px_1fr] items-center gap-x-4 py-1.5 text-[12px]">
+    <div className="grid grid-cols-[110px_1fr] items-center gap-x-4 py-1.5 text-[12px]">
       <span className="text-[#64708A]">{label}</span>
       <div className="flex items-center justify-end text-right font-medium text-brand-soil">{children}</div>
     </div>
@@ -24,7 +24,7 @@ function StepRow({ icon: Icon, title, sub, right, done }: { icon: LucideIcon; ti
   return (
     <div className="flex items-start justify-between gap-3 py-2.5">
       <div className="flex min-w-0 items-start gap-3">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#F1F3F7] text-[#64708A]">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] bg-[#F1F3F7] text-[#64708A]">
           <Icon size={14} strokeWidth={1.8} />
         </span>
         <div className="min-w-0">
@@ -59,7 +59,7 @@ export function ParcoursSection({ ticket, guichets, now }: { ticket: QueueTicket
   return (
     <section>
       <div className="mb-2 flex items-center justify-between">
-        <h3 className="text-[14px] font-semibold text-brand-soil">Parcours</h3>
+        <h3 className="text-[13px] font-bold text-brand-soil">Parcours</h3>
         <span className="text-[12px] font-normal text-[#94A3B8]">{2 + ticket.extraServices.length} étapes</span>
       </div>
       <div className="divide-y divide-[#F6F7FA]">
@@ -81,7 +81,7 @@ export function ParcoursSection({ ticket, guichets, now }: { ticket: QueueTicket
         </div>
         <div className="flex items-center justify-between">
           <span className="text-[12px] font-medium text-[#64708A]">Temps total {ticket.completedAt ? 'passé' : 'écoulé'}</span>
-          <span className="text-[14px] font-semibold tabular-nums text-brand-soil">{formatDurationFr(Math.max(0, end - ticket.createdAt))}</span>
+          <span className="text-[13px] font-bold tabular-nums text-brand-soil">{formatDurationFr(Math.max(0, end - ticket.createdAt))}</span>
         </div>
       </div>
     </section>
@@ -103,7 +103,7 @@ export function InformationsSection({
 
   return (
     <section>
-      <h3 className="mb-3 text-[14px] font-semibold text-brand-soil">Informations</h3>
+      <h3 className="mb-3 text-[13px] font-bold text-brand-soil">Informations</h3>
       <KeyRow label="Numéro"><span className="font-mono text-[12px] font-semibold">{ticket.code}</span></KeyRow>
       <KeyRow label="Statut"><TicketStatusBadge status={ticket.status} /></KeyRow>
       <KeyRow label="Priorité"><PriorityBadge priority={ticket.priority} /></KeyRow>
@@ -116,13 +116,13 @@ export function InformationsSection({
       <KeyRow label="Canal"><span>{CHANNEL_META[ticket.channel].label}</span></KeyRow>
       <KeyRow label="Position">{position != null ? <span>{position}{position === 1 ? 'er' : 'e'} dans la file</span> : '—'}</KeyRow>
       <div className="pt-2">
-        <div className="grid grid-cols-[112px_1fr] items-center gap-x-4 text-[12px]">
+        <div className="grid grid-cols-[110px_1fr] items-center gap-x-4 text-[12px]">
           <span className="text-[#64708A]">Seuil SLA</span>
           <span className="text-right font-medium tabular-nums text-brand-soil">{slaMaxWaitMinutes} min</span>
         </div>
         <div className="mt-2 flex items-center gap-3">
-          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#F1F3F7]">
-            <div className={cn('h-full rounded-full transition-all duration-500', barClass)} style={{ width: `${Math.min(100, pct)}%` }} />
+          <div className="h-1 flex-1 overflow-hidden rounded-[2px] bg-[#F1F3F7]">
+            <div className={cn('h-full rounded-[2px] transition-all duration-500', barClass)} style={{ width: `${Math.min(100, pct)}%` }} />
           </div>
           <span className={cn('text-[11px] font-medium tabular-nums', pct > 100 ? 'text-[#BE123C]' : 'text-[#64708A]')}>{pct} %</span>
         </div>
@@ -133,7 +133,7 @@ export function InformationsSection({
           <KeyRow label="Premier appel"><span className="tabular-nums">{ticket.calledAt ? formatClock(ticket.calledAt) : '—'}</span></KeyRow>
           {ticket.completedAt && <KeyRow label="Clôture"><span className="tabular-nums">{formatClock(ticket.completedAt)}</span></KeyRow>}
           {ticket.notes && (
-            <div className="mt-2 rounded-lg bg-[#F8FAFC] px-3 py-2 text-[11px] leading-relaxed text-[#475569]">{ticket.notes}</div>
+            <div className="mt-2 rounded-[4px] bg-[#F8FAFC] px-3 py-2 text-[11px] leading-relaxed text-[#475569]">{ticket.notes}</div>
           )}
         </div>
       )}
@@ -147,7 +147,7 @@ export function InformationsSection({
 export function VisitorSection({ ticket, canViewPhone }: { ticket: QueueTicket; canViewPhone: boolean }) {
   return (
     <section>
-      <h3 className="mb-3 text-[14px] font-semibold text-brand-soil">Visiteur</h3>
+      <h3 className="mb-3 text-[13px] font-bold text-brand-soil">Visiteur</h3>
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1">
           <KeyRow label="Nom">
@@ -166,7 +166,7 @@ export function VisitorSection({ ticket, canViewPhone }: { ticket: QueueTicket; 
             {ticket.hasAppointment ? <span className="tabular-nums">{ticket.appointmentTime ?? 'Oui'}</span> : <span className="font-normal text-[#64708A]">Sans rendez-vous</span>}
           </KeyRow>
         </div>
-        <AvatarInitials name={ticket.clientName} size={56} className="rounded-xl" />
+        <AvatarInitials name={ticket.clientName} size={56} className="rounded-[4px]" />
       </div>
     </section>
   );
@@ -177,7 +177,7 @@ export function ChronologySection({ ticket }: { ticket: QueueTicket }) {
   return (
     <section>
       <div className="mb-4 flex items-center justify-between">
-        <h3 className="text-[14px] font-semibold text-brand-soil">Journal des événements</h3>
+        <h3 className="text-[13px] font-bold text-brand-soil">Journal des événements</h3>
         <span className="text-[11px] text-[#94A3B8]">Événements horodatés locaux</span>
       </div>
       <ol className="ml-1.5 border-l border-[#E5E8EF] pl-4">

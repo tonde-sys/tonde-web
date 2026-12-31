@@ -52,7 +52,7 @@ export function GuichetsView({
           <div
             key={g.id}
             onClick={() => onOpenGuichet(g.id)}
-            className="group flex cursor-pointer flex-col justify-between rounded-xl border border-[#E5E8EF] bg-white p-4 transition-colors duration-150 hover:border-[#CBD5E1]"
+            className="group flex cursor-pointer flex-col justify-between rounded-[4px] border border-[#E5E8EF] bg-white p-4 transition-colors duration-150 hover:border-[#CBD5E1]"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
@@ -65,7 +65,7 @@ export function GuichetsView({
                         <button
                           type="button"
                           aria-label={`Actions du guichet ${g.code}`}
-                          className="ml-0.5 flex h-6 w-6 items-center justify-center rounded-md text-[#94A3B8] hover:bg-[#F1F3F7] hover:text-brand-soil cursor-pointer"
+                          className="ml-0.5 flex h-6 w-6 items-center justify-center rounded-[3px] text-[#94A3B8] hover:bg-[#F1F3F7] hover:text-brand-soil cursor-pointer"
                         >
                           <MoreHorizontal size={14} />
                         </button>
@@ -150,7 +150,7 @@ export function GuichetsView({
                   <button
                     type="button"
                     onClick={(e) => { e.stopPropagation(); onCallNext(g.id); }}
-                    className="shrink-0 rounded-md bg-[#0B0F17] px-2 py-1 text-[11px] font-medium text-white transition-colors hover:bg-[#1E293B] cursor-pointer"
+                    className="shrink-0 rounded-[4px] bg-[#0B0F17] px-2 py-1 text-[11px] font-medium text-white transition-colors hover:bg-[#1E293B] cursor-pointer"
                   >
                     Suivant
                   </button>

@@ -39,9 +39,9 @@ export function SaveViewDialog({
               type="button"
               disabled={exists}
               onClick={() => { onAdd(p.preset, p.label); onOpenChange(false); }}
-              className="flex w-full items-center gap-3 rounded-lg border border-[#E5E8EF] px-3 py-2.5 text-left transition-colors hover:bg-[#F8FAFC] disabled:opacity-50 cursor-pointer"
+              className="flex w-full items-center gap-3 rounded-[4px] border border-[#E5E8EF] px-3 py-2.5 text-left transition-colors hover:bg-[#F8FAFC] disabled:opacity-50 cursor-pointer"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[#F1F3F7] text-[#64708A]"><Icon size={15} /></span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#F3F4F6] text-[#475569]"><Icon size={15} /></span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[13px] font-medium text-brand-soil">{p.label}</span>
                 <span className="block text-[11px] text-[#64708A]">{p.description}</span>
@@ -57,7 +57,7 @@ export function SaveViewDialog({
           <p className="mb-2 text-[12px] font-medium text-brand-soil">Vos vues</p>
           <ul className="space-y-1.5">
             {savedViews.map((v) => (
-              <li key={v.id} className="flex items-center justify-between rounded-lg bg-[#F8FAFC] px-3 py-2 text-[12px]">
+              <li key={v.id} className="flex items-center justify-between rounded-[4px] bg-[#F8FAFC] px-3 py-2 text-[12px]">
                 <button type="button" onClick={() => { onSelect(v.id); onOpenChange(false); }} className="font-medium text-brand-soil hover:text-brand-forest cursor-pointer">
                   {v.label}
                 </button>

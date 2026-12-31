@@ -48,7 +48,7 @@ export function ReassignAgentDialog({
       description="Choisissez l’agent qui prendra en charge ce guichet."
       footer={
         <>
-          <AdminButton variant="secondary" onClick={() => onOpenChange(false)}>Annuler</AdminButton>
+          <AdminButton variant="soft" onClick={() => onOpenChange(false)}>Annuler</AdminButton>
           <AdminButton variant="primary" onClick={handleSubmit(submit)}>Confirmer l’affectation</AdminButton>
         </>
       }
@@ -61,7 +61,7 @@ export function ReassignAgentDialog({
           <label
             key={name}
             className={cn(
-              'flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2 transition-colors',
+              'flex cursor-pointer items-center gap-3 rounded-[4px] border px-3 py-2 transition-colors',
               selected === name ? 'border-[#0B0F17] bg-[#F8FAFC]' : 'border-[#E5E8EF] hover:bg-[#F8FAFC]',
             )}
           >

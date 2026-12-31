@@ -45,12 +45,12 @@ export function AdminSidebar({
             alt="TONDE"
             width={26}
             height={26}
-            className="h-[26px] w-[26px] shrink-0 rounded-[7px] object-cover"
+            className="h-[26px] w-[26px] shrink-0 rounded-[4px] object-cover"
           />
           {!compact && <span className="truncate text-[15px] font-semibold tracking-[-0.02em] text-white">TONDE</span>}
         </Link>
         {isMobile ? (
-          <button type="button" onClick={onCloseMobile} aria-label="Fermer le menu" className="rounded-md p-1.5 text-white/50 hover:bg-white/[0.06] hover:text-white">
+          <button type="button" onClick={onCloseMobile} aria-label="Fermer le menu" className="rounded-[3px] p-1.5 text-white/50 hover:bg-white/[0.06] hover:text-white">
             <X size={16} />
           </button>
         ) : !compact && onToggleCollapse ? (
@@ -59,7 +59,7 @@ export function AdminSidebar({
             onClick={onToggleCollapse}
             aria-label="Réduire la barre latérale"
             title="Réduire le menu"
-            className="rounded-md p-1.5 text-white/40 transition-colors hover:bg-white/[0.06] hover:text-white cursor-pointer"
+            className="rounded-[3px] p-1.5 text-white/40 transition-colors hover:bg-white/[0.06] hover:text-white cursor-pointer"
           >
             <PanelLeftClose size={15} />
           </button>
@@ -69,7 +69,7 @@ export function AdminSidebar({
             onClick={onToggleCollapse}
             aria-label="Déployer la barre latérale"
             title="Déployer le menu"
-            className="absolute top-20 -right-3 z-10 hidden rounded-md border border-[#E5E8EF] bg-white p-1 text-brand-soil shadow-sm lg:block cursor-pointer"
+            className="absolute top-20 -right-3 z-10 hidden rounded-[4px] border border-[#E5E8EF] bg-white p-1 text-brand-soil shadow-sm lg:block cursor-pointer"
           >
             <PanelLeft size={13} />
           </button>
@@ -83,15 +83,15 @@ export function AdminSidebar({
           onClick={onOpenPalette}
           title={compact ? 'Rechercher (Ctrl+K)' : undefined}
           className={cn(
-            'flex w-full items-center rounded-lg border border-white/[0.07] bg-white/[0.04] text-[12px] text-white/40 transition-colors hover:bg-white/[0.07] hover:text-white/65 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-brand-sprout/40',
-            compact ? 'h-9 justify-center' : 'h-8 gap-2 px-2.5',
+            'flex w-full items-center rounded-[4px] border border-white/[0.07] bg-white/[0.04] text-[12px] text-white/40 transition-colors hover:bg-white/[0.07] hover:text-white/65 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-brand-sprout/40',
+            compact ? 'h-8 justify-center' : 'h-8 gap-2 px-2.5',
           )}
         >
           <Search size={13} />
           {!compact && (
             <>
               <span className="flex-1 text-left">{SEARCH_PLACEHOLDER[lang]}</span>
-              <kbd className="rounded bg-white/[0.07] px-1.5 py-0.5 font-mono text-[10px] text-white/40">⌘K</kbd>
+              <kbd className="rounded-[3px] bg-white/[0.07] px-1.5 py-0.5 font-mono text-[10px] text-white/40">⌘K</kbd>
             </>
           )}
         </button>
@@ -115,7 +115,7 @@ export function AdminSidebar({
             >
               <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" />
               <span>Mode démo</span>
-              <span className="rounded bg-white/[0.07] px-1.5 py-0.5 text-[10px] text-white/45">local</span>
+              <span className="rounded-[3px] bg-white/[0.07] px-1.5 py-0.5 text-[10px] text-white/45">local</span>
             </span>
           )}
           <NotificationsPopover collapsed={compact} side="right" />
@@ -127,7 +127,7 @@ export function AdminSidebar({
               type="button"
               aria-label="Menu du profil utilisateur"
               className={cn(
-                'flex w-full items-center gap-2.5 rounded-lg text-left transition-colors hover:bg-white/[0.06] cursor-pointer outline-none',
+                'flex w-full items-center gap-2.5 rounded-[4px] text-left transition-colors hover:bg-white/[0.06] cursor-pointer outline-none',
                 compact ? 'justify-center p-1.5' : 'px-2 py-2',
               )}
             >
@@ -152,7 +152,7 @@ export function AdminSidebar({
               <LanguageInlineSwitch />
             </div>
             <MenuSub>
-              <MenuSubTrigger className="mx-1">Rôle RBAC (test) · {role}</MenuSubTrigger>
+              <MenuSubTrigger>Rôle RBAC (test) · {role}</MenuSubTrigger>
               <MenuSubPanel>
                 <MenuLabel>Simuler un rôle</MenuLabel>
                 {testableRoles.map((r) => (

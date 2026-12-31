@@ -41,7 +41,7 @@ export function IncompleteDialog({
       description="Le passage est clos au statut « Incomplet » et le motif est consigné dans la chronologie."
       footer={
         <>
-          <AdminButton variant="secondary" onClick={() => onOpenChange(false)}>Annuler</AdminButton>
+          <AdminButton variant="soft" onClick={() => onOpenChange(false)}>Annuler</AdminButton>
           <AdminButton variant="primary" icon={FileWarning} loading={isSubmitting} onClick={handleSubmit(submit)}>
             Confirmer
           </AdminButton>

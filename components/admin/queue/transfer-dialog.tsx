@@ -60,17 +60,17 @@ export function TransferDialog({
       description="Réorientez le dossier vers un autre service de l’agence."
       footer={
         <>
-          <AdminButton variant="secondary" onClick={() => onOpenChange(false)}>Annuler</AdminButton>
+          <AdminButton variant="soft" onClick={() => onOpenChange(false)}>Annuler</AdminButton>
           <AdminButton variant="primary" icon={ArrowRightLeft} onClick={handleSubmit(submit)}>
             Transférer
           </AdminButton>
         </>
       }
     >
-      <div className="mb-4 flex flex-wrap items-center gap-1.5 rounded-lg bg-[#F8FAFC] px-3 py-2.5">
+      <div className="mb-4 flex flex-wrap items-center gap-1.5 rounded-[4px] bg-[#F8FAFC] px-3 py-2.5">
         <span className="mr-1 text-[11px] text-[#64708A]">Sélection :</span>
         {selectedTickets.slice(0, 6).map((t) => (
-          <span key={t.id} className="rounded bg-white px-1.5 py-0.5 font-mono text-[11px] font-semibold text-brand-soil ring-1 ring-[#E5E8EF]">{t.code}</span>
+          <span key={t.id} className="rounded-[3px] bg-white px-1.5 py-0.5 font-mono text-[11px] font-semibold text-brand-soil ring-1 ring-[#E5E8EF]">{t.code}</span>
         ))}
         {selectedTickets.length > 6 && <span className="text-[11px] text-[#64708A]">+{selectedTickets.length - 6}</span>}
       </div>
@@ -86,7 +86,7 @@ export function TransferDialog({
         <div>
           <FieldLabel hint="Laisser vide pour laisser le moteur orienter vers tout guichet libre du service.">Guichet de préférence (optionnel)</FieldLabel>
           <div className="space-y-1.5">
-            <label className={cn('flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 text-[12px] transition-colors', !watchedGuichet ? 'border-[#0B0F17] bg-[#F8FAFC]' : 'border-[#E5E8EF] hover:bg-[#F8FAFC]')}>
+            <label className={cn('flex cursor-pointer items-center gap-2.5 rounded-[4px] border px-3 py-2 text-[12px] transition-colors', !watchedGuichet ? 'border-[#0B0F17] bg-[#F8FAFC]' : 'border-[#E5E8EF] hover:bg-[#F8FAFC]')}>
               <input type="radio" value="" {...register('guichetId')} className="accent-[#0B0F17]" />
               <span className="font-medium text-brand-soil">Tout guichet disponible pour {watchedService}</span>
             </label>
@@ -94,7 +94,7 @@ export function TransferDialog({
               <label
                 key={g.id}
                 className={cn(
-                  'flex items-center gap-2.5 rounded-lg border px-3 py-2 text-[12px] transition-colors',
+                  'flex items-center gap-2.5 rounded-[4px] border px-3 py-2 text-[12px] transition-colors',
                   g.state === 'closed' ? 'cursor-not-allowed opacity-45' : 'cursor-pointer',
                   watchedGuichet === g.id ? 'border-[#0B0F17] bg-[#F8FAFC]' : 'border-[#E5E8EF] hover:bg-[#F8FAFC]',
                 )}
@@ -113,7 +113,7 @@ export function TransferDialog({
           </div>
         </div>
 
-        <div className="flex items-start gap-2 rounded-lg bg-[#E8F4FD] px-3 py-2.5 text-[11.5px] leading-relaxed text-[#0369A1]">
+        <div className="flex items-start gap-2 rounded-[4px] bg-[#E8F4FD] px-3 py-2.5 text-[11.5px] leading-relaxed text-[#0369A1]">
           <Info size={14} className="mt-0.5 shrink-0" />
           <span>Les tickets transférés rejoignent la file du service cible au statut « En attente ». Le guichet indiqué est une préférence d’orientation, sans appel automatique.</span>
         </div>

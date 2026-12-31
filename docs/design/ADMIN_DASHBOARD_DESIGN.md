@@ -1,6 +1,6 @@
 # TONDE Web Admin — Charte Design de Référence « Mote Clean × TONDE »
 
-> **Version 1.0 — 31 décembre 2026 — Branche `admin_design`**
+> **Version 1.2 — 31 décembre 2026 — Branche `admin_design`** *(révision fidélité exemplaire Mote : angles droits 4–5px, surfaces blanches continues sans cartes englobantes, en-têtes de drawers/modèles exacts, badges sans fond, scrollbar custom)*
 > **Statut : DOCUMENT DE RÉFÉRENCE OBLIGATOIRE — SOURCE DE VÉRITÉ UX/UI DU DASHBOARD ADMIN**
 > Décideur produit : Vital (Tech Lead) · Direction visuelle validée par le propriétaire du projet à partir de 4 captures « Mote ».
 
@@ -15,12 +15,34 @@
    - `docs/design/references/mote-04-orders-rail-bulkbar.png` → **référence maîtresse** (vue d'ensemble équilibrée : sidebar, titre, pills, tableau, rail droit, mini-carte flottante, barre bulk).
    - `docs/design/references/mote-01-orders-quick-preview.png` → variante collage, mini-carte flottante compacte à header sombre.
    - `docs/design/references/mote-02-order-drawer-slideover.png` → drawer latéral droit pleine hauteur, bouton noir avec raccourci, key-value en 2 colonnes, bloc carte (`Delivery`).
-   - `docs/design/references/mote-03-inventory-kpis-drawer.png` → bandeau de 3 gros KPI sans boîtes, tabs vues (`All` pilule noire), drawer avec vignette à droite + courbe minimaliste + switch `Compare to period`.
+   - `docs/design/references/mote-03-inventory-kpis-drawer.png` → bandeau de 3 gros KPI sans boîtes, tabs vues (`All` bloc noir rectangulaire `rounded-[4px]`), drawer avec header empilé (`↗ ×` nus au-dessus du titre 22px bold sur 3 lignes, `Edit ⌘E` noir + `Print`/`Duplicate` gris clair `soft` + `⋯` inline, `Product info` key-value + vignette 56px à droite + courbe minimaliste + switch `Compare to period`).
 3. **Respecter la règle absolue de migration : PAGE PAR PAGE.**
    - ❌ **Jamais** de refonte massive de toutes les pages en un seul commit.
    - ❌ **Jamais** toucher au design du site public / landing (`app/(landing)`, `components/landing*`, tokens landing).
    - ✅ On livre **une page pilote à la fois**, validée visuellement (capture navigateur) avant d'enchainer sur la suivante.
 4. Ne pas confondre les règles de ce document avec celles de la landing v2 (`Sora` + boutons indigo `rounded-full` géants sur fond sombre) ni avec l'ancien skill « Dark Fintech 100 % sombre » : **le Dashboard Admin adopte ici le workspace clair à sidebar sombre des images, avec NOS couleurs TONDE** (décision explicite du propriétaire : *« TU GARDES NOS PROPRES COULEURS À NOUS MAIS LA TYPO ET LE UX/UI RESSEMBLERONT À CE QUE TU VOIS SUR LES IMAGES »*).
+
+### 0.1 RÈGLE D'OR v1.2 — CE QUI FAIT LE VRAI VISUEL DES 4 IMAGES (NON NÉGOCIABLE)
+
+Retour explicite du propriétaire sur le pilote v1.1 : *« Les contours du site sont trop arrondis, pourtant ceux des images que je t'ai donnés ne le sont pas. Même les modèles ne respectent pas le header que je vois sur ces images là. »* En relisant au pixel près les 4 captures, voici les **6 lois visuelles** qui priment sur toute habitude « card UI » ou ancienne règle 12px :
+
+1. **Angles courts et nets : `rounded-[4px]` partout (4px) à `rounded-[5px]` (5px) max.** ❌ `rounded-xl` (12px), `rounded-lg` (8px), `rounded-md` (6px sur des boutons/cartes) sont **interdits** dans l'admin. Les **seules** choses rondes (`rounded-full`) du dashboard sont : **les Filter Pills** (`Service ⌄`, `Priorité ⌄`, `Tous les filtres ⌄`), **les avatars de personnes**, et les pastilles/barres de progression fines. Même le tab de vue actif (`Tous` / `All`) est un **rectangle noir `rounded-[4px]`**, pas une capsule pilule. La bulk bar est un **rectangle noir `rounded-[4px]`**, pas une capsule.
+2. **Le workspace est UNE surface blanche continue (`<main>` en `bg-white`).** Pas de fond gris `#F7F8FA` autour des cartes. **Le tableau de données n'a NI bordure englobante NI rayon NI fond de carte séparé** : ses en-têtes (`th` gris 12px) reposent directement sur le blanc avec un filet bas `#E5E8EF`, et les lignes sont séparées par des filets `#EEF1F6`. De même, **le rail droit et le bandeau KPI (`KpiStrip`) ne sont PAS enfermés dans des boîtes bordées** (rail séparé du tableau par un simple filet vertical `border-l border-[#EEF1F6] pl-5` et des filets horizontaux internes). Les cartes bordées `rounded-[4px]` ne s'emploient que pour des objets réellement autonomes en grille (carte d'un guichet en vue « Guichets », option radio de formulaire, miniature Leaflet).
+3. **Statuts = pastille 6px (ou petite coche/croix 11px) + texte coloré SANS FOND PILULE.** Comme `✓ Paid` (vert) et `✕ Cancelled` (rose sourd) sur les images : aucun fond teinté à 10 % autour des statuts (`En attente`, `Appelé`, `En service`…). La couleur est portée par la pastille et le texte (`#92400E`, `#0E7490`, `#047857`, `#475569`, `#BE123C`, `#C2410C`), `font-medium text-[12px]`. (Exception tolérée hors badges : le tag compteur `1` à l'intérieur d'une Filter Pill active reste un carré noir `rounded-[3px]`.)
+4. **En-tête du Drawer latéral = exactement images 2 & 3 (`Order #4567` et `Stihl TS 800…`), angles `0px` (docké plein écran) :**
+   - Tout en haut à droite, **AVANT** le titre : `↗` (`ArrowUpRight` ou `Minimize2` si agrandi) et `×` **nus, sans boîte de bouton autour** (`p-1 text-[#475569] hover:text-brand-soil`, gap `gap-2`).
+   - En dessous : **très grand titre noir gras** `text-[22px] font-bold leading-[1.18] tracking-[-0.03em]` qui prend toute la largeur et peut passer sur 2–3 lignes.
+   - En dessous : badges pastille+texte (espacés `gap-3`) + sous-titre gris discret `text-[12px] text-[#64708A]`.
+   - En dessous : **rangée d'actions compacte** : bouton noir `primary` avec chip raccourci `kbd` (`Appeler [A]`), puis boutons secondaires **`soft` gris clair plein sans bordure** (`bg-[#F3F4F6] text-brand-soil hover:bg-[#E8EAEF]` — comme `Print` et `Duplicate` sur l'image 2/3, pas de gros rectangles outline blancs), et le `⋯` **juste à côté d'eux (`ml-1`), jamais poussé à l'extrême droite par `ml-auto`**.
+   - **Séparateur filet `border-b border-[#EEF1F6]`**, puis **onglets soulignés dans le corps** avec compteur gris façon `Order items 2` (`Parcours 2` · `Chronologie 1`), actif `border-b-2 border-[#0B0F17] font-semibold`, inactif `border-transparent text-[#64708A]`. **Pas de barre de pied `footer` avec raccourcis** sur le drawer ticket.
+5. **En-tête et pied de la Quick-Preview = exactement images 1 & 4 :**
+   - `w-[320px]`, coins **`rounded-[5px]`** (presque carrés), ombre fine et nette (pas un halo énorme), header Midnight **fin** (`px-3 py-2`, icône document/carré `size={12}` + `Ticket B-042` en `text-[12px] font-semibold`, à droite icônes **`↗`/`⊡` et `×` nues**).
+   - Corps compact `p-3` (`px-3.5 py-3`) : 3 lignes d'infos à icônes grises foncées (`size={12} text-[#475569]`), onglets soulignés `text-[11.5px]`, items avec **miniatures carrées `h-7 w-7 rounded-[3px]`**, ligne `Total :` / durée en gras.
+   - **Pied : 4 actions nues texte + icône réparties sur toute la largeur (`justify-between`)** exactement comme `↑ Export  ⧉ Duplicate  🖨 Print  ⋯` : `Appeler` (ou `Terminer`), `Transférer`, `Imprimer` (`Printer`), et `⋯` à l'extrême droite — en `text-[11px] font-semibold text-brand-soil`, **sans aucun bouton encadré**.
+6. **Modales centrées & Bulk bar & Scrollbars :**
+   - **Modales centrées** (`AdminModal`, `⌘K`) : `rounded-[6px]` max, titre `text-[19px] font-bold tracking-[-0.02em]`, bouton `×` **nu** en haut à droite, inputs `h-9 rounded-[4px] border-[#E5E8EF]`, pied `bg-[#FAFAFA]` à filet haut.
+   - **Bulk bar** : rectangle noir **`rounded-[4px]` de hauteur ~32px (`h-8`)** : `[× dans un carré gris foncé rounded-[3px]]` + `Sélection` / compteur dans un chip sombre `bg-white/12 rounded-[3px]` + boutons nus texte+icône blancs `h-6 rounded-[3px] text-[11px]` + `⋯` final.
+   - **Scrollbars custom OBLIGATOIRES (jamais la barre Windows native grise) :** piste **transparente** (`track` et `corner` à `bg-transparent`), thumb fin arrondi **blanc translucide sur la sidebar sombre** (`rgba(255,255,255,0.30)`, survol `0.50`, largeur `5px`) et **gris-ardoise doux sur les zones blanches** (`rgba(100,112,138,0.25)`, survol `0.4`, largeur `6px`). Implémenté via les constantes partagées `SCROLLBAR_DARK` et `SCROLLBAR_LIGHT` de **`lib/admin-scrollbar.ts`** (variantes arbitraires Tailwind `[&::-webkit-scrollbar…]` uniquement dans Blink), appliquées à `<nav>` de la sidebar, au `<main>` du workspace, au corps des drawers et modales, et aux listes de popovers. **Interdit de poser `scrollbar-width: thin` OU `scrollbar-color` non `auto` sur ces éléments dans Chrome/Edge** : l'un comme l'autre fait ignorer `::-webkit-scrollbar` par Blink (sous Windows ça affiche la barre native grise de 15px). Pour Firefox, `scrollbar-color` est scopé via `@supports (-moz-appearance: none)` uniquement.
 
 ---
 
@@ -53,8 +75,8 @@ Dans `app/globals.css`, les variables `--color-brand-*` ont des **noms historiqu
 
 | Classe Tailwind disponible | Valeur réelle | Rôle dans le design « Mote × TONDE » |
 |---|---|---|
-| `bg-brand-canvas` / `bg-background` | `#F7F8FA` | Fond général de la zone de travail claire |
-| `bg-brand-cream` / `bg-card` / `bg-white` | `#FFFFFF` | Cartes, conteneur de tableau, drawer, popovers |
+| `bg-brand-canvas` / `bg-background` | `#F7F8FA` | Réservé aux rares puits secondaires (fond interne Kanban léger, chips neutres) — **PAS** au fond `<main>` en v1.2 |
+| `bg-brand-cream` / `bg-card` / `bg-white` | `#FFFFFF` | **Surface continue du workspace `<main>`**, tableau (sans boîte), rail, KPI, drawer, modales, popovers |
 | `bg-brand-deep` | `#0A0E1A` | Sidebar, header de la quick-preview, surfaces sombres |
 | `text-brand-soil` / `bg-[#0B0F17]` | `#0B0F17` | Texte principal (Ink) **et boutons primaires noirs** |
 | `text-brand-forest` / `bg-brand-forest` | `#6C47FF` | **Attention : c'est notre VIOLET**, pas du vert forêt. Accent de marque. |
@@ -76,7 +98,7 @@ Dans `app/globals.css`, les variables `--color-brand-*` ont des **noms historiqu
    - pour du **texte** associé au cyan sur fond clair, utiliser `#0E7490` (cyan foncé lisible) ou `text-brand-soil` ;
    - sur fond sombre (`#0A0E1A`), le texte cyan `#00D4FF` est parfaitement lisible.
 4. **Pas de dégradés décoratifs, pas de verre dépoli (`backdrop-blur`) sur les cartes.** Surfaces planes, nettes, opaques. Seule exception : voile de drawer `bg-[#0B0F17]/[0.06]` très léger.
-5. **Ombres réservées aux éléments flottants.** Une carte posée sur le canvas n'a **pas d'ombre** (juste `border border-[#E5E8EF]`), ou au maximum `shadow-[0_1px_2px_rgba(10,14,26,0.03)]`. Les ombres portées servent aux popovers, menus, quick-preview, drawer et barre bulk.
+5. **Pas de boîtes englobantes superflues, ombres réservées aux éléments flottants.** Tableau, bandeau KPI et rail droit reposent **directement sur le `<main>` blanc** sans contour externe (juste des filets `#E5E8EF` / `#EEF1F6`). Une éventuelle carte autonome (guichet en grille, bloc analytique) a `rounded-[4px] border border-[#E5E8EF] bg-white` **sans ombre**. Les ombres portées servent uniquement aux popovers, menus, quick-preview, drawer et barre bulk.
 6. **Isolation CSS vis-à-vis de la landing.** `app/globals.css` est partagé avec le site public. Pour le dashboard, on utilise **les classes Tailwind existantes + tokens scopés** (ex: variables CSS définies sous une classe wrapper `admin-shell` dans `app/(dashboard)/layout.tsx` ou un fichier CSS importé uniquement par `(dashboard)`). **On ne modifie jamais les valeurs de `:root` de `app/globals.css`**, sinon la landing change de couleurs.
 7. **Niveau de couleur dominant : 80 % neutres** (blanc, `#F7F8FA`, `#F1F3F7`, `#E5E8EF`, `#0B0F17`, gris), **15 % couleurs sémantiques** (pastilles de statut, alertes), **5 % accents marque** (violet `#6C47FF`, cyan `#00D4FF`). C'est ce ratio qui rend les captures « propres et pro ».
 
@@ -103,8 +125,9 @@ Dans `app/globals.css`, les variables `--color-brand-*` ont des **noms historiqu
 | Sous-titre de page (optionnel, 1 ligne max) | `text-[13px] font-normal text-[#64708A]` | Ex: `Agence Siège · Bujumbura · Données en temps réel` |
 | **Valeur de KPI héro (strip)** | `text-[28px] sm:text-[30px] font-semibold leading-none tracking-[-0.03em] tabular-nums text-brand-soil` | Le chiffre est AU-DESSUS du label (style `1,582` image 3) |
 | Label de KPI héro | `mt-2 text-[12px] font-normal leading-snug text-[#64708A]` | Ex: `Temps d'attente moyen (AWT)` |
-| Titre de drawer / panneau principal | `text-[19px] sm:text-[20px] font-semibold leading-snug tracking-[-0.02em] text-brand-soil` | Comme `Order #4567` dans le drawer image 2 |
-| Titre de section dans drawer / carte (`h2`/`h3`) | `text-[14px] font-semibold leading-snug tracking-[-0.01em] text-brand-soil` | Comme `Order items`, `Contacts`, `Product info`, `Sales statistics` |
+| Titre de drawer (`Dialog.Title`) | `text-[22px] font-bold leading-[1.18] tracking-[-0.03em] text-[#0B0F17]` | **Gras 700** comme `Order #4567` (image 2) et `Stihl TS 800 cut-off…` sur 3 lignes (image 3). Pleine largeur sous la rangée `↗ ×`. |
+| Titre de modale centrée | `text-[19px] font-bold leading-snug tracking-[-0.02em] text-brand-soil` | Gras et compact, `×` nue à droite |
+| Titre de section dans drawer / panneau (`h2`/`h3`) | `text-[13px] font-bold leading-snug tracking-[-0.01em] text-brand-soil` | Comme `Order items`, `Contacts`, `Product info`, `Sales statistics` (petits titres très nets en gras) |
 | **En-tête de colonne de tableau (`th`)** | `text-[12px] font-medium leading-normal text-[#64708A]` (casse normale : `Ticket`, `Visiteur`, `Statut`…) | ❌ **Jamais** `uppercase tracking-[0.16em] text-[10px]` (ancien `.app-table`) |
 | **Cellule primaire** (nom, service) | `text-[13px] font-medium text-brand-soil` | Net et lisible |
 | Cellule secondaire | `text-[13px] font-normal text-[#334155]` | Texte courant de tableau |
@@ -113,7 +136,7 @@ Dans `app/globals.css`, les variables `--color-brand-*` ont des **noms historiqu
 | Label de bloc du rail droit (`ORDERS STATUS`…) | `text-[11px] font-medium uppercase tracking-[0.06em] text-[#64708A]` | Seul endroit avec les en-têtes de tableau où le uppercase est autorisé (avec le label sidebar groupe) |
 | Texte courant long / description / aide formulaire | `text-[14px] leading-relaxed text-[#475569]` (aide : `text-[12px] text-[#64708A]`) | Textes descriptifs |
 | Bouton standard | `text-[12px] font-medium` (ou `text-[13px] font-medium` dans un formulaire) | Raccourci dans bouton noir : chip `kbd` en `text-[10px]` |
-| Badge de statut | `text-[11px] font-medium leading-none` | Pas en gras excessif 800 |
+| Badge de statut | `text-[12px] font-medium leading-none` (dans tableaux denses : `text-[12px]`) | Pastille 6px ou icône `Check`/`X` 11px + texte coloré, **sans fond** |
 
 > **Arbitrage assumé sur le skill `tonde_web_admin` (qui impose 16px minimum au corps de texte) :** la direction validée par les captures Mote privilégie la densité d'un outil pro (Linear/Stripe) : **données de tableau en 13px**, métadonnées en **12px**, textes longs et descriptions en **14–16px**. Les labels et textes critiques restent contrastés (`#0B0F17` / `#475569` / `#64708A` sur blanc ≥ 4.6:1).
 
@@ -126,25 +149,42 @@ Dans `app/globals.css`, les variables `--color-brand-*` ont des **noms historiqu
 - **Grille d'espacement :** base 8px (`p-2`=8, `p-4`=16, `p-6`=24, `p-8`=32) ; multiples de 4px autorisés à l'intérieur d'un composant (`gap-1.5`=6, `gap-2.5`=10).
 - **Padding de page principal :** `px-4 py-5 sm:px-6 sm:py-6 lg:px-8` (24–32px desktop).
 - **Largeur max :** le dashboard utilise toute la largeur disponible (`w-full`), pas de conteneur étroit centré type landing. C'est un outil de travail plein écran.
-- **Rayons :**
-  - Cartes / conteneurs de tableau / panneaux blancs : `rounded-xl` (**12px**, conforme au skill TONDE).
-  - Boutons d'action, inputs, selects : `rounded-lg` (**8px**). ❌ Pas de boutons d'action en pilule `rounded-full` géante (c'est l'ancien style).
-  - Filter pills & View tabs (`Tous` actif noir) : `rounded-full` (pilules, comme `Type 3` et `All` sur les captures).
-  - Pastilles de statut : `rounded-full` ou `rounded-md` (choisir **`rounded-full`** partout pour l'uniformité, `h-5` ou `py-1 px-2`).
-  - Avatars personnes : `rounded-full` (24px dans tableaux compacts, 28px standard, 36px dans drawer).
-  - Vignettes carrées (icône service, icône guichet, miniature produit-like, tuile icône item) : `rounded-md` (**6px**) ou `rounded-lg` (8px) — forme carrée arrondie exactement comme les miniatures produits de Mote.
-  - Barre d'actions groupées flottante (Bulk bar) : `rounded-full` (grande capsule noire).
+- **Rayons — Échelle v1.2 stricte (angles courts et droits comme Mote) :**
+  - **Défaut universel (boutons, inputs, selects, items de sidebar, onglets de vue actifs, cartes autonomes type guichet/Kanban, vignettes 32px, encadrés carte Leaflet) : `rounded-[4px]` (4px).** ❌ Jamais `rounded-lg`, `rounded-xl`, `rounded-2xl` dans l'admin.
+  - **Petits éléments internes (chip `kbd` dans bouton noir, compteur `[3]` dans Filter Pill, vignettes 28px de liste, chip compteur bulk, items à l'intérieur d'un menu) : `rounded-[3px]` (3px).**
+  - **Conteneurs flottants (menus déroulants `⋯`, popovers de filtres, notifications, Quick-Preview) : `rounded-[5px]` (5px).**
+  - **Modales centrées (`AdminModal`, palette `⌘K`) : `rounded-[6px]` (6px).**
+  - **Drawer latéral docké à droite : `0px` (`rounded-none` — pas de classe rounded).** Il touche le haut, le bord droit et le bas de l'écran exactement comme `Order #4567` sur les images 2 et 3. (S'il s'ouvre en modal centré ou flottant non docké : `rounded-[5px]`.)
+  - **Seuls `rounded-full` autorisés :** **Filter Pills** (`Service ⌄`, `Type 3`), **avatars de personnes**, pastilles de 6px et fines barres de progression/jauge (`h-1.5`). Le View Tab actif `Tous` est `rounded-[4px]` (bloc noir rectangulaire comme `All` sur image 3), la Bulk bar est `rounded-[4px]`, les badges de statut n'ont pas de fond.
 - **Hauteurs :**
-  - Ligne de tableau : **44–48px** (`h-12` ou `py-2.5 px-4`), contenu vertical aligné `items-center`.
-  - Boutons de barre d'outils / filtres : `h-8` (**32px**) à `h-9` (**36px**) pour le header de page.
-  - Inputs / selects : `h-9` (36px) en barre d'outils, `h-10` (40px) dans les formulaires de drawer/paramètres.
-  - Sidebar : largeur **248px** déployée (`w-[248px]`), **68px** repliée (`w-[68px]`, rail d'icônes avec tooltips).
-  - Drawer latéral droit : largeur **420px** standard (`sm:w-[440px]`), **480px** pour fiches riches ; pleine hauteur viewport (`fixed inset-y-0 right-0 z-50`), bord gauche `border-l border-[#E5E8EF]`.
+  - Ligne de tableau : **44px** (`h-11`, cellules `py-2.5` — en-tête `th` `h-9`), contenu vertical aligné `items-center`.
+  - Boutons d'action : `h-7` (`sm` / barre d'outils) à `h-8` (`md` / header de page et actions de drawer — 32px comme `Edit ⌘E` / `Export ⌘E`). Bouton icône seul : `h-7 w-7`.
+  - Filter pills : **`h-7` (28px)** `px-2.5` (fines, comme `Type 3`, `Status ⌄` sur l'image 4).
+  - Inputs / selects : **`h-8`** (32px) en barre d'outils de liste, **`h-9`** (36px) dans les formulaires de modales/drawers (`MODAL_INPUT_CLASS`).
+  - Bulk bar flottante : barre interne de **32px de haut** (`py-1` + boutons internes `h-6`).
+  - Sidebar : largeur **248px** déployée (`w-[248px]`), **68px** repliée (`w-[68px]`, rail d'icônes avec tooltips) ; items de navigation **`h-8` (32px)**.
+  - Drawer latéral droit : largeur **`450px`** standard (`sm:w-[450px]`), **`620–680px`** en mode agrandi (`expanded`) ; pleine hauteur viewport (`fixed inset-y-0 right-0 z-40`), bord gauche `border-l border-[#E5E8EF]`.
 - **Ombres exactes (à réutiliser telles quelles) :**
-  - Carte au repos : aucune (`border border-[#E5E8EF] bg-white`).
-  - Dropdown / menu contextuel / popover simple : `shadow-[0_12px_32px_-12px_rgba(10,14,26,0.16)]` + `border border-[#E5E8EF]`.
-  - Drawer / Quick-preview flottante : `shadow-[0_24px_64px_-16px_rgba(10,14,26,0.22)]` (drawer docké : `shadow-[-16px_0_40px_-24px_rgba(10,14,26,0.20)]`).
-  - Bulk bar noire : `shadow-[0_16px_40px_-12px_rgba(10,14,26,0.45)]`.
+  - Surfaces posées sur le workspace (tableau, rail, KPI) : **aucune bordure externe, aucune ombre** (filets internes `#EEF1F6` uniquement).
+  - Carte autonome en grille (guichet) au repos : aucune ombre, `rounded-[4px] border border-[#E5E8EF] bg-white`.
+  - Dropdown / menu contextuel / popover simple : `shadow-[0_10px_28px_-10px_rgba(10,14,26,0.16)]` + `border border-[#E5E8EF]` + `rounded-[5px]`.
+  - Quick-preview flottante : `shadow-[0_12px_32px_-8px_rgba(10,14,26,0.22)]` + `rounded-[5px]`. Drawer docké : `shadow-[-16px_0_40px_-24px_rgba(10,14,26,0.20)]`.
+  - Bulk bar noire : `shadow-[0_12px_32px_-8px_rgba(10,14,26,0.42)]`.
+
+#### 4.1.1 Scrollbars personnalisées (piste transparente, thumb discret — jamais la barre native Windows)
+
+Sous Windows Chrome/Edge, `overflow-y-auto` seul affiche une **barre grise native sans design**. Règle critique Blink (Chrome/Edge ≥ 121, **vérifiée en Chrome headed sous Windows**) : **dès qu'une des deux propriétés standard `scrollbar-width` (≠ `auto`) OU `scrollbar-color` (≠ `auto`) est définie sur l'élément, Blink IGNORE tous les pseudo-éléments `::-webkit-scrollbar`** (retour à la barre native Windows 15px avec flèches). On impose donc via `lib/admin-scrollbar.ts` (constantes `SCROLLBAR_DARK` et `SCROLLBAR_LIGHT` en variantes arbitraires Tailwind, sans toucher `app/globals.css`) :
+- **`scrollbar-width` et `scrollbar-color` restent à `auto` sur Chrome/Edge** (ne JAMAIS poser `scrollbar-width: thin` ni `[scrollbar-color:…]` en base sur un conteneur stylé avec `::-webkit-scrollbar`).
+- **Piste (`track`) et coin (`corner`) : `background: transparent` partout.**
+- **Sur fond sombre (sidebar Midnight) — `SCROLLBAR_DARK` :**
+  - Largeur `5px` (`[&::-webkit-scrollbar]:w-[5px]` et `h-[5px]`).
+  - Thumb : `background: rgba(255,255,255,0.30)` (`bg-white/30`), `border-radius: 3px`, au survol `rgba(255,255,255,0.50)` (`hover:bg-white/50`).
+  - Appliqué sur `<nav className="flex-1 overflow-y-auto overflow-x-hidden …">` de la sidebar.
+- **Sur fond clair (`<main>` blanc, corps de drawers, modales, listes de popovers) — `SCROLLBAR_LIGHT` :**
+  - Largeur `6px` (`[&::-webkit-scrollbar]:w-[6px]` et `h-[6px]`).
+  - Thumb : `rgba(100,112,138,0.25)` (`bg-[#64708A]/25`), `border-radius: 3px`, au survol `bg-[#64708A]/40`.
+- **Firefox uniquement** : `scrollbar-color` est fourni dans une variante `@supports (-moz-appearance: none)` (`supports-[-moz-appearance:none]:[scrollbar-color:…]`) afin de ne jamais l'activer dans Blink. (Piège de test : Chrome **headless** force les overlay scrollbars à `0px` de large de layout et ne capture pas les thumbs dans `page.screenshot` — pour vérifier la scrollbar Windows réelle, utiliser Chrome **headed** hors écran `--window-position=2600,100` et contrôler `nav.offsetWidth - nav.clientWidth === 5`.)
+- Les barres horizontales secondaires internes à la bulk bar restent masquées (`[scrollbar-width:none]` seul y est admis car aucune scrollbar custom n'y est attendue).
 
 ### 4.2 Mouvement & micro-interactions
 
@@ -164,7 +204,8 @@ C'est le changement structurel le plus visible par rapport à l'actuel `app/(das
 - **On supprime la grosse topbar blanche `h-16` encombrée** (`AgencySelector` + `GlobalSearch` + `WsBadge` + cloche + langue + avatar entassés en haut). Sur les 4 images Mote, l'espace de travail commence **directement par le titre « Orders » / « Inventory »**.
 - La **recherche globale** descend dans la **sidebar sombre** sous le logo (comme `Search  ⌘F` chez Mote), avec raccourci **`⌘K` / `Ctrl+K`** (ouvre une palette de commandes `cmdk` : rechercher ticket, agent, agence, service + actions rapides).
 - Le **profil utilisateur** descend **en bas de la sidebar** (avatar 28px + nom 12px medium blanc + menu `⋯` : Mon compte, Langue `FR / RN / SW / EN`, Documentation API, Déconnexion).
-- Le **sélecteur d'organisation / agence** se place dans la **sidebar**, sous la recherche (carte sombre discrète `rounded-lg bg-white/[0.04] border border-white/[0.08]` : nom de l'agence tronqué en 12px medium blanc, code `BUJ-001` en 10px `text-white/40`, chevron `ChevronsUpDown` à droite).
+- Le **sélecteur d'organisation / agence** se place dans la **sidebar**, sous la recherche (bloc sombre discret **`rounded-[4px]`** `bg-white/[0.04] border border-white/[0.08]` : nom de l'agence tronqué en 12px medium blanc, code `BUJ-001` en 10px `text-white/40`, chevron `ChevronsUpDown` à droite).
+- **Le `<main>` de la zone de travail est `bg-white`** (`#FFFFFF`), `overflow-y-auto overflow-x-clip`, avec `SCROLLBAR_LIGHT` (cf. §4.1.1). Les pages posent directement leur contenu dessus (padding `px-4 py-5 sm:px-6 lg:px-7`).
   - Pour `SUPER_ADMIN` : sélecteur d'organisation PUIS d'agence (« Toutes les agences » possible).
   - Pour `ADMIN_ORG` : sélecteur d'agence (« Toutes les agences de l'organisation » ou agence précise).
   - Pour `SUPERVISEUR` / `ADMIN_AGENCE` / `AGENT` : agence verrouillée ou limitée à son périmètre (pas de sélecteur lui donnant accès à d'autres agences non autorisées).
@@ -175,19 +216,19 @@ C'est le changement structurel le plus visible par rapport à l'actuel `app/(das
 1. **Header (`h-14`, `px-4`, flex items-center justify-between, pas de lourde bordure blanche — juste un filet `border-b border-white/[0.06]` ou espace vide) :**
    - Gauche : logo TONDE (icône 26px) + mot-symbole **`TONDE`** en `Inter text-[15px] font-semibold tracking-[-0.02em] text-white` (pas de serif, pas de sous-titre `QUEUE INTELLIGENCE` en tracking 0.26em). Quand sidebar repliée : icône seule.
    - Droite : bouton collapse `PanelLeftClose` / `PanelLeft` (ou icône `|<` style Mote), `size={15}`, `text-white/40 hover:text-white`, masqué sur mobile (où la sidebar est un tiroir avec voile).
-2. **Recherche (`px-3 pt-2 pb-3`) :**
-   - Bouton façon champ : `flex h-8 w-full items-center gap-2 rounded-lg border border-white/[0.07] bg-white/[0.04] px-2.5 text-[12px] text-white/40 hover:bg-white/[0.07] hover:text-white/60`
-   - Icône `Search` 13px, texte `Rechercher…`, à droite `<kbd class="ml-auto rounded bg-white/[0.06] px-1.5 py-0.5 text-[10px] font-medium text-white/40">⌘K</kbd>`.
-3. **Sélecteur d'agence / organisation (`px-3 pb-3`) :** comme décrit au §5.1.
-4. **Navigation principale (`px-3`, `overflow-y-auto`, scrollbars discrètes) :**
-   - Labels de groupe optionnels et ultra-discrets : `mb-1.5 mt-5 px-2.5 text-[10px] font-medium uppercase tracking-[0.08em] text-white/30` (`Pilotage`, `Supervision`, `Système`).
-   - Item standard : `group relative flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-[13px] font-medium text-white/60 transition-colors duration-150 hover:bg-white/[0.05] hover:text-white` avec icône Lucide `size={15} strokeWidth={1.8}`.
+2. **Recherche (`px-3 pt-2 pb-2.5`) :**
+   - Bouton façon champ : `flex h-8 w-full items-center gap-2 rounded-[4px] border border-white/[0.07] bg-white/[0.04] px-2.5 text-[12px] text-white/40 hover:bg-white/[0.07] hover:text-white/60`
+   - Icône `Search` 13px, texte `Rechercher…`, à droite `<kbd class="ml-auto rounded-[3px] bg-white/[0.07] px-1.5 py-0.5 font-mono text-[10px] font-medium text-white/40">⌘K</kbd>`.
+3. **Sélecteur d'agence / organisation (`px-3 pb-3`) :** comme décrit au §5.1, en `rounded-[4px]`.
+4. **Navigation principale (`px-2.5`, `overflow-y-auto overflow-x-hidden`, `SCROLLBAR_DARK` obligatoire — piste transparente, thumb blanc translucide) :**
+   - Labels de groupe optionnels et ultra-discrets : `mb-1.5 mt-5 px-2.5 text-[10px] font-medium uppercase tracking-[0.08em] text-white/30` (`Pilotage`, `Organisation`, `Analyse & système`).
+   - Item standard : `group relative flex h-8 items-center gap-2.5 rounded-[4px] px-2.5 text-[12.5px] font-medium text-white/60 transition-colors duration-150 hover:bg-white/[0.05] hover:text-white` avec icône Lucide `size={14}` `strokeWidth={1.8}`.
    - **Item ACTIF (signature Mote vue sur « Orders ») :**
-     - Ligne : `bg-white/[0.08] text-white`.
-     - Icône dans une **petite tuile carrée blanche** : `flex h-5 w-5 items-center justify-center rounded-[5px] bg-white text-brand-deep` (icône `size={12}` en sombre `#0A0E1A` à l'intérieur) — OU pour plus de sobriété si on préfère une variante monochrome : tuile `bg-white/[0.12] text-white`. **Choix par défaut : tuile blanche `bg-white` + icône `#0A0E1A`**, qui reproduit fidèlement le marqueur visuel des captures 1 et 4.
+     - Ligne : `bg-white/[0.09] text-white` avec **`rounded-[4px]`** (bloc rectangulaire à coins courts comme sur image 4, pas arrondi à 8–12px).
+     - Icône dans une **petite tuile carrée blanche** : `flex h-[18px] w-[18px] items-center justify-center rounded-[3px] bg-white text-brand-deep` (icône `size={11}` `strokeWidth={2.2}` en sombre `#0A0E1A` à l'intérieur), reproduisant fidèlement le marqueur compact des captures 1, 3 et 4.
    - **Badge de droite sur un item :**
-     - Compteur live sobre (ex: tickets en attente sur `Files & Tickets`) : `ml-auto text-[11px] font-medium tabular-nums text-white/40`.
-     - **Badge rouge d'alertes non lues** (comme `Notifications  7` chez Mote) : `ml-auto flex h-[18px] min-w-[18px] items-center justify-center rounded-md bg-[#F43F5E] px-1 text-[10px] font-semibold text-white` (compte des alertes critiques non acquittées).
+     - Compteur live sobre (ex: tickets en attente sur `Files d'attente`) : `ml-auto text-[11px] font-medium tabular-nums text-white/40`.
+     - **Badge rouge d'alertes non lues** (comme `Notifications  7` chez Mote) : `ml-auto flex h-[16px] min-w-[16px] items-center justify-center rounded-[4px] bg-[#F43F5E] px-1 text-[10px] font-semibold text-white` (compte des alertes critiques non acquittées — carré arrondi 4px comme sur l'image 4, pas une grosse pilule).
 5. **Entrées de navigation — calées sur les 10 routes réelles de `main` et le filtrage par modules (`enabledModules`) :**
    - **Règle obligatoire de visibilité (existante sur `main`) :** chaque entrée porte une clé `module: ModuleId` (`lib/modules.ts`, aligné sur `MODULE_REGISTRY` du backend `app/schemas/rbac.py`). La sidebar filtre exactement comme sur `main` : `navItems.filter((n) => enabledModules.includes(n.module))` en conservant `TondeStoreProvider` et le store de modules. On conserve aussi la compatibilité des rôles (`MODULE_REGISTRY[module].roles`).
    - Groupe `Pilotage` :
@@ -254,21 +295,22 @@ Tous ces composants vivront dans `components/admin/` (ex: `components/admin/ui/`
 
 | Variante | Classes de base + spécifiques | Usage |
 |---|---|---|
-| **Base commune** | `inline-flex h-9 items-center justify-center gap-1.5 rounded-lg px-3 text-[12px] font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-forest/40 focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-45 cursor-pointer` (variante compacte barre d'outils : `h-8 px-2.5`) | Tous les boutons |
-| `primary` (noir Ink) | `bg-[#0B0F17] text-white hover:bg-[#1E293B] active:bg-[#0A0E1A]` | Action principale : `+ Nouveau ticket`, `Enregistrer`, `Appeler`, `Exporter` principal du drawer |
-| `secondary` (outline blanc) | `border border-[#E5E8EF] bg-white text-brand-soil hover:bg-[#F8FAFC] hover:border-[#CBD5E1]` | `Exporter`, `Importer`, `Filtrer`, actions secondaires du drawer |
-| `ghost` | `text-[#475569] hover:bg-[#F1F3F7] hover:text-brand-soil` | Actions discrètes, `Réinitialiser les filtres`, navigation secondaire |
-| `danger` | `border border-[#F43F5E]/25 bg-white text-[#BE123C] hover:bg-[#F43F5E]/[0.06]` (ou plein `bg-[#F43F5E] text-white hover:bg-[#E11D48]` uniquement dans une modale de confirmation finale) | `Supprimer`, `Désactiver` (souvent dans le menu `⋯` avec confirmation) |
-| `icon` (bouton icône carré) | Base `h-8 w-8 p-0` + style `secondary` ou `ghost` | `⋯`, `×`, fermeture, `↗`, colonnes |
+| **Base commune** | `inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-[4px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-forest/35 focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-45 cursor-pointer select-none` — tailles : `sm: h-7 px-2.5 text-[11.5px]`, `md: h-8 px-3 text-[12px]`, `icon: h-7 w-7 p-0` | Tous les boutons (icônes Lucide `size={13}` `strokeWidth={1.8}`) |
+| `primary` (noir Ink) | `bg-[#0B0F17] text-white hover:bg-[#1E293B] active:bg-[#0A0E1A]` | Action principale : `+ Créer un ticket`, `Enregistrer`, `Appeler` (avec chip `kbd` `[A]`) |
+| `secondary` (outline blanc) | `border border-[#E5E8EF] bg-white text-brand-soil hover:bg-[#F8FAFC] hover:border-[#CBD5E1]` | `Exporter` du header de page, `Annuler` des modales, `Filtrer` |
+| `soft` (gris clair plein SANS bordure — signature `Print` / `Duplicate` des images 2 & 3) | `bg-[#F3F4F6] text-brand-soil hover:bg-[#E8EAEF]` | **Boutons secondaires des drawers** (`Transférer`, `Rappeler`, `Priorité`, `Réaffecter`) à côté du bouton noir |
+| `ghost` | `text-[#475569] hover:bg-[#F1F3F7] hover:text-brand-soil` | Actions discrètes, `Réinitialiser les filtres` (jamais pour `↗` et `×` du haut de drawer qui sont des boutons nus sans fond de survol carré) |
+| `danger` | `bg-[#F3F4F6] text-[#BE123C] hover:bg-[#F43F5E]/[0.10]` (ou plein `bg-[#F43F5E] text-white hover:bg-[#E11D48]` uniquement dans une modale de confirmation finale) | `Fermer` un guichet, `Supprimer` |
+| `icon` (bouton icône carré) | Base `h-7 w-7 p-0` + variante (`soft` pour `⋯` des drawers — carré gris clair façon Mote —, `secondary` ou `ghost` ailleurs) | `⋯` (dans la rangée d'actions, en `soft` ou nu `p-1`), actions de tableau |
 
 **Détails signature Mote :**
-- Icônes : `lucide-react` en `size={14}` (`strokeWidth={1.8}`). Flèches directionnelles fines : `Download` / `Upload` ou `ArrowDownToLine` / `ArrowUpFromLine` pour Importer/Exporter (Mote utilise `↓ Import` et `↑ Export`).
+- Icônes : `lucide-react` en `size={13}` (`strokeWidth={1.8}`). Flèches directionnelles fines : `Download` / `ArrowUpFromLine` (`↑`) pour Exporter.
 - **Chip de raccourci clavier intégré dans un bouton noir** (vu sur `Export ⌘E` et `Edit ⌘E` des images 2 et 3) :
   ```tsx
-  <kbd className="ml-1 rounded bg-white/15 px-1.5 py-0.5 font-mono text-[10px] font-medium leading-none text-white/80">⌘E</kbd>
+  <kbd className="ml-1 rounded-[3px] bg-white/15 px-1.5 py-0.5 font-mono text-[10px] font-medium leading-none text-white/85">A</kbd>
   ```
-  (sur Windows, afficher `Ctrl+E` en texte `text-[9.5px]` — adapter au système via détection simple de plateforme côté client).
-- Dans le menu `⋯` (dropdown Radix) : fond blanc `rounded-xl border border-[#E5E8EF] p-1 shadow-[0_12px_32px_-12px_rgba(10,14,26,0.16)]`, items `flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[12px] font-medium text-brand-soil hover:bg-[#F1F3F7]`, raccourci à droite `ml-auto text-[11px] text-[#94A3B8]`, séparateur `my-1 h-px bg-[#EEF1F6]`, item danger `text-[#BE123C] focus:bg-[#F43F5E]/8`.
+- **Icônes `↗` et `×` des en-têtes de Drawer et Modales : NUES, sans composant `AdminButton`.** Simple `<button type="button" className="rounded-[3px] p-1 text-[#475569] transition-colors hover:text-[#0B0F17] cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-brand-forest/30">` (sur Midnight header de quick-preview : `text-white/70 hover:text-white`). Pas de fond gris carré autour d'elles comme sur l'ancien `AdminButton variant="ghost"`.
+- Dans le menu `⋯` (dropdown Radix) : fond blanc **`rounded-[5px]`** `border border-[#E5E8EF] p-1 shadow-[0_10px_28px_-10px_rgba(10,14,26,0.16)]`, items `flex items-center gap-2.5 rounded-[3px] px-2.5 py-1.5 text-[12px] font-medium text-brand-soil hover:bg-[#F1F3F7]`, raccourci à droite `ml-auto text-[11px] text-[#94A3B8]`, séparateur `my-1 h-px bg-[#EEF1F6]`, item danger `text-[#BE123C] focus:bg-[#F43F5E]/[0.08]`.
 
 ### 6.2 En-tête de page, View Tabs et Filter Pills
 
@@ -277,37 +319,38 @@ Tous ces composants vivront dans `components/admin/` (ex: `components/admin/ui/`
 2. **Ligne 2 — Bandeau KPI (optionnel, ex: Agences, Agents, Inventory-like)** ou **View Tabs + Filter Pills** (ex: Files & Tickets).
 3. **Ligne des contrôles de liste** (`mt-5 mb-3 flex flex-wrap items-center justify-between gap-3`) :
    - **À gauche : View Tabs (vues sauvegardées) façon `All  Active  Draft  Archived  +` (image 3) :**
-     - Conteneur `flex items-center gap-1`.
-     - Tab inactif : `h-8 rounded-full px-3 text-[12px] font-medium text-[#64708A] hover:bg-[#EEF1F6] hover:text-brand-soil transition-colors` (texte simple, ou léger fond gris).
-     - Tab actif : `h-8 rounded-full bg-[#0B0F17] px-3.5 text-[12px] font-medium text-white`.
+     - Conteneur `flex flex-wrap items-center gap-1`.
+     - Tab inactif : **`h-7 rounded-[4px] px-2.5 text-[12px] font-medium text-[#64708A] hover:bg-[#F3F4F6] hover:text-brand-soil transition-colors`** (texte simple sans fond au repos).
+     - Tab actif : **`h-7 rounded-[4px] bg-[#0B0F17] px-2.5 text-[12px] font-medium text-white`** — **rectangle à coins de 4px, PAS une pilule `rounded-full`** (regarder `All` sur l'image 3).
      - Compteur dans un tab (optionnel, très discret) : `ml-1.5 tabular-nums text-[11px]` (`text-white/65` si actif, `text-[#94A3B8]` sinon) — ex: `En attente 142`.
-     - Bouton `+` (ajouter une vue personnalisée / filtre sauvegardé) : `h-7 w-7 rounded-full text-[#94A3B8] hover:bg-[#EEF1F6] hover:text-brand-soil flex items-center justify-center`.
+     - Bouton `+` (ajouter une vue personnalisée / filtre sauvegardé) : `h-7 w-7 rounded-[4px] text-[#94A3B8] hover:bg-[#F3F4F6] hover:text-brand-soil flex items-center justify-center`.
    - **À droite : Filter Pills + recherche locale + bouton réglage colonnes :**
-     - Filter pill (dropdown) : `inline-flex h-8 items-center gap-1.5 rounded-full border border-[#E5E8EF] bg-white px-3 text-[12px] font-medium text-[#334155] hover:border-[#CBD5E1] hover:bg-[#F8FAFC] transition-colors` + `ChevronDown size={12} className="text-[#94A3B8]"`.
-     - Filter pill **avec filtre actif** : bordure `border-brand-forest/30 bg-brand-forest/[0.03] text-brand-soil` + **petit badge compteur carré noir** exactement comme `Type [3]` sur l'image 4 :
+     - Filter pill (dropdown) — **seul élément de contrôle rond (`rounded-full`)** : `inline-flex h-7 items-center gap-1.5 rounded-full border px-2.5 text-[11.5px] font-medium transition-colors duration-150 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-brand-forest/30` (`border-[#E5E8EF] bg-white text-[#334155] hover:border-[#CBD5E1] hover:bg-[#F8FAFC]` au repos) + `ChevronDown size={12} className="text-[#94A3B8]"`.
+     - Filter pill **avec filtre actif** : bordure `border-brand-forest/35 bg-brand-forest/[0.03] text-brand-soil` + **petit badge compteur carré noir** exactement comme `Type [3]` sur l'image 4 :
        ```tsx
-       <span className="flex h-4 min-w-4 items-center justify-center rounded-[4px] bg-[#0B0F17] px-1 text-[10px] font-semibold leading-none text-white">2</span>
+       <span className="flex h-4 min-w-4 items-center justify-center rounded-[3px] bg-[#0B0F17] px-1 text-[10px] font-semibold leading-none text-white">2</span>
        ```
-     - Pill `Tous les filtres` avec icône `SlidersHorizontal` ou `ListFilter` `size={13}` en tête, ouvre un popover/panneau de filtres multicritères.
-     - Recherche locale de la table : champ compact `h-8 w-[200px] rounded-lg border border-[#E5E8EF] bg-white pl-8 pr-2.5 text-[12px]` avec loupe `Search` 13px grise positionnée à gauche (`placeholder="Ticket, visiteur…"`).
+     - Pill `Tous les filtres` avec icône `SlidersHorizontal` ou `ListFilter` `size={12}` en tête, ouvre un popover `rounded-[5px]` de filtres multicritères.
+     - Recherche locale de la table : champ compact **`h-7 w-[200px] rounded-[4px]`** `border border-[#E5E8EF] bg-white pl-7 pr-7 text-[12px]` avec loupe `Search` 12px grise positionnée à gauche (`placeholder="Code, visiteur…"`).
+     - Switch de mode d'affichage (`Tableau | Statuts | Guichets`) : conteneur `rounded-[4px] border border-[#E5E8EF] bg-white p-0.5`, boutons internes **`rounded-[3px]` `h-6`** actif `bg-[#0B0F17] text-white` ou `bg-[#F1F3F7] text-brand-soil` (choisir `bg-[#0B0F17] text-white` sobre et cohérent).
      - Si sélection active et qu'on affiche une barre contextuelle en haut (optionnel, l'ancien design linéaire en a une) : garder **la barre noire flottante en bas** comme pattern principal (image 4).
 
 ---
 
 ### 6.3 Tableaux de données (`AdminDataTable`) — cœur du style Mote
 
-**Conteneur :** `overflow-hidden rounded-xl border border-[#E5E8EF] bg-white`. Pas de fond gris derrière le tableau quand il est seul ; s'il est accompagné du rail droit, le rail est dans une colonne séparée à côté.
+**Conteneur : `<div className="bg-white">` SANS bordure externe, SANS `rounded-*` et SANS ombre** — exactement comme `Orders` sur l'image 4 où le tableau repose directement sur la grande surface blanche. À l'intérieur, wrapper de scroll `<div className="relative overflow-x-auto">` (`relative` obligatoire pour contenir les `sr-only` absolus, cf. §13.3). Lorsque le rail droit est ouvert à côté, il est séparé du tableau par son propre filet vertical `border-l border-[#EEF1F6] pl-5` (`gap-6` entre colonnes).
 
 **Règles de structure :**
 - `<table className="w-full border-collapse text-left">`
-- `<thead>` : fond blanc (`bg-white`), bordure basse unique `border-b border-[#E5E8EF]`.
-  - `<th>` : `h-10 px-3 text-left align-middle text-[12px] font-medium text-[#64708A] whitespace-nowrap select-none` (premier `th` à `pl-4`, dernier à `pr-4`).
-  - Tri sur colonnes triables : bouton transparent avec label + icône `ArrowUpDown` ou `ChevronUp/Down` (`size={12}`), visible en `text-[#CBD5E1]` au survol du `th` et `text-brand-soil` quand trié.
+- `<thead>` : fond transparent/blanc, bordure basse unique **`border-b border-[#E5E8EF]`** (légèrement plus visible que le filet des lignes, comme sur l'image 4).
+  - `<th>` : `h-9 px-3 text-left align-middle text-[12px] font-medium text-[#64708A] whitespace-nowrap select-none` (premier `th` checkbox à `pl-3 pr-1`, dernier `th` actions à `pr-3`).
+  - Tri sur colonnes triables : bouton transparent avec label + icône `ArrowUpDown` (`size={11} className="shrink-0"`), `text-[#94A3B8] hover:text-brand-soil` au repos, `text-brand-soil` quand trié.
 - `<tbody>` :
-  - `<tr>` : `border-b border-[#EEF1F6] transition-colors duration-100 hover:bg-[#F8FAFC] last:border-b-0` (pas de zébrure `odd:bg-gray-50` !).
-  - `<tr>` **sélectionnée (checkbox cochée)** : `bg-[#6C47FF]/[0.045] hover:bg-[#6C47FF]/[0.07]` (teinte lavande ultra-douce exactement comme les lignes `#192539` sélectionnées sur l'image 4).
-  - Ligne ouvrant un drawer (élément inspecté actif) : même teinte douce + option fine barre gauche `shadow-[inset_2px_0_0_#6C47FF]` si souhaité (sobre).
-  - `<td>` : `px-3 py-2.5 align-middle text-[13px] text-brand-soil` (`first:pl-4 last:pr-4`).
+  - `<tr>` : **`h-11`** `border-b border-[#EEF1F6] transition-colors duration-100 hover:bg-[#F8FAFC]` (pas de zébrure `odd:bg-gray-50` ; sur les dernières lignes un filet bas léger reste acceptable ou `last:border-b-0` avant pagination — choisir `last:border-b-0` quand la pagination a son propre filet).
+  - `<tr>` **sélectionnée (checkbox cochée)** : `bg-[#6C47FF]/[0.045] hover:bg-[#6C47FF]/[0.07]` (teinte lavande ultra-douce exactement comme les lignes cochées sur l'image 4).
+  - Ligne ouvrant un drawer (élément inspecté actif) : même teinte douce.
+  - `<td>` : `px-3 py-2.5 align-middle text-[13px] text-brand-soil` (sur `/queue` où 10 colonnes cohabitent avec le rail ≥1400px, `px-1.5` + `min-w-[760px]` validés au pilote pour que `Arrivée` et `⋯` tiennent sans scroll horizontal à 1440px).
   - Colonnes numériques / montants / durées / % : `text-right tabular-nums` (ou alignées de façon cohérente sur toute la colonne ; ne jamais mélanger gauche/droite d'une colonne à l'autre).
   - Dernière colonne : actions ligne — bouton `⋯` (`MoreHorizontal` 15px) discret `opacity-60 hover:opacity-100 group-hover:opacity-100`, menu dropdown aligné à droite (`align="end"`). **Ne jamais aligner un clic ligne ET des boutons d'action qui se propagent** : utiliser `e.stopPropagation()` sur checkbox et boutons d'action.
 
@@ -332,79 +375,84 @@ Tous ces composants vivront dans `components/admin/` (ex: `components/admin/ui/`
 - `font-mono text-[12px] text-[#64708A]` pour les codes secondaires (`BUJ-001`, `G-03`), et pour le **code ticket principal** (`B-042`, équivalent de la 1re colonne `#192541`) : `font-mono text-[12px] font-medium text-brand-soil` (ou `text-[#0E7490]` si on veut rappeler le cyan TONDE avec contraste suffisant — choix recommandé : `text-brand-soil font-semibold` en mono, accent cyan sur le point live).
 
 **Pied de tableau (pagination) :**
-- `flex items-center justify-between border-t border-[#E5E8EF] px-4 py-2.5 text-[12px] text-[#64708A]`.
-- Gauche : `1–25 sur 142 tickets` (`tabular-nums`) + sélecteur `25 par page ⌄` discret si besoin.
-- Droite : boutons précédent/suivant carrés `h-7 w-7` outline gris + numéros de pages sobres (page active `bg-[#F1F3F7] text-brand-soil font-medium`). Pagination côté serveur dès le branchement API.
+- `flex flex-wrap items-center justify-between gap-3 border-t border-[#EEF1F6] px-1 py-2.5 text-[12px] text-[#64708A]` (posé directement sur le blanc, pas de fond gris ni de boîte).
+- Gauche : `Affichage de 1–15 sur 33 tickets` (`tabular-nums` medium sur les chiffres).
+- Droite : sélecteur `Lignes` `h-7 rounded-[3px]` discret + boutons précédent/suivant carrés `h-7 w-7 rounded-[3px]` outline `#E5E8EF` (ou ghost nus sans bordure) + `1 / 3` tabulaire. Pagination côté serveur dès le branchement API.
 
 ---
 
-### 6.4 Badges de statut & de priorité (pastille 6px + fond 10 %)
+### 6.4 Badges de statut & de priorité — pastille 6px (ou ✓/✕) + texte coloré, SANS FOND PILULE (v1.2)
 
-Règle TONDE conservée et adaptée à la lisibilité sur fond blanc : **pastille de 6px (`h-1.5 w-1.5 rounded-full`) + fond coloré à ~10 % + texte de la même famille colorée mais assombrie pour un contraste ≥ 4.5:1**.
+En regardant de près `Status` sur les 4 captures (`✓ Paid` en vert, `✕ Cancelled` en rose sourd, `Paid` / `Refunded` dans le rail), **il n'y a aucune capsule de fond coloré** autour des statuts. On aligne donc la règle TONDE de la pastille sur ce rendu exact :
 
-Conteneur badge : `inline-flex h-5 items-center gap-1.5 rounded-full px-2 text-[11px] font-medium whitespace-nowrap leading-none` + pastille `<span className="h-1.5 w-1.5 shrink-0 rounded-full" />`.
+- **Conteneur :** `inline-flex items-center gap-1.5 text-[12px] font-medium leading-none whitespace-nowrap` — **aucun `rounded-full` de fond, aucun `px-2`, aucun `backgroundColor`** (aucun padding de pilule : le badge commence à la pastille et s'aligne net sur la grille de la colonne !).
+- **Pastille :** `<span className="h-1.5 w-1.5 shrink-0 rounded-full" />` (6px) de couleur `dot` (pour `DONE`, pastille `#64708A` + texte `#475569`, ou variante `✓` `Check size={11} strokeWidth={2.5}` vert `#047857` façon `✓ Paid` réservée au statut terminé/confirmé si souhaité — **un seul mapping par écran** ; défaut : pastille 6px uniforme).
+- **Texte :** couleur `text` assombrie de la même famille pour un contraste ≥ 4.5:1 sur blanc.
 
 #### Statuts officiels `TicketStatus` (`types/tonde.ts` — ne jamais en inventer côté contrat)
 
-| Statut backend | Label FR | Pastille | Fond (10–12 %) | Texte |
-|---|---|---|---|---|
-| `WAITING` | En attente | `#D97706` | `rgba(245, 158, 11, 0.12)` | `#92400E` |
-| `CALLED` | Appelé | `#06B6D4` (ou `#00D4FF`) | `rgba(0, 212, 255, 0.13)` | `#0E7490` |
-| `SERVING` | En service | `#10B981` | `rgba(16, 185, 129, 0.11)` | `#047857` |
-| `DONE` | Terminé | `#64708A` | `rgba(100, 112, 138, 0.11)` | `#475569` |
-| `ABSENT` | Absent | `#F43F5E` | `rgba(244, 63, 94, 0.10)` | `#BE123C` |
-| `INCOMPLETE` | Incomplet | `#EA580C` | `rgba(234, 88, 12, 0.11)` | `#C2410C` |
+| Statut backend | Label FR | Pastille (`dot`) | Texte (`text`, sans fond) |
+|---|---|---|---|
+| `WAITING` | En attente | `#D97706` | `#92400E` |
+| `CALLED` | Appelé | `#06B6D4` | `#0E7490` |
+| `SERVING` | En service | `#10B981` | `#047857` |
+| `DONE` | Terminé | `#64708A` | `#475569` |
+| `ABSENT` | Absent | `#F43F5E` | `#BE123C` |
+| `INCOMPLETE` | Incomplet | `#EA580C` | `#C2410C` |
 
 > Notes UX :
-> - `DONE` est volontairement neutre/gris pour ne pas transformer tout l'écran en sapin de Noël ; le vert Emerald met en valeur ce qui **est en train d'être servi activement**. (Alternative autorisée si l'équipe préfère `✓ Terminé` vert façon `✓ Paid` : `SERVING` en cyan `#0E7490` et `DONE` en emerald `#047857` — **mais un seul mapping choisi et appliqué partout**.) Mapping par défaut retenu : tableau ci-dessus.
-> - Un ticket ayant dépassé le **seuil SLA d'attente** tout en restant `WAITING` garde son badge `En attente` (couleur du statut réel), mais sa colonne **Attente** devient `text-[#BE123C] font-semibold` avec une petite icône `ClockAlert` 12px : on ne ment jamais sur la machine à états du backend.
-> - **Statut `TRANSFERRED` et priorités — point d'attention contrat (`TACHES.md` dépendance backend `B-12`) :** `TACHES.md` signale une dépendance backend `B-12 — sémantique priorités/TRANSFERRED` (impactant l'affichage files/agents). Ne jamais coder en dur une sémantique divergente du backend : se référer à `types/tonde.ts` et au contrat OpenAPI une fois B-12/B-08 tranchés, et afficher l'historique `TICKET_TRANSFERRED` comme événement de timeline (`Transféré vers …`) sans casser l'enum officiel.
+> - `DONE` est volontairement neutre/gris pour ne pas transformer tout l'écran en sapin de Noël ; le vert Emerald met en valeur ce qui **est en train d'être servi activement**. Mapping unique appliqué partout.
+> - Un ticket ayant dépassé le **seuil SLA d'attente** tout en restant `WAITING` garde son badge `En attente` (couleur du statut réel), mais sa colonne **Attente** devient `text-[#BE123C] font-semibold` avec une petite icône `AlertTriangle` 12px : on ne ment jamais sur la machine à états du backend.
+> - **Statut `TRANSFERRED` et priorités — point d'attention contrat (`TACHES.md` dépendance backend `B-12`) :** ne jamais coder en dur une sémantique divergente du backend : se référer à `types/tonde.ts`, et afficher l'historique `TICKET_TRANSFERRED` comme événement de timeline (`Transféré vers …`) sans casser l'enum officiel.
 
-#### Statuts du Lot B (déjà présents dans `types/tonde.ts` sur `main` — même grammaire pastille 6px + fond 10 %)
+#### Statuts du Lot B (déjà présents dans `types/tonde.ts` sur `main` — même grammaire pastille 6px + texte foncé, sans fond)
 
-| Domaine / Enum | Valeurs & mapping couleur (pastille / fond 10 % / texte foncé) |
+| Domaine / Enum | Valeurs & mapping couleur (pastille → texte foncé, fond toujours transparent) |
 |---|---|
-| **`BookingStatus`** (`/bookings`) | `pending` **En attente** (`#D97706` / ambre 12 % / `#92400E`) · `confirmed` **Confirmé** (`#06B6D4` / cyan 13 % / `#0E7490`) · `completed` **Terminé** (`#10B981` / emerald 11 % / `#047857`) · `cancelled` **Annulé** (`#64708A` / ardoise 11 % / `#475569`) · `absent` **Absent** (`#F43F5E` / rose 10 % / `#BE123C`) |
-| **`SlotStatus`** (`/slots`) | `available` **Disponible** (`#10B981` / emerald 11 % / `#047857`) · `booked` **Réservé** (`#6C47FF` / violet 10 % / `#6C47FF`) · `occupied` **Occupé** (`#D97706` / ambre 12 % / `#92400E`) · `closed` **Fermé** (`#64708A` / ardoise 11 % / `#475569`) — ajouter un chip secondaire neutre `Non publié` (fond `#F1F3F7`, texte `#475569`) si `published === false` (sensibilité B-06 `published`) |
-| **`SlotRuleType`** (règles T3 `/slots`) | `holiday` **Jour férié** (violet `#6C47FF`) · `closure` **Fermeture exceptionnelle** (rose `#BE123C`) · `special_hours` **Horaires spéciaux** (cyan `#0E7490`) · `absence` **Absence professionnel** (ambre `#92400E`) — actif/inactif via pastille verte `Active` ou grise `En pause` selon `is_active` |
-| **`BroadcastLevel`** (`/broadcast`) | `info` **Information** (`#0284C7` / bleu 10 % / `#0369A1`, icône `Info`) · `warning` **Attention** (`#D97706` / ambre 12 % / `#92400E`, icône `AlertTriangle`) · `urgent` **Urgent** (`#F43F5E` / rose 10 % / `#BE123C`, icône `Megaphone`) |
-| **Rôles (`UserRole` sur `/rbac`)** | Libellés humains en français, pas le code brut : `SUPER_ADMIN` → `Super admin` (cyan `#0E7490`), `ADMIN_ORG` → `Admin institution` (violet `#6C47FF`), `ADMIN_AGENCE` → `Admin agence` (bleu `#0369A1`), `SUPERVISEUR` → `Superviseur` (violet doux ou bleu ardoise `#0369A1`), `AGENT` → `Agent` (emerald `#047857`), `CLIENT` → `Client` (ardoise `#475569`). |
-| **Origine d'une réservation (`Booking.origin`)** | Origine inconnue par défaut, origine `staff_created` (créée au guichet par un agent — T5) → chip neutre `Guichet / Staff` (fond `#F1F3F7`, texte `#475569`, icône `UserCog`), origine client mobile/app → chip `Mobile / App` ou canal correspondant (`OriginBadge` sobre, sans couleur criarde). |
+| **`BookingStatus`** (`/bookings`) | `pending` **En attente** (`#D97706` → `#92400E`) · `confirmed` **Confirmé** (`#06B6D4` → `#0E7490`) · `completed` **Terminé** (`#10B981` → `#047857`) · `cancelled` **Annulé** (`#64708A` → `#475569`) · `absent` **Absent** (`#F43F5E` → `#BE123C`) |
+| **`SlotStatus`** (`/slots`) | `available` **Disponible** (`#10B981` → `#047857`) · `booked` **Réservé** (`#6C47FF` → `#6C47FF`) · `occupied` **Occupé** (`#D97706` → `#92400E`) · `closed` **Fermé** (`#64708A` → `#475569`) — pour `published === false` : simple texte gris `Non publié` (`text-[#64708A] text-[11.5px]`, sans fond pilule) |
+| **`SlotRuleType`** (règles T3 `/slots`) | `holiday` **Jour férié** (`#6C47FF` texte) · `closure` **Fermeture exceptionnelle** (`#BE123C`) · `special_hours` **Horaires spéciaux** (`#0E7490`) · `absence` **Absence** (`#92400E`) — actif/inactif via `Active` (`#047857` + pastille emerald) ou `En pause` (`#475569` + pastille grise) selon `is_active` |
+| **`BroadcastLevel`** (`/broadcast`) | `info` **Information** (`#0284C7` pastille → `#0369A1`) · `warning` **Attention** (`#D97706` → `#92400E`) · `urgent` **Urgent** (`#F43F5E` → `#BE123C`) — icône `size={12}` associée permise à la place de la pastille |
+| **Rôles (`UserRole` sur `/rbac`)** | Libellés humains en français **en texte simple coloré sans pastille ni fond** (`text-[12px] font-medium`) : `SUPER_ADMIN` → `Super admin` (`#0E7490`), `ADMIN_ORG` → `Admin institution` (`#6C47FF`), `ADMIN_AGENCE` → `Admin agence` (`#0369A1`), `SUPERVISEUR` → `Superviseur` (`#0369A1`), `AGENT` → `Agent` (`#047857`), `CLIENT` → `Client` (`#475569`). |
+| **Origine d'une réservation (`Booking.origin`)** | Texte discret `text-[12px] text-[#475569]` avec petite icône (`UserCog` pour `staff_created` → `Guichet`, `Smartphone` pour mobile → `Mobile`) — pas de chip colorée. |
 
 #### Priorités (`PriorityLevel` — corrige les couleurs incohérentes de l'ancien code)
 
 L'ancien code mettait `standard` en orange et `priority` en vert, ce qui prêtait à confusion. Nouveau mapping propre :
-- `standard` → **Standard** : neutre (`#94A3B8` pastille, fond `rgba(148,163,184,0.14)`, texte `#475569`).
-- `priority` → **Prioritaire** : violet TONDE (`#6C47FF` pastille, fond `rgba(108,71,255,0.10)`, texte `#6C47FF`).
-- `vip` → **VIP** : cyan-bleu profond (`#0284C7` pastille, fond `rgba(2,132,199,0.10)`, texte `#0369A1`).
-- `urgent` → **Urgent** : rose TONDE (`#F43F5E` pastille, fond `rgba(244,63,94,0.10)`, texte `#BE123C`).
+- `standard` → **Standard** : simple texte `text-[12px] text-[#64708A]` (sans pastille pour ne pas surcharger la colonne — équivalent `Shipping` / `Pickups` en texte simple sur l'image 4 !).
+- `priority` → **Prioritaire** : pastille `#6C47FF` + texte `#6C47FF` (sans fond).
+- `vip` → **VIP** : pastille `#0284C7` + texte `#0369A1` (sans fond).
+- `urgent` → **Urgent** : pastille `#F43F5E` + texte `#BE123C` (sans fond).
 
-#### Statuts Guichet / Agent / Agence
-- `online` / `active` → **En ligne** / **Active** : Emerald (`#10B981` / fond 10 % / `#047857`).
-- `pause` / `maintenance` → **En pause** / **Maintenance** : Ambre (`#D97706` / fond 12 % / `#92400E`).
-- `overflow` → **Débordé / Surchargé** : Rose (`#F43F5E` / fond 10 % / `#BE123C`).
-- `closed` / `offline` → **Fermé** / **Hors ligne** : Ardoise (`#64708A` / fond 11 % / `#475569`).
-- `disabled` → **Désactivé** : Rose sourd ou Ardoise barré — utiliser Rose (`#BE123C`) pour bien différencier d'une simple déconnexion passagère (`offline` gris).
+#### Statuts Guichet / Agent / Agence (pastille + texte, sans fond)
+- `online` / `active` → **En ligne** / **Active** : pastille `#10B981` + texte `#047857`.
+- `pause` / `maintenance` → **En pause** / **Maintenance** : pastille `#D97706` + texte `#92400E`.
+- `overflow` → **Débordé / Surchargé** : pastille `#F43F5E` + texte `#BE123C`.
+- `closed` / `offline` → **Fermé** / **Hors ligne** : pastille `#64708A` + texte `#475569`.
+- `disabled` → **Désactivé** : pastille `#F43F5E` + texte `#BE123C` (différencié de `offline` gris).
 
 ---
 
 ### 6.5 Bandeau KPI horizontal (`KpiStrip`) — style « Inventory » (image 3)
 
-Sur l'image 3, les 3 gros KPI (`1,582` `1.9M` `6.82`) ne sont **pas enfermés dans 3 grosses cartes** : c'est une bande horizontale propre de chiffres + labels.
+Sur l'image 3, les 3 gros KPI (`1,582` `$1.9M` `6.82`) ne sont **ni enfermés dans des cartes, ni dans un bandeau bordé avec séparateurs verticaux** : ils sont posés **directement sur la surface blanche** avec beaucoup d'espace entre eux.
 
-- Conteneur : `rounded-xl border border-[#E5E8EF] bg-white` (ou directement sur le canvas sans boîte si on veut l'ultra-légèreté — choix par défaut : **conteneur blanc unique avec séparateurs verticaux fins internes**, qui structure la page sans multiplier les boîtes).
-- Grille : `grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#EEF1F6]` (ou `flex flex-wrap` avec séparateurs `w-px bg-[#EEF1F6]`).
-- Cellule : `px-4 py-4 sm:px-6 sm:py-5`.
-  - En haut : valeur `text-[28px] font-semibold leading-none tracking-[-0.03em] tabular-nums text-brand-soil` (+ à droite de la valeur, optionnel : icône contextuelle 14px `text-[#94A3B8]` ou delta discret).
+- Conteneur : **`grid grid-cols-2 gap-x-8 gap-y-5 lg:grid-cols-4` directement sur `<main>` blanc — AUCUNE bordure externe, AUCUN `rounded-*` de boîte, AUCUN `divide-x`**. (Optionnel : un filet bas unique `border-b border-[#EEF1F6] pb-5` sous toute la rangée si un séparateur visuel avec la suite de page est utile.)
+- Cellule : **aucun padding de carte** (éventuellement `px-0 py-1`).
+  - En haut : valeur `text-[26px] sm:text-[28px] font-semibold leading-none tracking-[-0.03em] tabular-nums text-brand-soil` (avec unité éventuelle `$`/`%` plus petite ou intégrée — comme `$1.9M`).
   - En dessous (`mt-2`) : label `text-[12px] text-[#64708A]`.
-  - Troisième ligne (optionnelle, très discrète) : micro-variation `text-[11px] font-medium tabular-nums` en `#047857` si positif (attente en baisse = positif !), `#BE123C` si dégradation, `#64708A` pour variation neutre. **Attention au sens métier** : pour l'AWT, une baisse de temps d'attente est une **bonne nouvelle** (flèche ↓ en vert) ! Toujours calculer le sens « bon/mauvais » selon la métrique.
-- Micro-sparkline optionnelle (hauteur 28px, largeur 72px à droite de la valeur sur grands écrans) : ligne fine `strokeWidth={1.5}` sans point ni axe, couleur `#6C47FF` ou `#0B0F17`, fond dégradé très léger optionnel (`fill` violet à 5 % max).
+  - Troisième ligne (optionnelle, très discrète) : micro-variation `text-[11px] font-medium tabular-nums` en `#047857` si positif (attente en baisse = positif !), `#BE123C` si dégradation, `#64708A` pour variation neutre. **Attention au sens métier** : pour l'AWT, une baisse de temps d'attente est une **bonne nouvelle** (flèche ↓ en vert) !
+- Micro-sparkline optionnelle (hauteur 24px, largeur 64px à droite de la valeur sur grands écrans) : ligne fine `strokeWidth={1.5}` sans point ni axe, couleur `#6C47FF` ou `#0B0F17`, sans fond de carte.
 
 ---
 
 ### 6.6 Le Rail d'Insights droit (« Receipt of goods » → « Synthèse / Supervision »)
 
-C'est un composant phare des images 1 et 4 : une colonne de droite de **280–310px** (`w-[300px] shrink-0`) qui résume la santé du périmètre sélectionné. Présenté comme **un panneau blanc unique** `rounded-xl border border-[#E5E8EF] bg-white p-4` (ou 2 petits panneaux empilés de même gabarit, séparés par `space-y-4`). Pour la cohérence maximale avec l'image 4, utiliser **un seul panneau blanc continu avec filets horizontaux `border-t border-[#EEF1F6]` entre les blocs**.
+C'est un composant phare des images 1 et 4 (`RECEIPT OF GOODS` / `ORDERS STATUS` / `OVERVIEW` / `TOP SELLERS`) : une colonne de droite de **280–300px** qui résume la santé du périmètre sélectionné. Sur l'image 4, ce rail **n'a AUCUNE boîte bordée ni fond distinct** : il est posé sur la même surface blanche que le tableau, simplement séparé de la liste par la mise en page (filet vertical très léger recommandé chez nous pour délimiter proprement la colonne).
+
+- `<aside>` desktop : `hidden w-[300px] shrink-0 min-[1400px]:block border-l border-[#EEF1F6] pl-5` (conteneur flex parent en `gap-6` ou `gap-0` avec `pl-5` du rail — si parent en `gap-6`, `border-l` + `pl-5` donne un filet net à mi-chemin ; garder `gap-6` côté page).
+- Contenu (`QueueRailContent` ou équivalent) : `<div>` **sans `rounded-*`, sans `border`, sans `bg-*` de carte, sans `p-4` externe** — uniquement des `<section>` empilées séparées par `border-t border-[#EEF1F6]` (`pt-4` / `pb-4`, première section `pt-0` ou alignée sur le haut du tableau : commencer le label `CAPACITÉ D'ACCUEIL` / `SYNTHÈSE` à la même hauteur que les `th` du tableau ou du titre de bloc).
+- Vignettes des `Top services` : carrées `h-8 w-8 rounded-[4px] bg-[#F1F3F7]` (coins 4px, pas 6px). Lignes de la liste de statuts du rail : boutons `rounded-[4px]` (actif `bg-brand-forest/[0.06]`, sinon texte simple).
 
 Contenu adapté à TONDE (exemple Aperçu / Files) :
 
@@ -429,10 +477,10 @@ Contenu adapté à TONDE (exemple Aperçu / Files) :
 
 4. **Bloc 4 — `SERVICES LES PLUS DEMANDÉS` (équivalent `TOP SELLERS`) :**
    - En-tête `TOP SERVICES` + dropdown `Ce mois ⌄`.
-   - Liste de 4 lignes (`mt-3 space-y-3`) : vignette carrée `h-8 w-8 rounded-md bg-[#F1F3F7] flex items-center justify-center` avec icône Lucide du domaine (`Wallet` retrait, `CreditCard` dépôt, `FileText` dossier, `Star` VIP — `size={14} text-[#64708A]`), à droite texte sur 1–2 lignes (`text-[12px] font-medium text-brand-soil leading-tight line-clamp-2` + sous-info optionnelle `text-[11px] text-[#94A3B8]` ex `AWT 9m`), et tout à droite le compteur `text-[13px] font-semibold tabular-nums text-brand-soil` (ex: `86`).
+   - Liste de 4 lignes (`mt-3 space-y-3`) : vignette carrée `h-8 w-8 rounded-[4px] bg-[#F1F3F7] flex items-center justify-center` avec icône Lucide du domaine (`Wallet` retrait, `CreditCard` dépôt, `FileText` dossier, `Star` VIP — `size={14} text-[#64708A]`), à droite texte sur 1–2 lignes (`text-[12px] font-medium text-brand-soil leading-tight line-clamp-2` + sous-info optionnelle `text-[11px] text-[#94A3B8]` ex `AWT 9m`), et tout à droite le compteur `text-[13px] font-semibold tabular-nums text-brand-soil` (ex: `86`).
 
 **Responsive du rail droit :**
-- ≥ `1400px` (`min-[1400px]` : garantit un espace table restant ≥ 760px une fois sidebar 248px, paddings 56px et rail+gap 324px déduits) : affiché en colonne à droite `hidden min-[1400px]:block w-[300px]`.
+- ≥ `1400px` (`min-[1400px]` : garantit un espace table restant ≥ 720px une fois sidebar 248px, paddings et rail déduits) : affiché en colonne à droite `hidden min-[1400px]:block w-[300px] shrink-0 border-l border-[#EEF1F6] pl-5`.
 - < `1400px` : replié ; un bouton secondary dans la ligne d'outils `Synthèse` (icône `PanelRight`) ouvre ce même contenu dans un **drawer à droite** (ou panneau repliable au-dessus du tableau sur mobile). **Jamais** laisser le rail compresser la table à moins de 720px de large.
 
 ---
@@ -443,65 +491,92 @@ Les images montrent DEUX formats de fiche flottante. Pour que le UX soit cohére
 
 | Format | Quand l'utiliser | Comportement |
 |---|---|---|
-| **A. Quick-Preview flottante** (image 1 : carte `w-[340px]` à header Midnight `Order #4567`) | **Aperçu éclair non bloquant** d'une entité référencée ailleurs : clic sur un numéro de ticket dans une alerte, dans une timeline, dans le tableau d'aperçu du dashboard, survol/long-press sur une puce guichet, ou icône « aperçu rapide ». | Non modal (l'utilisateur peut continuer à cliquer dans la liste ; cliquer une autre ligne met à jour la carte). Positionnée à droite au-dessus du tableau (`fixed right-6 top-24 z-30`, ou ancrée près de l'élément en restant dans le viewport). Se ferme par `×`, `Escape`, clic extérieur, ou bouton `↗` qui ouvre le Drawer complet. |
-| **B. Drawer latéral droit** (images 2 & 3) | **Inspection et action principales** : clic simple sur une ligne de tableau (`/queue`, `/agents`, `/locations`), clic sur « Voir détails » depuis une Quick-Preview. | Panneau latéral docké à droite, voile léger `bg-[#0B0F17]/[0.06]` cliquable pour fermer. Sur desktop large, la table reste visible derrière à gauche. Fermeture par `×`, `Escape`, clic voile. Bouton `↗` (ou `Expand`) agrandit en mode large (`w-[640px]` ou page pleine détail si une route dédiée existe et est validée). |
+| **A. Quick-Preview flottante** (images 1 & 4 : carte `w-[320px]` à header Midnight `Order #4567`) | **Aperçu éclair non bloquant** d'une entité référencée ailleurs : clic sur un numéro de ticket dans une alerte, dans une timeline, dans le tableau d'aperçu du dashboard, clic sur le code ticket d'une carte guichet, ou icône « aperçu rapide ». | Non modal (l'utilisateur peut continuer à cliquer dans la liste ; cliquer une autre ligne met à jour la carte). Positionnée à droite au-dessus du contenu (`fixed right-6 top-6 z-30`). Se ferme par `×`, `Escape` (si aucun drawer/modal ouvert), ou bouton `↗` qui ouvre le Drawer complet. |
+| **B. Drawer latéral droit** (images 2 & 3) | **Inspection et action principales** : clic simple sur une ligne de tableau (`/queue`, `/agents`, `/locations`), clic sur « Voir la fiche complète » (`↗` de la Quick-Preview ou menu). | Panneau latéral docké à droite (`rounded-none`), voile léger `bg-[#0B0F17]/[0.06]` cliquable pour fermer. Sur desktop large, la table reste visible derrière à gauche. Fermeture par `×`, `Escape`, clic voile. Bouton `↗` en haut à droite agrandit en mode large (`sm:w-[620px] lg:w-[680px]`). |
 
-#### A. Spec Quick-Preview flottante (calquée sur image 1)
-- Conteneur : `w-[340px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl border border-[#E5E8EF] bg-white shadow-[0_24px_64px_-16px_rgba(10,14,26,0.24)]`.
-- **Header Midnight (`bg-brand-deep px-3.5 py-2.5 flex items-center justify-between text-white`)** :
-  - Gauche : titre `text-[13px] font-semibold` (ex: `Ticket B-042` ou `Guichet G-03`) précédé optionnellement d'une pastille de statut live.
-  - Droite : icônes `ArrowUpRight` (`size={14}` `text-white/65 hover:text-white`, tooltip « Ouvrir la fiche complète ») et `X` (`size={14}` `text-white/65 hover:text-white`).
-- **Corps (`p-4`) :**
-  - Mini-bloc de 3 lignes info avec icônes grises (`UserRound` / `Building2`, `Layers` / `Mail`, `Clock` / `Phone`) en `size={13} text-[#94A3B8]` et texte `text-[12px] font-medium text-brand-soil` à côté (`gap-2.5`, `space-y-2`) : ex: service demandé, agence + guichet, arrivée `09:41 · il y a 12 min`.
-  - **Onglets soulignés** (`mt-4 flex gap-4 border-b border-[#EEF1F6]`) :
-    - Onglet actif : `-mb-px border-b-2 border-[#0B0F17] pb-2 text-[12px] font-semibold text-brand-soil` (`Parcours`, `Détails`, `Journal` — équivalent `Order items`, `Delivery`, `Docs`).
-    - Onglet inactif : `pb-2 text-[12px] font-medium text-[#64708A] hover:text-brand-soil`.
-  - **Contenu type « Order items » adapté** (liste d'étapes ou de services associés) : chaque item `flex items-start justify-between gap-3 py-2.5` avec vignette carrée `h-8 w-8 rounded-md bg-[#F1F3F7]` + icône, bloc central (`text-[12px] font-semibold text-brand-soil leading-snug line-clamp-2` titre de l'étape/service + `text-[11px] text-[#64708A]` ex `Guichet G-02` ou quantité), et à droite valeur (`text-[12px] font-semibold tabular-nums text-brand-soil`, ex: `08:12` ou `2 min` ; quantité style `1 ×` en dessous `text-[11px] text-[#64708A]`).
-  - **Ligne récapitulative type `Total:`** (`mt-1 flex items-center justify-between border-t border-[#EEF1F6] pt-3`) : label gauche `text-[12px] font-medium text-[#64708A]` (`Attente cumulée` ou `Durée totale`) + valeur droite `text-[14px] font-semibold tabular-nums text-brand-soil` (`12m 04s`).
-  - **Barre d'actions en pied** (`mt-3 flex items-center justify-between border-t border-[#EEF1F6] pt-3 text-[12px]`): 3–4 actions texte + icône compactes façon `Export  Duplicate  Print  ⋯` → boutons `inline-flex items-center gap-1.5 text-[12px] font-medium text-brand-soil hover:text-brand-forest transition-colors` (`Transférer`, `Appeler` ou `Priorité`, `⋯` pour le reste). Si une action principale noire est plus claire, la garder à gauche et `⋯` à droite.
+#### A. Spec Quick-Preview flottante (calquée au pixel sur images 1 & 4)
+- Conteneur : `fixed top-6 right-6 z-30 w-[320px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-[5px] border border-[#E5E8EF] bg-white shadow-[0_12px_32px_-8px_rgba(10,14,26,0.22)]`.
+- **Header Midnight fin (`flex items-center justify-between bg-brand-deep px-3 py-2 text-white`)** :
+  - Gauche : petite icône `Ticket` (ou `LayoutGrid` / `FileText` style icône page Mote) en `size={12} className="text-white/80"` + titre `text-[12px] font-semibold` (`Ticket ` + code en `font-mono` ou sans-serif sobre — sur Mote `Order #4567` est en sans-serif medium/semibold blanc).
+  - Droite : 2 icônes **nues** (`gap-2.5`) : `ArrowUpRight` (ou `Maximize2` `size={13}` — Mote montre une petite icône d'agrandissement `↗`/`⊡` ici) et `X` (`size={13}`), `className="text-white/70 transition-colors hover:text-white cursor-pointer"` avec `aria-label` (« Ouvrir la fiche complète », « Fermer l'aperçu »).
+- **Corps (`px-3.5 py-3`) :**
+  - Mini-bloc de 3 lignes info compactes avec icônes grises foncées (`UserRound`, `Layers`/`Building2`, `Clock` en `size={12} text-[#475569]`) et texte `text-[12px] font-medium text-brand-soil` à côté (`gap-2`, `space-y-1.5`) ; métadonnées/badges éventuels à droite (`ml-auto`, pastille+texte sans fond).
+  - **Onglets soulignés** (`mt-3 flex gap-4 border-b border-[#E5E8EF]`) :
+    - Onglet actif : `-mb-px border-b-2 border-[#0B0F17] pb-1.5 text-[11.5px] font-semibold text-brand-soil` (`Parcours`, `Détails`, `Journal` — équivalent `Order items`, `Delivery`, `Docs`).
+    - Onglet inactif : `-mb-px border-b-2 border-transparent pb-1.5 text-[11.5px] font-medium text-[#64708A] hover:text-brand-soil`.
+  - **Contenu type « Order items » adapté** : chaque item `flex items-start justify-between gap-2.5 py-2` avec **vignette carrée `h-7 w-7 rounded-[3px] bg-[#F1F3F7]`** + icône `size={13}`, bloc central (`text-[11.5px] font-semibold text-brand-soil leading-snug line-clamp-2` + sous-ligne `text-[10.5px] text-[#64708A]` façon `1 ×`), et à droite valeur (`text-[11.5px] font-semibold tabular-nums text-brand-soil`, ex durée ou `1 × $…` → chez nous durée tabulaire ou horaire).
+  - **Ligne récapitulative type `Total:`** (`mt-1 flex items-center justify-between border-t border-[#EEF1F6] pt-2`) : label gauche `text-[11.5px] text-[#64708A]` (`Total :` ou `Attente cumulée`) + valeur droite **`text-[12.5px] font-bold tabular-nums text-brand-soil`** (gras marqué comme `$1,927.89` sur l'image 1).
+- **Barre d'actions en pied — disposition `justify-between` exacte de `↑ Export  ⧉ Duplicate  🖨 Print  ⋯` :**
+  - Conteneur : `flex items-center justify-between gap-2 border-t border-[#EEF1F6] px-3.5 py-2.5` (peut être dans le flux normal sous le corps plutôt que dans un `p-4` — `mt-0` pour coller au bloc comme sur l'image 1/4).
+  - **4 emplacements répartis sur toute la largeur :**
+    1. Action primaire contextuelle en **lien texte+icône nu** : `Appeler` / `Rappeler` (`BellRing` ou `ArrowUpFromLine` 11px) ou `Terminer` (`CheckCheck`) — `inline-flex items-center gap-1 text-[11px] font-semibold text-brand-soil hover:text-brand-forest cursor-pointer` (**pas de fond noir, pas de bordure**).
+    2. `Transférer` (`ArrowRightLeft size={11}`) — même style lien texte+icône (masqué selon RBAC/statut ; si masqué, `justify-between` répartit naturellement les liens restants).
+    3. **`Imprimer`** (`Printer size={11}`, appelle `actions.onPrint(ticket)` — équivalent direct de `Print` sur Mote !) — même style lien texte+icône.
+    4. `⋯` (`MoreHorizontal size={14}` dans un bouton nu `p-0.5 text-brand-soil hover:text-brand-forest`, `aria-label="Plus d’actions"`) ouvrant `TicketActionMenu` aligné `end` vers le haut (`side="top"` si près du bas — défaut Radix acceptable si non coupé).
 
-#### B. Spec Drawer latéral droit complet (calquée sur images 2 & 3)
-- Conteneur : `fixed inset-y-0 right-0 z-50 flex w-full sm:w-[440px] lg:w-[460px] flex-col bg-white shadow-[-16px_0_40px_-24px_rgba(10,14,26,0.20)] border-l border-[#E5E8EF]`. En-tête et pied fixes, corps `flex-1 overflow-y-auto` (`px-5 py-4`).
-- **Zone d'en-tête (`px-5 pt-5 pb-4 border-b border-[#EEF1F6]`) :**
-  - Ligne titre : `flex items-start justify-between gap-3` → `h2` `text-[20px] font-semibold tracking-[-0.02em] text-brand-soil` (`Ticket B-042` ou `Isabelle Moreau`) + à droite 2 boutons icône ghost carrés `h-7 w-7` (`Expand` / `ArrowUpRight` et `X`).
-  - Sous le titre (ou juste à côté en ligne si court) : badge(s) de statut / priorité + sous-info (`text-[12px] text-[#64708A]` ex `Créé à 09:41 · Borne d'accueil`).
-  - **Rangée de boutons d'action (`mt-4 flex flex-wrap items-center gap-2`)** — exactement la logique de l'image 2/3 :
-    1. Bouton `primary` noir avec son raccourci `kbd` (ex: `Modifier` `Ctrl+E` pour Agent/Agence ; `Appeler` pour un ticket `WAITING` si l'utilisateur a le droit).
-    2. 1 ou 2 boutons `secondary` blancs outline (ex: `Transférer`, `Imprimer` / `Exporter`).
-    3. Bouton icône `⋯` tout à droite (`ml-auto` si espace) regroupant les actions secondaires/destructives (`Marquer absent`, `Annuler le ticket`, `Désactiver l'agent`…) avec `AlertDialog` de confirmation si destructif.
-- **Onglets du drawer** (optionnels mais recommandés pour Ticket & Agence — style underline identique à la quick-preview, placés sous la rangée d'action avec `mt-4 -mb-4` dans l'en-tête) :
-  - Pour un Ticket : `Détails` | `Chronologie` (avec compteur `4` en gris à côté, comme `Order items 2` de l'image 2) | `Visiteur`.
-  - Pour une Agence : `Vue d'ensemble` | `Services & Guichets` | `Horaires`.
-  - Pour un Agent : pas besoin d'onglets si la fiche tient en sections empilées façon image 3 (`Profil` + `Permissions` + `Performance`) — scroller verticalement comme `Inventory`.
-- **Sections internes (rythme vertical `space-y-6` dans le corps scrollable) :**
-  - **Section liste `Order items` → `Parcours du ticket` :** titre de section `flex items-center gap-1.5 text-[14px] font-semibold text-brand-soil` avec compteur gris à droite `text-[#94A3B8] font-normal` (ex: `Parcours` `3` étapes). Lignes avec vignette icône, titre sur 2 lignes max (`text-[12px] font-semibold`), sous-détail (`text-[11px] text-[#64708A]`), valeur chiffrée/durée à droite (`text-[12px] font-semibold tabular-nums`). Séparateur `Total` en bas : ligne gras `Temps total` / `12m 04s`.
-  - **Section key-value 2 colonnes (`Contacts` / `Product info` / `Informations`) :**
-    - Titre `text-[14px] font-semibold text-brand-soil mb-3`.
-    - Si utile, **avatar ou vignette carrée de 64–72px à droite** (comme la photo produit à droite de `Product info` sur l'image 3 : avatar de l'agent en 56px `rounded-xl` à droite des infos de profil, ou icône/miniature agence).
-    - Lignes `grid grid-cols-[110px_1fr] items-baseline gap-x-4 py-1.5 text-[12px]` : label à gauche `text-[#64708A]`, valeur à droite `text-right font-medium text-brand-soil` (ou badge aligné à droite, mini-barre de capacité `h-1.5 w-20 ml-auto bg-[#F1F3F7] rounded-full` sous `Stock` → chez nous sous `Guichets actifs` ou `SLA consommé` !).
-    - Lien `Plus de détails →` discret en bas (`text-[12px] font-medium text-brand-soil hover:text-brand-forest mt-2 inline-flex items-center gap-1`) qui déplie les champs secondaires (comme `More →` sur l'image 3 — idéal pour éviter de surcharger le drawer !).
-  - **Section Timeline (`Chronologie`)** : rail vertical `border-l border-[#E5E8EF]` à `pl-4 ml-1.5`, points colorés sur le rail (6px), chaque événement : nom lisible de l'événement métier (`Ticket créé`, `Appelé au guichet G-02`, `Transfert vers Virements` — traduit depuis l'événement WS réel, jamais le code brut `TICKET_TRANSFERRED` affiché au client) en `text-[12px] font-medium text-brand-soil`, sous-détail `text-[11px] text-[#64708A]` (guichet, agent, service cible), heure à droite `text-[11px] font-mono text-[#64708A]`.
-  - **Section Carte (`Delivery` → `Localisation de l'agence`)** : titre `Localisation` + encadré `h-40 rounded-xl border border-[#E5E8EF] overflow-hidden` contenant la carte Leaflet (`AgencyMapClient` ou mini-carte non interactive centrée sur l'agence avec un pin violet). **La carte Leaflet quitte ainsi l'écran d'aperçu principal pour vivre ici, dans le contexte de l'agence** (comme la map `Delivery` de l'image 2).
+#### B. Spec Drawer latéral droit complet — structure exacte des images 2 & 3 (obligatoire pour TOUS les drawers : Ticket, Guichet, Agent, Agence, Réservation…)
+- Conteneur : `fixed inset-y-0 right-0 z-40 flex w-full flex-col border-l border-[#E5E8EF] bg-white shadow-[-16px_0_40px_-24px_rgba(10,14,26,0.20)]` (**`rounded-none` — aucune classe rounded sur `Dialog.Content`**) ; largeur `sm:w-[450px]` (`expanded` : `sm:w-[620px] lg:w-[680px]`).
+- **Zone d'en-tête fixe (`shrink-0 border-b border-[#EEF1F6] px-5 pt-3.5 pb-0` ou `px-6 pt-4 pb-0`) — ordre vertical strict de haut en bas :**
+  1. **Rangée d'icônes tout en haut, alignée à droite, AU-DESSUS du titre (`flex items-center justify-end gap-1.5`) :**
+     - Bouton agrandir/réduire (si `onToggleExpand` fourni) : `<button>` **nu** `p-1.5 text-[#334155] hover:text-[#0B0F17] transition-colors cursor-pointer outline-none` avec `ArrowUpRight size={15}` (ou `Minimize2 size={14}` quand `expanded`), `aria-label` et `title` explicites.
+     - Bouton fermer (`DialogPrimitive.Close asChild`) : `<button>` **nue** `p-1.5 text-[#334155] hover:text-[#0B0F17] transition-colors cursor-pointer outline-none` avec `X size={16}` `strokeWidth={1.8}`, `aria-label="Fermer le panneau"`.
+     - ❌ **Interdit** : mettre ces icônes sur la même ligne que le titre à droite, ou les entourer d'un `AdminButton variant="ghost"` avec fond carré au survol massif. C'est précisément l'écart signalé par le propriétaire (« même les modèles ne respectent pas le header que je vois sur ces images »).
+  2. **Titre (`DialogPrimitive.Title`) — pleine largeur sous les icônes (`mt-1.5`) :**
+     - `text-[22px] font-bold leading-[1.18] tracking-[-0.03em] text-[#0B0F17]` — **700 gras**, pas 600 ! Doit pouvoir wrapper naturellement sur 2–3 lignes comme `Stihl TS 800 cut-off machine incl. 5x diamond cutting discs` sur l'image 3. Exemples : `Ticket B-042` (ou `B-042` selon domaine — sur `/queue` on garde `Ticket B-042` clair), `Guichet G-03`, nom complet de l'agent ou de l'agence.
+  3. **Badges & sous-titre sous le titre :**
+     - `badges` (si fourni) : `mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5` (pastille+texte sans fond → l'espacement entre badges est large et aéré comme sur les tableaux Mote).
+     - `subtitle` (`DialogPrimitive.Description`) : `mt-1.5 text-[12px] leading-snug text-[#64708A]` (ex `Créé à 09:41 via Borne d'accueil`). Toujours rendre une `Description` (visible ou `sr-only` si absente) pour éviter l'avertissement Radix.
+  4. **Rangée de boutons d'action (`headerActions`) — juste sous les badges/sous-titre (`mt-3.5 mb-4 flex flex-wrap items-center gap-1.5`) :**
+     - **1er bouton = `AdminButton variant="primary" size="md"` (noir `h-8 rounded-[4px]`)** avec icône `size={13}` à gauche et chip raccourci `kbd` à droite (`shortcut="A"` ou `shortcut="Ctrl+E"`).
+     - **Boutons suivants = `AdminButton variant="soft" size="md"` (gris clair `#F3F4F6` sans bordure, `h-8 rounded-[4px]`)** avec petite icône (`Transférer`, `Priorité`, `Rappeler`, `Imprimer`, `Mettre en pause`…). Exactement l'esprit `Print` et `Duplicate` des images 2 & 3 !
+     - **Bouton `⋯` immédiatement après ces boutons, sans `ml-auto` ni `<div className="ml-auto">`** : `<AdminButton variant="soft" size="icon" className="w-7" aria-label="Plus d’actions">` (`MoreHorizontal size={14}`) ou `<button>` nu `flex h-8 w-7 items-center justify-center text-brand-soil hover:bg-[#F3F4F6] rounded-[4px]` — sur Mote le `⋯` est un petit `⋯` texte ou carré gris clair collé à droite de `Duplicate` avec ~8–12px d'écart (on peut ajouter `ml-1` sur son wrapper pour cet espacement exact, jamais `ml-auto`).
+     - S'il y a **zéro action disponible** (ex: rôle sans droits sur ticket terminé), ne pas rendre de rangée vide.
+- **Onglets du drawer (placés tout en haut du corps scrollable pour `Ticket` — style `Order items 2 | Delivery | Docs` de l'image 2) :**
+  - Barre d'onglets : `-mx-5 -mt-5 mb-5 flex gap-5 border-b border-[#EEF1F6] px-5` (elle prolonge visuellement le filet bas de l'en-tête en un seul trait continu, ou placer les onglets directement dans l'en-tête après `headerActions` avec `-mb-px` — **choix par défaut : dans le corps en haut avec `-mx-5 -mt-5 mb-5 border-b` pour coller au pattern existant et garder `AdminDrawer` réutilisable sans onglets**).
+  - Onglet actif : `-mb-px border-b-2 border-[#0B0F17] pb-2.5 text-[12.5px] font-semibold text-brand-soil` ; inactif : `-mb-px border-b-2 border-transparent pb-2.5 text-[12.5px] font-medium text-[#64708A] hover:text-brand-soil`.
+  - **Compteur gris à droite du libellé sans fond** (exactement `Order items 2`) : `<span className="ml-1 font-normal text-[#94A3B8]">2</span>` (`Parcours 2`, `Chronologie 1` — sur Ticket les 2 onglets sont **`Parcours`** et **`Chronologie`**, les infos & visiteur étant des sections empilées sous `Parcours` comme `Order items` + `Contacts` sur l'image 2).
+  - **Pas de `footer` sur le Drawer Ticket** (Mote n'a pas de barre de pied pleine largeur sur ses drawers — le footer reste réservé aux formulaires d'édition dirty-state explicites comme Permissions Agent §8.3).
+- **Corps scrollable (`min-h-0 flex-1 overflow-y-auto px-5 py-5` + `SCROLLBAR_LIGHT` + `cn(SCROLLBAR_LIGHT, ...)`).** Sections séparées par **`space-y-6` et de simples filets fins `border-t border-[#EEF1F6]` (ou `pt-5` au-dessus des sections suivantes)**, jamais par des boîtes grises ou bordées imbriquées :
+  - **Liste d'items façon `Order items` → `Parcours` :**
+    - Quand le nom est déjà dans l'onglet actif (`Parcours 2`), on peut soit afficher un petit en-tête `h3` `text-[13px] font-bold text-brand-soil` (`Étapes du parcours` ou `Parcours` + compteur `text-[12px] font-normal text-[#94A3B8]` aligné à droite), soit lister directement — garder un `h3` `text-[13px] font-bold` cohérent avec les autres sections (`Informations`, `Visiteur`) donne une belle grille verticale.
+    - Lignes `StepRow` : `flex items-start justify-between gap-3 py-2.5` ; vignette **`h-8 w-8 rounded-[4px] bg-[#F1F3F7]`** (icône `size={14} text-[#475569]`), titre `text-[12.5px] font-semibold leading-snug text-brand-soil` (2 lignes max), sous-détail `mt-0.5 text-[11px] text-[#64708A]`, valeur à droite **`text-[12.5px] font-semibold tabular-nums text-brand-soil`** (ou `✓ Fait` vert `#047857` `text-[11.5px]` avec `Check size={12}` — comme le `1 × $1,590.00` de Mote). Pas de `divide-y` marqué entre items (espace blanc suffisant, ou `divide-[#F6F7FA]` ultra-léger).
+    - Récapitulatif `Total` en bas : bloc `mt-2 border-t border-[#EEF1F6] pt-3 space-y-1.5` avec ligne secondaire éventuelle (`Temps d'attente` en 12px gris) et ligne totale **`Total :` / `Temps total`** (`text-[12px] font-medium text-[#64708A]` ou `font-semibold text-brand-soil` à gauche, **`text-[13px] font-bold tabular-nums text-brand-soil`** à droite — comme `Total:  $1,927.89`).
+  - **Section key-value 2 colonnes (`Informations`, `Visiteur`, `Contacts`, `Product info`) :**
+    - Titre **`text-[13px] font-bold text-brand-soil mb-2.5`**.
+    - Lignes **`grid grid-cols-[110px_1fr] items-baseline gap-x-4 py-1.5 text-[12px]`** (ou `py-1.5` pour 22–24px de hauteur — compact comme `Customer / Email / Phone` et `SKU / Price / Stock` sur images 2 & 3) : label gauche `text-[#64708A]`, valeur droite **`text-right font-medium text-brand-soil`** (codes en `font-mono text-[11.5px]`, badges `DotBadge` sans fond alignés à droite via `justify-end` ou `inline-flex`).
+    - Sous `Seuil SLA` : mini-barre de consommation fine `h-1.5 rounded-full bg-[#F1F3F7]` (`h-1` ou `h-1.5` fine comme `Stock` sur image 3) avec pourcentage tabulaire à droite.
+    - Lien `Plus de détails →` (ou `Plus` / `Moins` avec chevron 12px) en bas : `mt-2 inline-flex items-center gap-1 text-[11.5px] font-medium text-brand-soil hover:text-brand-forest cursor-pointer` (équivalent `More →` de l'image 3).
+    - **Avatar/vignette à droite (comme la photo produit de `Product info` sur l'image 3)** : `AvatarInitials size={56} className="rounded-[4px]"` (ou `rounded-[5px]`) — **jamais `rounded-xl`** sur ce bloc photo produit, et non plus `rounded-full` pour l'avatar carré 56px du drawer (les petits avatars ronds de 24px restent `rounded-full`). Si un bloc `Notes` est affiché : fond `#F8FAFC` `rounded-[4px]` (pas `rounded-lg`).
+  - **Section Timeline (`Chronologie`)** : titre `text-[13px] font-bold text-brand-soil`, rail vertical `border-l border-[#E5E8EF]` à `pl-4 ml-1.5`, points `h-1.5 w-1.5 rounded-full ring-4 ring-white` sur le rail, libellé métier français `text-[12px] font-medium text-brand-soil` (jamais de code WS brut), sous-détail `text-[11px] text-[#64708A]`, heure `font-mono text-[11px] text-[#64708A]`.
+  - **Section Carte (`Localisation`)** : titre `text-[13px] font-bold` + encadré `h-40 rounded-[4px] border border-[#E5E8EF] overflow-hidden` avec carte Leaflet (calque `Delivery` de l'image 2). **La carte Leaflet vit ici (drawer Agence / `/locations`), jamais sur l'Aperçu principal.**
   - **Section `Statistiques` (façon `Sales statistics` de l'image 3)** :
-    - En-tête : `Activité` ou `Performance` à gauche + select période discret `Aujourd'hui ⌄` (`text-[11px] text-[#475569]`) à droite.
-    - Courbe minimaliste (hauteur 150–170px) : une seule ligne principale fine (`#0B0F17` ou `#6C47FF`, `strokeWidth={2}`), axes Y masqués (`hide` ou 2 graduations grises `10px`), axe X avec 2–3 labels seulement (`07h`, `13h`, `18h` en `10px #94A3B8`), pas de grille verticale, pas de points permanents ; au survol : crosshair pointillé vertical `strokeDasharray="3 3" stroke="#CBD5E1"` + point plein `r={3.5}` + tooltip blanc propre. Ligne de comparaison optionnelle grise pointillée (`#94A3B8`).
-    - Sous la courbe, exactement comme `Compare to period  ⚪  2023 ● 2024` de l'image 3 : à gauche label `Comparer à la veille` en `text-[11px] text-[#64708A]` + petit **Switch** compact (`h-4 w-7` fond `#E5E8EF` off, `#0B0F17` on, rondelle blanche) ; à droite légende pastilles 6px (`Hier` gris `#94A3B8`, `Aujourd'hui` foncé `#0B0F17` ou violet `#6C47FF`).
+    - En-tête : titre `text-[13px] font-bold` à gauche + select période discret `Aujourd'hui ⌄` (`text-[11px] text-[#475569]`) à droite.
+    - Courbe minimaliste (hauteur 150–170px) : ligne principale fine (`#0B0F17` dans les drawers façon image 3, ou `#6C47FF`), axes Y quasi masqués (graduations grises `10px`), 3–4 labels X (`10px #94A3B8`), crosshair pointillé au survol. Ligne de comparaison pointillée `#94A3B8`.
+    - Sous la courbe, exactement comme `Compare to period  ⚪  2023 ● 2024` de l'image 3 : à gauche label `Comparer à la veille` en `text-[11px] text-[#64708A]` + petit **Switch compact** (`h-4 w-7` fond `#E5E8EF` off, `#0B0F17` on, rondelle blanche) ; à droite légende pastilles 6px (`Hier` `#94A3B8`, `Aujourd'hui` `#0B0F17` ou `#6C47FF`).
 
-### 6.8 Barre d'actions groupées flottante (`BulkActionBar`) — la capsule noire (image 4)
+#### B bis. Spec Drawer « non-Order-items » (Guichet, Agent, Agence) — même header v1.2, corps adapté sans boîtes imbriquées
+- Header identique à la spec B (icônes nues `↗`/`×` au-dessus du titre 22px bold, badges pastille+texte, boutons `primary` noir + `soft` gris clair + `⋯` inline `soft`).
+- Dans le corps :
+  - **Guichet (`GuichetDrawer`) :** boutons `Appeler le suivant` (`primary`), `Mettre en pause`/`Reprendre` (`soft`), `Réaffecter` (`soft`) ; section `Agent assigné` en **key-value 2 colonnes + avatar 56px `rounded-[4px]` à droite** (façon `Product info` — plus de boîte grise `bg-[#FAFBFC]` encadrée pour l'agent !) ; services couverts en simple texte/liste ou petits tags `rounded-[3px] bg-[#F1F3F7] px-2 py-0.5 text-[11px]` ; section `Ticket en cours` : gros code mono `text-[22px] font-bold` cliquable (ouvre quick-preview) + badge statut + service/visiteur en key-value + liens texte (`Fiche complète →`, `Aperçu rapide`) plutôt qu'une sous-carte bordée ; `File concernée` en liste simple `divide-y divide-[#EEF1F6]` **sans bordure englobante `rounded-xl`** ; `Passages récents` en key-value/lignes fines.
+  - **Synthèse compacte (`QueueRailCompactDrawer`) :** réutilise `QueueRailContent` qui est maintenant sans boîte externe — parfait.
 
-Quand au moins 1 ligne est cochée dans un tableau :
+### 6.8 Barre d'actions groupées flottante (`BulkActionBar`) — barre noire rectangulaire aux angles courts (image 4 & bandeau bulk en haut de l'image 3)
 
-- **Positionnement technique (important) :** rendue **à l'intérieur du conteneur scrollable principal** en `sticky bottom-6 z-30 mx-auto w-fit` (ou wrapper `pointer-events-none sticky bottom-6 flex justify-center` contenant la barre en `pointer-events-auto`). Ainsi elle est **automatiquement centrée sur la zone de contenu** sans calculer la largeur de la sidebar, et flotte au-dessus du bas du tableau avec un dégagement de 24px.
-- **Style de la capsule :**
-  `flex items-center gap-1 rounded-full bg-[#0B0F17] p-1.5 text-white shadow-[0_16px_40px_-12px_rgba(10,14,26,0.45)]`
-- **Contenu de gauche à droite :**
-  1. Bouton croix de désélection : `flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20` avec `X size={13}`.
-  2. Libellé sélection : `px-2 text-[12px] text-white` → `5` en gras/chip : afficher `Selected` façon Mote mais en français : `5 sélectionnés` (ou `<span class="font-semibold">5</span> sélectionnés` ; si on veut reproduire exactement la pastille claire autour du chiffre vue sur l'image 4 : `<span className="ml-0.5 rounded-full bg-white px-2 py-0.5 text-[11px] font-semibold text-brand-deep">{count}</span>` précédé de `Sélection` — forme sobre : texte blanc simple + compteur en gras suffit, restons net).
-  3. Séparateur vertical : `mx-1.5 h-4 w-px bg-white/15`.
-  4. Boutons d'action (3 max visibles + overflow) : `inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 text-[12px] font-medium text-white/85 hover:bg-white/10 hover:text-white transition-colors` avec icône `size={13}` (ex: `ArrowRightLeft` `Transférer`, `Flag` `Priorité`, `Download` `Exporter`, `BellRing` `Notifier`) + optionnellement leurs propres petits dropdowns (ex: `Priorité ▴`).
-  5. Bouton `⋯` final (`MoreHorizontal`) pour les actions moins fréquentes ou destructives (`Annuler les tickets`, fond hover `bg-[#F43F5E]/20 text-[#FDA4AF]`).
-- **Responsive mobile :** la capsule devient `max-w-[calc(100vw-2rem)] overflow-x-auto` (scroll horizontal interne sans scrollbar visible) ou compacte icônes + compteur.
-- **Animation :** apparition douce du bas (`translate-y-3 opacity-0 → translate-y-0 opacity-100`, 180ms).
+Quand au moins 1 ligne est cochée dans un tableau, regarder la barre noire en bas de l'image 4 et le zoom en haut à gauche de l'image 3 : c'est **un bloc noir presque carré (`rounded` ~3–4px), bas et compact**, pas une capsule de stade !
+
+- **Positionnement technique :** rendue dans le conteneur scrollable principal : wrapper externe `pointer-events-none sticky bottom-5 z-30 mt-3 flex h-9 items-center justify-center`, barre interne en `pointer-events-auto` (centrée automatiquement sur la zone de contenu sans calculer la largeur de sidebar). Conserver `role="region" aria-label="Actions groupées"` et `aria-label="Annuler la sélection"` sur le bouton `×`.
+- **Style de la barre :**
+  `pointer-events-auto flex max-w-[calc(100vw-2rem)] items-center gap-1 overflow-x-auto rounded-[4px] bg-[#0B0F17] px-1.5 py-1 text-white shadow-[0_12px_32px_-8px_rgba(10,14,26,0.42)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`
+  (Hauteur résultante ≈ **32px** : `py-1` = 8px + boutons `h-6` = 24px.)
+- **Contenu de gauche à droite (exactement `[×] Selected [5] | Export  Print  Duplicate  [⋯]` sur l'image 4) :**
+  1. **Bouton croix de désélection :** carré gris foncé aux coins courts : `flex h-6 w-6 shrink-0 items-center justify-center rounded-[3px] bg-white/10 text-white transition-colors hover:bg-white/20 cursor-pointer` avec `X size={12}`.
+  2. **Libellé + compteur en chip gris sombre :** `flex items-center gap-1.5 px-1.5 text-[11.5px] whitespace-nowrap text-white/90` → `<span>Sélection</span>` (ou `{n} sélectionnés` — pour coller à Mote `Selected 5` : afficher `Sélection` suivi du chip `<span className="rounded-[3px] bg-white/15 px-1.5 py-0.5 text-[10.5px] font-semibold leading-none text-white">{count}</span>` ; format simple accepté : `{count} sélectionné(s)` où le chiffre est dans le chip sombre `bg-white/15 rounded-[3px]`).
+  3. **Séparateur vertical discret :** `mx-1 h-3.5 w-px shrink-0 bg-white/15`.
+  4. **Boutons d'action = liens/boutons nus blancs (PAS de pilules `rounded-full`) :**
+     `inline-flex h-6 items-center gap-1.5 rounded-[3px] px-2 text-[11.5px] font-medium text-white transition-colors hover:bg-white/10 cursor-pointer whitespace-nowrap` avec icône `size={12}` (ex: `ArrowRightLeft` `Transférer`, `Flag` `Priorité`, `BellRing` `Appeler`, `Download` `Exporter` / `ArrowUpFromLine`).
+  5. **Bouton `⋯` final :** carré discret à droite comme sur le zoom de l'image 3 : `inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[3px] bg-white/10 text-white hover:bg-white/20 cursor-pointer` (`MoreHorizontal size={13}`) ouvrant le menu (`side="top"`).
+- **Responsive mobile :** scroll horizontal interne masqué (`max-w-[calc(100vw-2rem)] overflow-x-auto`).
+- **Animation :** apparition douce du bas (`animate-in fade-in-0 slide-in-from-bottom-2 duration-150`).
 
 ### 6.9 Graphiques (`Recharts`) — style « Sales statistics » / affluence Mote
 
@@ -513,16 +588,16 @@ Quand au moins 1 ligne est cochée dans un tableau :
 - **Grille & axes :** `CartesianGrid vertical={false} stroke="#F1F3F7"` (uniquement quelques lignes horizontales très légères, ou `stroke="none"` dans les petites courbes de drawer) ; `XAxis` et `YAxis` avec `axisLine={false}` `tickLine={false}` `tick={{ fontSize: 11, fill: '#64708A' }}`. Aucun cadre autour du graphe.
 - **Lignes :** `type="monotone"` `strokeWidth={2}` `dot={false}` `activeDot={{ r: 4, strokeWidth: 2, stroke: '#fff' }}`.
 - **Aires (si utilisées) :** remplissage très léger sous la courbe principale (`fillOpacity` de 0.08 à 0.0 en dégradé vertical subtil du violet vers transparent — le seul dégradé autorisé, car c'est une aire de données).
-- **Tooltip :** carte blanche `rounded-lg border border-[#E5E8EF] bg-white px-3 py-2 shadow-[0_12px_32px_-12px_rgba(10,14,26,0.16)]`, label période `text-[11px] text-[#64708A]` en haut, lignes séries : pastille 6px + nom `text-[12px] text-[#475569]` + valeur en `ml-3 font-semibold tabular-nums text-brand-soil`.
+- **Tooltip :** carte blanche `rounded-[4px] border border-[#E5E8EF] bg-white px-3 py-2 shadow-[0_10px_28px_-10px_rgba(10,14,26,0.16)]`, label période `text-[11px] text-[#64708A]` en haut, lignes séries : pastille 6px + nom `text-[12px] text-[#475569]` + valeur en `ml-3 font-semibold tabular-nums text-brand-soil`.
 - **Barres :** barres fines arrondies en haut (`radius={[4, 4, 0, 0]}`) couleur violet `#6C47FF` ou gris foncé, barres horizontales pour classements. **Éviter les camemberts / donuts multicolores à 7 parts criardes** ; pour une répartition, préférer la barre segmentée + liste à pourcentages du rail droit.
 
 ### 6.10 États de chargement, vide, erreur, offline et temps réel
 
 - **Loading :** **Skeletons** obligatoires (jamais de spinner central bloquant une page de tableau).
-  - Lignes de skeleton : `h-11` répétées 8–10 fois avec blocs `animate-pulse rounded bg-[#F1F3F7]` aux largeurs des colonnes (`w-16`, `w-36`, `w-24`…).
-  - KPI strip skeleton : 3–4 blocs `h-8 w-24` + `h-3 w-28` sur fond blanc.
+  - Lignes de skeleton : **`h-11`** répétées 10–12 fois avec blocs `animate-pulse rounded-[3px] bg-[#F1F3F7]` aux largeurs des colonnes (`w-16`, `w-36`, `w-24`…), séparées par `border-b border-[#EEF1F6]`, posées **directement sur le `<main>` blanc sans boîte bordée** (comme le vrai tableau v1.2), et rail skeleton sans boîte `border-l border-[#EEF1F6] pl-5` à `min-[1400px]:block`. Badges skeleton en petites barres `h-3 w-14 rounded-[3px]` (pas de grosses pilules).
+  - KPI strip skeleton : 3–4 blocs `h-7 w-20` + `h-3 w-28` directement sur fond blanc.
   - Drawer ouvert avec détail en cours de chargement : conserver le header du drawer avec le nom connu et skeletoner uniquement le corps.
-- **Empty state :** dans le conteneur du tableau (même largeur, min-height 280px, centré) : carré arrondi `h-10 w-10 rounded-xl bg-[#F1F3F7] flex items-center justify-center` avec icône Lucide `size={18} text-[#94A3B8]`, titre `text-[14px] font-semibold text-brand-soil mt-3` (`Aucun ticket dans cette file`), phrase `text-[13px] text-[#64708A] mt-1 max-w-sm` (`Aucun ticket ne correspond aux filtres sélectionnés pour le moment.`), bouton secondary `mt-4` (`Réinitialiser les filtres` ou action de création pertinente selon RBAC). Illustrations 3D/colorées interdites.
+- **Empty state :** dans le conteneur du tableau (même largeur, min-height 280px, centré, directement sur le blanc) : carré arrondi **`h-10 w-10 rounded-[4px] bg-[#F1F3F7]`** flex items-center justify-center avec icône Lucide `size={18} text-[#94A3B8]`, titre `text-[14px] font-semibold text-brand-soil mt-3` (`Aucun ticket dans cette file`), phrase `text-[13px] text-[#64708A] mt-1 max-w-sm` (`Aucun ticket ne correspond aux filtres sélectionnés pour le moment.`), bouton secondary `mt-4` (`Réinitialiser les filtres` ou action de création pertinente selon RBAC). Illustrations 3D/colorées interdites.
 - **Erreur API / réseau :** bloc inline discret dans le tableau : icône `AlertCircle` rose, titre `Impossible de charger les données`, message utilisateur traduit (jamais la stack trace ni `error.message` brute), bouton secondary `Réessayer`. En parallèle, toast `sonner` (style sobre : fond blanc, bordure `#E5E8EF`, icône couleur sémantique, position `bottom-right`).
 - **Temps réel WebSocket — le flux qui respecte l'utilisateur :**
   - Correspondance des événements officiels (`WsEventType` immuables) :
@@ -550,7 +625,7 @@ Les captures Mote montrent une boutique en ligne (`Orders`, `Inventory`, `Paid`,
 | `Order #192541` (colonne ID) | **`B-042`** (code public du ticket) | Court, mémorisable, mono 12px semibold Ink. Le vrai UUID reste dans les données, jamais affiché en gros. |
 | `Customer` (avatar + nom) | **`Visiteur`** | Nom + initiales pastel si identifié (RDV, app mobile, VIP). Si anonyme (borne sans saisie) : icône neutre + `Anonyme` ou libellé du service (`Client caisse`) — jamais de faux nom généré. |
 | `Type` (`Shipping`, `Pickups`) | **`Canal`** (`Borne`, `Mobile`, `Guichet`, `RDV`) ou **`Service`** (`Retrait caisse`, `Ouverture de compte`) | On privilégie **`Service`** en colonne principale ; le canal devient une petite icône 13px grise à côté (`Tablet` pour borne, `Smartphone` pour mobile, `CalendarCheck` pour RDV) avec tooltip. Gain d'info sans ajouter une colonne ! |
-| `Status` (`✓ Paid`, `✕ Cancelled`) | **`Statut`** (`En attente`, `Appelé`, `En service`, `Terminé`, `Absent`, `Incomplet`) | Pastille 6px + fond 10 %. On peut garder une icône de confirmation `Check` 11px devant `Terminé` comme le `✓` vert de Mote si souhaité, mais la pastille 6px reste la règle par défaut. |
+| `Status` (`✓ Paid`, `✕ Cancelled`) | **`Statut`** (`En attente`, `Appelé`, `En service`, `Terminé`, `Absent`, `Incomplet`) | **Pastille 6px + texte coloré SANS fond** (§6.4). Option icône `Check` 11px devant `Terminé` façon `✓ Paid` permise si cohérente sur tout l'écran. |
 | `Product` (petites miniatures empilées) | **`Services associés`** ou **`Destination`** | Vignettes carrées 20px d'icônes métier + texte du service principal ; s'il y a plusieurs services sur un même dossier/visiteur : 2 petites tuiles empilées + `+2`. |
 | `Total` (`$3,127.00`) | **`Attente`** (`12m 04s`) ou **`Durée`** | Colonne alignée à droite en `tabular-nums`, chiffre sombre lisible. C'est notre « métrique clé de ligne » qui remplace le prix. |
 | `Date` (`Jun 19`) | **`Arrivée`** (`09:41`) + sous-info ou tooltip (`il y a 12 min`) | Format heure `HH:mm` pour la journée en cours, `31 déc., 09:41` au-delà. |
@@ -608,10 +683,10 @@ Utiliser les données existantes du repo pour les exemples et les maquettes : or
 **C'est la page la plus riche en temps réel.** Elle combine 3 sous-vues via des tabs ou un switch de mode : **Tickets (tableau)** [défaut], **Files par service (colonnes Kanban léger)**, **Guichets (grille supervision)**.
 
 - **En-tête :**
-  - Gauche : `h1` `Files & Tickets` (ou `Files d'attente` selon le libellé i18n retenu) + sous-titre discret `Agence Siège (BUJ-001) · Mise à jour en direct` avec pastille emerald 6px.
-  - Droite : bouton `secondary` `Exporter` (dropdown `Excel (.xlsx)`, `PDF du jour` — désactivé avec tooltip « Bientôt disponible » si librairie non installée, ou export CSV propre en attendant) + bouton `primary` noir `+ Créer un ticket` (réservé aux rôles habilités à l'émission/accueil — pour un `SUPERVISEUR` ou `ADMIN_AGENCE` d'accueil physique) ; si l'utilisateur est orienté supervision pure, l'action noire principale peut être **`Supervision live`** ou **`Annonce générale`** (ouvre drawer de message broadcast `BROADCAST_MESSAGE` — à confirmer endpoint avec Vital via `DÉPENDANCE INTER-COUCHE` si absent).
-- **Ligne KPI compacte (optionnelle au-dessus des tabs, ou intégrée au rail) :** si le rail droit est affiché, on évite de tripler les KPI : sur `/queue`, mettre le rail droit **repliable** (icône `PanelRight` activée par défaut sur ≥1440px) et garder la table large.
-- **View Tabs (gauche) :** `Tous` (pilule noire actif) · `En attente 142` · `Appelés` · `En service` · `Terminés` · `Absents` · bouton `+` (vues personnalisées : ex `VIP uniquement`, `SLA dépassé`).
+  - Gauche : `h1` **`Files d'attente`** seul, **sans badge/boîte grise `Cockpit`** à côté (comme `Orders` sur l'image 4, le titre se suffit à lui-même) + sous-titre discret en une ligne : `Siège (BUJ-001) · ● Données fictives (Démo)` où la mention `Données fictives (Démo)` est un **bouton texte+pastille ambre SANS bordure pilule ni fond blanc encadré** (`inline-flex items-center gap-1.5 text-[12px] text-[#92400E] hover:underline`, pastille ambre 6px `#F59E0B`, chevron 11px optionnel) ouvrant le popover explicatif W-01/W-03/B-12. Honnêteté W-03 conservée sans ajouter une boîte visuelle.
+  - Droite : bouton `secondary` (`h-8 rounded-[4px]` outline fin comme `Export` sur image 4) `Exporter` (dropdown `rounded-[5px]` : CSV vue affichée, CSV tous — `PDF du jour` désactivé tant que jsPDF/serveur non retenu) + bouton `primary` noir `+ Créer un ticket` (selon RBAC `canCreate`).
+- **Ligne KPI compacte :** sur `/queue`, les KPI vivent dans le **rail droit repliable** (bouton `Synthèse` `size="sm"`) et on évite de tripler les KPI au-dessus du tableau — comme `Orders` image 4.
+- **View Tabs (gauche) :** `Tous` (**bloc noir `rounded-[4px] h-7` actif**) · `En attente 142` · `Appelés` · `En service` · `Terminés` · `Absents` · bouton `+` (`rounded-[4px]`, vues personnalisées : `VIP & urgents`, `SLA dépassé`…).
 - **Filter Pills & outils (droite ou ligne dédiée sous les tabs selon largeur) :**
   - `Service ⌄` (multi-select avec compteur noir `[2]` si actif)
   - `Priorité ⌄` (multi-select avec compteur)
@@ -624,47 +699,60 @@ Utiliser les données existantes du repo pour les exemples et les maquettes : or
   2. **`Ticket`** : code `B-042` en mono 12.5px semibold `text-brand-soil` (+ tout petit point cyan 6px à côté uniquement si événement temps réel tout juste reçu).
   3. **`Visiteur`** : avatar 24px initiales pastel ou icône neutre + nom (`Marie Nkurunziza`) ou `Anonyme` en gris normal (`font-normal text-[#64708A]` pour bien distinguer un anonyme d'une personne identifiée).
   4. **`Service`** : texte 13px `Retrait caisse` (+ icône canal mini discrète à droite au survol ou petite icône fixe `size={12}` grise devant le texte : `Smartphone` / `Tablet`).
-  5. **`Priorité`** : badge priorité (§6.4) — si `standard`, on peut n'afficher qu'un texte gris discret `Standard` sans pilule pour ne pas surcharger visuellement la colonne (règle : ne mettre une pilule colorée que sur `Priority`, `VIP`, `Urgent` ; `Standard` en simple texte gris 12px — encore plus proche du calme Mote !).
-  6. **`Statut`** : badge pastille 6px + fond 10 % (§6.4).
+  5. **`Priorité`** : badge priorité (§6.4) — `standard` en simple texte gris `Standard` (`text-[12px] text-[#64708A]`), pastille+texte sans fond uniquement sur `Prioritaire`, `VIP`, `Urgent` (calque la colonne `Type` `Shipping` / `Pickups` en texte simple de l'image 4).
+  6. **`Statut`** : badge **pastille 6px + texte coloré sans fond** (§6.4).
   7. **`Guichet`** : code mono `G-03` en `text-[12px] text-[#334155]` ou `—` si non assigné.
   8. **`Attente`** (ou `Durée service` selon onglet — colonne adaptative ou deux colonnes `Attente` / `Service` si largeur suffisante) : `12:04` en `text-[13px] font-medium tabular-nums` ; si > seuil SLA : `text-[#BE123C]` + icône alerte.
   9. **`Arrivée`** : `09:41` en `text-[12px] tabular-nums text-[#64708A]`.
   10. **`⋯`** menu ligne (`Appeler` / `Rappeler` si RBAC, `Transférer`, `Changer priorité`, `Marquer absent`, séparateur, `Annuler` en rose).
-- **Bulk bar (barre noire capsule)** quand sélection > 0 :
+- **Bulk bar (barre noire rectangulaire `rounded-[4px]` ~32px, spec §6.8)** quand sélection > 0 :
   - Actions visibles : `Transférer` (ouvre popover/drawer de choix service/guichet cible), `Priorité ▴`, `Appeler` (si autorisé par RBAC et cohérent avec le statut `WAITING` — sinon masqué), `Exporter` ; menu `⋯` : `Marquer absents`, `Annuler les tickets`.
   - Toutes les actions groupées envoient de vraies requêtes à l'API (une fois connectée) et s'appuient sur des endpoints validés — si un endpoint de bulk n'existe pas côté FastAPI, **ne pas inventer l'appel silencieusement** : soit boucler proprement sur l'endpoint unitaire existant en limitant la concurrence, soit signaler via `🔗 DÉPENDANCE INTER-COUCHE` à Vital et limiter l'UI le temps de la validation.
-- **Drawer Ticket (clic ligne) — contenu exact :**
-  - Header : `Ticket B-042` ; sous-titre `En attente` badge + `Créé à 09:41 via Borne d'accueil`.
-  - Boutons : `Appeler` (noir, `Ctrl+A` — uniquement si le rôle et le statut le permettent, sinon bouton noir `Transférer` ou `Modifier la priorité`), secondaires `Transférer`, `Imprimer` ; `⋯` (`Marquer absent`, `Noter un dossier incomplet` si `INCOMPLETE` pertinent, `Annuler le ticket` en rose).
-  - Onglets : `Détails` · `Chronologie 3` · `Visiteur`.
-  - `Détails` :
-    - Section `Parcours` (équivalent `Order items`) : liste des services demandés/étapes avec vignettes carrées et temps à droite → ligne récapitulative `Temps d'attente` `12m 04s`.
-    - Section `Informations` (key-value 2 colonnes) : `Numéro` `B-042` (mono), `Statut` badge, `Priorité` `VIP` ou badge, `Agence` `Siège · BUJ-001`, `Service` `Retrait caisse`, `Guichet` `G-02`, `Agent` `Rodrigue K.`, `Canal` `Borne d'accueil`, `Position` `4e dans la file` (si connu côté moteur — sinon ne pas inventer de position précise non fournie par le backend !), `Seuil SLA` `15 min` + mini-barre de consommation du SLA (`w-full h-1.5 rounded-full bg-[#F1F3F7]` avec remplissage violet si < 80 %, ambre 80–100 %, rose > 100 %).
-  - `Chronologie` : timeline des événements horodatés (`TICKET_CREATED`, `TICKET_CALLED` éventuels rappels, `TICKET_TRANSFERRED`…).
-  - `Visiteur` : key-value `Nom` (ou `Non renseigné`), `Téléphone` (masqué selon RBAC), `Langue` `Kirundi` / `Français`, `Rendez-vous` (`14:00` ou `Sans rendez-vous`), historique des visites récentes **uniquement si un endpoint métier le fournit et si la politique de confidentialité l'autorise** (sinon ne pas afficher de fausse section « 5 visites précédentes » sans contrat — le signaler à Vital). Note privacy : privilégier l'onglet `Chronologie` et fusionner les infos visiteur dans `Détails` plutôt que promettre un historique inter-visites non couvert par les contrats. **Choix retenu pour éviter toute surpromesse : onglets `Détails` | `Chronologie` uniquement**, les infos visiteur étant une sous-section `Visiteur` (key-value) dans `Détails` ! Simple, propre et 100 % honnête par rapport aux contrats.
-- **Autres sous-vues de `/queue` (habillées dans la même grammaire) :**
-  - **`Files par service` (colonnes)** : panneaux blancs `rounded-xl border border-[#E5E8EF] bg-white` côte à côte avec scroll horizontal (`min-w-[280px]`), header de colonne sobre (nom du service 13px semibold + compteur pilule grise `12` + bouton `⋯`), cartes ticket à l'intérieur ultra-plates (`rounded-lg border border-[#E5E8EF] bg-white p-3` : code mono `B-042` + badge priorité, nom/visiteur 12px, ligne bas attente tabulaire + guichet cible). Aucune colonne colorée pastel criarde : seule la pastille de statut et le chrono SLA portent la couleur. Colonnes de statut (`En attente` / `Appelés` / `En service`) ou groupées par service — recommander **colonnes = statuts actifs (`En attente`, `Appelés`, `En service`) avec filtre par service en pill**, plus lisible qu'un Kanban par service qui multiplierait les files d'attente de la même personne.
-  - **`Guichets` (grille supervision)** : grille `grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4` de cartes compactes (`rounded-xl border border-[#E5E8EF] bg-white p-4`, pas d'ombre, header : code `G-01` mono 13px semibold + badge `En ligne` à droite ; au centre le ticket en cours en grand chiffre mono `text-[24px] font-semibold text-brand-soil` ex `B-038` ou `Libre` en 13px gris si vide ; ligne du bas agent (`Isabelle M.`) + chrono de service `04:12` tabulaire). Cliquer une carte ouvre le **drawer du guichet** (agent assigné, ticket courant, file qui pointe vers ce guichet, historique court, boutons `Mettre en pause` / `Réaffecter agent` selon RBAC).
+- **Drawer Ticket (clic ligne) — calque exact de l'image 2 (`Order #4567`), spec §6.7 B :**
+  - Tout en haut à droite : `↗` (agrandir) et `×` **nus au-dessus du titre** ; titre **`Ticket B-042`** en `text-[22px] font-bold` ; dessous badges pastille+texte (`En attente` · `VIP` si non standard) + sous-titre `Créé à 09:41 via Borne d'accueil`.
+  - Boutons (`gap-1.5`, `⋯` inline sans `ml-auto`) :
+    - `primary` noir `Appeler` avec chip `A` si `WAITING` (ou `Transférer` noir si pas le droit d'appel, ou `Prendre en charge` si `CALLED` avec chip `A`, ou `Terminer` si `SERVING` — raccourci `A` aligné sur le bouton principal actif, §13.2).
+    - Boutons **`soft` gris clair sans bordure** : `Rappeler` (si `CALLED` avec droit `canCall`, et porte alors le chip `A` ou non selon règle unique §13.2 — **règle unique retenue : `A` = bouton `Appeler`/`Rappeler` d'appel sonore uniquement**, donc chip `A` sur `Appeler` quand `WAITING` et sur `Rappeler` (`soft`) quand `CALLED`, pas sur `Prendre en charge`/`Terminer` pour éviter toute ambiguïté), `Transférer` (`soft`), `Priorité` (`soft`, menu dropdown `rounded-[5px]`), puis `⋯` en bouton nu ou `soft` carré `h-8 w-7` (`Marquer absent`, `Dossier incomplet`, `Imprimer le ticket`…). Pas de `footer` kbd en bas de drawer.
+  - **Onglets soulignés façon `Order items 2` : `Parcours <span gris>N</span>` · `Chronologie <span gris>M</span>`** (plus d'onglet `Détails` séparé — l'onglet `Parcours` empile les 3 sections comme `Order items` + `Contacts` sur l'image 2 !).
+  - Onglet `Parcours` (actif par défaut) :
+    - Section **`Parcours`** (équivalent `Order items` : étapes avec vignettes `h-8 w-8 rounded-[4px]` et durées à droite) → récapitulatif `Temps d'attente` + **`Temps total` en gras à droite** (ligne `Total`).
+    - Filet fin `border-t border-[#EEF1F6]` puis section **`Informations`** (`text-[13px] font-bold`) : key-value 2 colonnes (`Numéro` mono, `Statut` pastille+texte sans fond, `Priorité`, `Agence` `Siège · BUJ-001`, `Service`, `Guichet`, `Agent`, `Canal`, `Position` si connue côté données locales sans prétendre à une position serveur garantie, `Seuil SLA` + mini-barre fine de consommation), lien discret `Plus de détails` / `Moins` (déplie arrivée, premier appel, clôture, notes).
+    - Filet fin `border-t border-[#EEF1F6]` puis section **`Visiteur`** (`text-[13px] font-bold`) : key-value 2 colonnes à gauche (`Nom` ou `Non renseigné`, `Téléphone` masqué selon RBAC, `Langue` `Kirundi`/`Français`, `Rendez-vous`) + **avatar carré `56px` `rounded-[4px]` à droite** (façon photo produit de `Product info` image 3). Jamais de faux « historique de visites » non couvert par un contrat API.
+  - Onglet `Chronologie` : timeline des événements horodatés traduits en français (rail fin + pastilles 6px).
+- **Autres sous-vues de `/queue` (habillées dans la même grammaire v1.2) :**
+  - **`Statuts` (colonnes Kanban légères)** : colonnes `rounded-[4px] border border-[#E5E8EF] bg-white` (ou séparées par filets sur blanc — `rounded-[4px]` conservé pour délimiter les colonnes Kanban) côte à côte (`grid-cols-1 md:grid-cols-3 gap-4`), header sobre (pastille 6px + `text-[13px] font-semibold` + compteur carré discret `rounded-[3px] bg-[#F1F3F7] px-1.5 text-[11px]`), cartes ticket **`rounded-[4px] border border-[#E5E8EF] bg-white p-3`** (code mono `B-042` + priorité sans fond, visiteur 12px, ligne bas attente tabulaire + bouton `Suivant`/`Appeler` noir `rounded-[4px]` compact). Aucun fond de colonne pastel criard (fond interne colonne blanc ou `#FAFBFC` ultra léger).
+  - **`Guichets` (grille supervision)** : grille `grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4` de cartes compactes **`rounded-[4px] border border-[#E5E8EF] bg-white p-4`** (conserver `group cursor-pointer` pour les tests/UX, pas d'ombre, survol `hover:border-[#CBD5E1]` ou `hover:bg-[#FAFBFC]`). Header : code `G-01` mono 13px semibold + badge `En ligne` pastille+texte sans fond ; au centre le ticket en cours en grand chiffre mono `text-[24px] font-semibold` cliquable (ouvre la **Quick-Preview** v1.2) ; ligne du bas agent + bouton `Suivant` noir `rounded-[4px]`. Cliquer la carte ouvre le **drawer du guichet** v1.2.
 
 #### Wireframe `/queue` (tableau + rail repliable ouvert + drawer + bulk bar)
 
 ```
-Files & Tickets                                  [Exporter]  [+ Créer un ticket]
-Agence Siège (BUJ-001) · ● En direct                            [Synthèse ⓘ]
+Files d’attente                                    [↓ Exporter]  [+ Créer un ticket]
+Siège (BUJ-001) · ● Données fictives (Démo) ▾       [Simuler le flux] [Synthèse]
 
-(Tous)  En attente 142  Appelés  En service  Terminés  Absents  (+)     [Service ▾] [Priorité ¹▾] [Tous les filtres ▾]  [🔍 B-042…]
+[ Tous ]  En attente 142  Appelés  En service  Terminés  +          [🔍 Code…] (Service ▾) (Priorité ▾) (Tous les filtres ▾)
+         └─ bloc noir rounded-[4px]                                  └─ Filter pills seules rondes rounded-full h-7
 
-┌───────────────────────────────────────────────────────────────────┐
-│ [ ] Ticket   Visiteur            Service          Statut    Attente Arrivée ⋯ │
-│ [x] B-047    (MN) Marie N.       Ouverture        ● Attente  12:04   09:41  ⋯ │ ← teinte lavande (sélection)
-│ [ ] B-048    (ic) Anonyme        Urgence Méd.     ● Attente  08:32   09:45  ⋯ │
-│ [x] B-049    (AM) Aline M.       Renseignements   ● Attente  05:10   09:48  ⋯ │ ← teinte lavande
-│ [ ] B-050    (ic) Anonyme        Dépôt espèces    ● Appelé   G-02    09:50  ⋯ │
-└───────────────────────────────────────────────────────────────────┘
+[ ] Ticket   Visiteur            Service          Priorité   Statut       Attente Arrivée ⋯ │   │ CAPACITÉ D’ACCUEIL
+─────────────────────────────────────────────────────────────────────────────────────────── │───│      ╭──────╮  (jauge sans boîte)
+[x] B-047    (MN) Marie N.       Ouverture        Standard   ● En attente  12:04   09:41  ⋯ │   │      ╰──────╯
+[ ] B-048    (ic) Anonyme        Urgence Méd.     Standard   ● En attente  08:32   09:45  ⋯ │   │ STATUTS DES TICKETS
+[x] B-049    (AM) Aline M.       Renseignements   Urgent     ● En service  05:10   09:48  ⋯ │   │ ─────────────────────
+[ ] B-050    (ic) Anonyme        Dépôt espèces    Standard   ● Appelé      09:50   09:50  ⋯ │   │ (rail sur le blanc, filet gauche)
+   └─ tableau SANS boîte externe, filets #EEF1F6 sur le blanc ─┘
             ┌────────────────────────────────────────────────────┐
-            │ (×)  3 sélectionnés  │ ⇄ Transférer  ⚑ Priorité  ↓ Exporter  ⋯ │ ← capsule noire flottante en bas
+            │ [×] Sélection [3] │ ⇄ Transférer  ⚑ Priorité  ↓ Exporter [⋯] │ ← rectangle noir rounded-[4px] (~32px)
             └────────────────────────────────────────────────────┘
-(avec drawer ouvert à droite par-dessus le tableau : voile léger, panneau blanc 450px « Ticket B-047 »)
+
+Drawer à droite (rounded-none) :
+  ────────────────────────────────────────────────────────────────┐
+                                                         [↗] [×]  │ ← icônes NUES au-dessus du titre
+  Ticket B-047                                                    │ ← text-[22px] font-bold
+  ● En attente   VIP                                              │ ← pastille + texte SANS fond
+  Créé à 09:41 via Borne d'accueil                                 │
+  [🔔 Appeler A] [Transférer] [Priorité] [⋯]                       │ ← noir + soft gris clair + ⋯ inline
+  ─────────────────────────────────────────────────────────────── │
+  Parcours 2   Chronologie 1                                      │ ← onglets underline, compteur gris
+  … items + Total / Informations key-value / Visiteur …           │
 ```
 
 ---
@@ -678,15 +766,15 @@ C'est la page qui reproduit **le plus littéralement la composition de l'image 4
   - `h1` **`Aperçu`** (plutôt que le long `Vue d'ensemble de l'agence` en 32px — le nom de l'agence est déjà dans le sélecteur en haut de la sidebar et dans le sous-titre).
   - Sous-titre : `Banque de la République — Siège · Mardi 31 décembre` (données dynamiques date).
   - Boutons droite : `secondary` `Exporter le rapport` + `primary` noir `Ouvrir l'écran TV` (ouvre `/tv` nouvel onglet) ou `secondary` `Écran TV` + `primary` `Annonce` selon priorité métier. Garder au max 2 boutons.
-- **Colonne principale (haut → bas, `space-y-5`) :**
-  1. **`KpiStrip` horizontal (3 ou 4 KPI sans sous-cartes internes) :**
+- **Colonne principale (haut → bas, `space-y-6`, posée sur `<main>` blanc — sections séparées par filets `border-t border-[#EEF1F6]` plutôt que par des boîtes arrondies systématiques ; si un bloc doit être encadré, `rounded-[4px] border border-[#E5E8EF]` uniquement) :**
+  1. **`KpiStrip` horizontal (4 KPI sans aucune boîte ni séparateurs verticaux — calque direct de `1,582 $1.9M 6.82` image 3, spec §6.5) :**
      - `Tickets servis` → valeur `342` (sous-info `+12 % vs hier` vert)
      - `Temps d'attente (AWT)` → valeur `11m 24s` (sous-info `Seuil 15 min` gris / `Objectif tenu` vert)
      - `Temps de service (AHT)` → valeur `6m 48s` (sous-info `−0m 42s vs hier`)
      - `Guichets actifs` → valeur `6 / 8` (sous-info `1 en pause · 1 fermé`)
      *(4 colonnes sur `lg`, 2×2 sur petit écran).*
-  2. **Carte `Affluence` (courbe principale façon `Sales statistics`, en plus grande) :**
-     - Header carte : titre `Affluence` (`text-[14px] font-semibold text-brand-soil`) à gauche ; à droite tabs de période texte (`Jour` `Semaine` `Mois` ou `Aujourd'hui ⌄` dropdown) + sélecteur `Toutes les agences` si multi-agence.
+  2. **Bloc `Affluence` (courbe principale façon `Sales statistics`, posée sur le blanc avec filet haut `#EEF1F6` ou encadré minimal `rounded-[4px]`) :**
+     - Header : titre `Affluence` (`text-[13px] font-bold text-brand-soil`) à gauche ; à droite tabs de période texte (`Jour` `Semaine` `Mois` — actif texte noir semibold souligné ou chip `rounded-[4px] bg-[#F1F3F7]`) + sélecteur `Toutes les agences` si multi-agence.
      - Sous-header chiffre principal façon style : gros `384` `text-[26px] font-semibold tabular-nums` + label `tickets créés` à côté en gris 12px (optionnel, garde la courbe respirante).
      - Courbe Recharts hauteur **220px** : série principale violet `#6C47FF` (créés) + série de comparaison grise pointillée `#CBD5E1` (moyenne 7 jours, comme l'actuel `avg7j` du mock mais dessinée finement) + `ReferenceLine` optionnelle pour l'heure courante. En bas, switch `Comparer à la semaine dernière` à gauche et légende à pastilles à droite (exactement la ligne sous le graphe de l'image 3).
   3. **Bloc à 2 colonnes internes (`grid lg:grid-cols-2 gap-5`) :**
@@ -708,14 +796,14 @@ C'est la page qui reproduit **le plus littéralement la composition de l'image 4
 
 - **En-tête :**
   - `h1` **`Agents`**
-  - Droite : `secondary` `Exporter Excel` (statistiques de performance agents — prévu par le skill) + `primary` noir `+ Inviter un agent` (masqué sauf `SUPER_ADMIN`, `ADMIN_ORG`, et `ADMIN_AGENCE` limité à sa propre agence si permis par RBAC).
-- **`KpiStrip` (4 KPI) :** `Agents` `42` (`tous périmètres`) · `En ligne` `28` (petite pastille emerald 6px à côté du label) · `En pause` `4` (pastille ambre) · `TMT moyen équipe` `8m 12s` (`Objectif ≤ 10 min`).
-- **View Tabs :** `Tous` (actif noir) · `En ligne` · `En pause` · `Hors ligne` · `Désactivés` · `+` (ex: vue `Agents VIP`, `Sans guichet`).
+  - Droite : `secondary` `Exporter` (statistiques de performance agents — CSV en attendant SheetJS validé) + `primary` noir `+ Inviter un agent` (masqué sauf `SUPER_ADMIN`, `ADMIN_ORG`, et `ADMIN_AGENCE` limité à sa propre agence si permis par RBAC).
+- **`KpiStrip` (4 KPI directement sur le blanc sans boîte — spec §6.5) :** `Agents` `42` (`tous périmètres`) · `En ligne` `28` (petite pastille emerald 6px à côté du label) · `En pause` `4` (pastille ambre) · `TMT moyen équipe` `8m 12s` (`Objectif ≤ 10 min`).
+- **View Tabs :** `Tous` (actif bloc noir `rounded-[4px]`) · `En ligne` · `En pause` · `Hors ligne` · `Désactivés` · `+` (ex: vue `Agents VIP`, `Sans guichet`).
 - **Filter Pills :** `Agence ⌄` (si non verrouillé) · `Rôle ⌄` (`Agent`, `Superviseur`, `Admin agence`…) · `Service ⌄` · recherche `Nom, matricule, email…` · bouton colonnes.
 - **Colonnes :**
   1. `[ ]` Checkbox
   2. **`Agent`** : avatar 28px initiales pastel + bloc (`Nom complet` 13px medium `Isabelle Moreau` et email en sous-texte optionnel `text-[11px] text-[#64708A]` ou email en colonne dédiée masquable — préférer nom + matricule ou nom + email en sous-ligne, hauteur ligne 48px `py-2`).
-  3. **`Rôle`** : badge discret texte coloré fond 8 % sans pastille (`Agent` gris ardoise, `Superviseur` violet `#6C47FF`, `Admin agence` bleu `#0369A1`).
+  3. **`Rôle`** : simple texte coloré sans pastille ni fond (`text-[12px] font-medium` : `Agent` `#475569`, `Superviseur` `#6C47FF`, `Admin agence` `#0369A1`).
   4. **`Agence`** : nom court (`Siège` / `Rohero`) ou code `BUJ-001` selon largeur.
   5. **`Guichet`** : code mono `G-01` ou `—`.
   6. **`Statut`** : pastille 6px (`En ligne`, `En pause`, `Hors ligne`, `Désactivé`).
@@ -724,11 +812,11 @@ C'est la page qui reproduit **le plus littéralement la composition de l'image 4
   9. **`Satisfaction`** : `4,7` + petite étoile `Star` 11px ou `/5` gris (`4,7/5`).
   10. `⋯` menu ligne (`Modifier`, `Réaffecter guichet`, `Réinitialiser accès` si supporté, `Désactiver` en rose avec confirmation).
 - **Bulk bar :** `Réaffecter` (guichet/service), `Exporter`, `⋯` (`Mettre en pause`, `Désactiver`).
-- **Drawer Agent (structure exacte du drawer Inventory image 3) :**
-  - Titre : `Isabelle Moreau` ; sous-titre `Agent · Siège (BUJ-001)` ; icônes `↗` `×`.
-  - Boutons : `Modifier` noir avec chip `Ctrl+E` + `Réaffecter` outline + `⋯` (`Désactiver le compte`).
-  - Section **`Profil & affectation`** (façon `Product info` de l'image 3) :
-    - **Avatar 56px `rounded-xl` en haut à droite** du bloc infos (exactement là où est la photo du produit sur l'image 3).
+- **Drawer Agent (structure exacte du drawer Inventory image 3, spec §6.7 B v1.2) :**
+  - Icônes `↗` `×` **nues tout en haut à droite au-dessus du titre** ; Titre **`Isabelle Moreau`** en `text-[22px] font-bold` ; sous-titre `Agent · Siège (BUJ-001)` + pastille statut sans fond.
+  - Boutons : `Modifier` (`primary` noir avec chip `Ctrl+E`) + `Réaffecter` (`soft` gris clair sans bordure) + `⋯` (`soft` carré inline à droite, sans `ml-auto` — menu `Désactiver le compte`).
+  - Section **`Profil & affectation`** (façon `Product info` de l'image 3, titre `text-[13px] font-bold`) :
+    - **Avatar 56px `rounded-[4px]` en haut à droite** du bloc infos (exactement là où est la photo du produit carrée sur l'image 3).
     - Key-value 2 colonnes : `Matricule` `AGT-01` (mono), `Rôle` `Agent`, `Agence` `Siège — BUJ-001`, `Guichet assigné` `G-01`, `Statut` badge `En ligne`, `Email` `isabelle.m@banque.bi` (ou masqué tronqué avec bouton copier), `Services` tags texte sobres (`Retrait`, `Dépôt`).
     - Lien `Plus de détails →` qui déplie date d'embauche, téléphone pro, horaires de shift (uniquement si données présentes).
   - Section **`Permissions`** (existante dans `agents/page.tsx` actuel !) : liste des 6 habilitations (`can_call`, `can_transfer`, `can_pause`, `can_noshow`, `can_reports`, `can_settings`) avec libellés traduits et leur description en 11px gris, à droite des **Switch compacts** (`h-4 w-7` fond `#0B0F17` quand actif — style switch noir de `Compare to period` sur l'image 3). Modification enregistrée via bouton `Enregistrer` qui apparaît en pied de drawer (sticky footer `border-t border-[#E5E8EF] bg-white px-5 py-3 flex justify-end gap-2`) quand des modifications non sauvegardées existent (dirty state).
@@ -743,18 +831,18 @@ C'est la page qui reproduit **le plus littéralement la composition de l'image 4
 - **En-tête :**
   - `h1` **`Agences`**
   - Droite : `secondary` `Exporter` (rapports PDF d'agences prévus au skill) + `primary` noir `+ Nouvelle agence` (uniquement `SUPER_ADMIN` et `ADMIN_ORG` — masqué pour `SUPERVISEUR` / `ADMIN_AGENCE`).
-- **`KpiStrip` (3 colonnes façon `1,582 / $1.9M / 6.82` de l'image 3) :**
+- **`KpiStrip` (3 colonnes façon `1,582 / $1.9M / 6.82` de l'image 3 — directement sur le blanc, sans boîte ni `divide-x`) :**
   - `Agences` → `4` (ou `12`) avec sous-label `Total établissements · 3 actives`
   - `Guichets déployés` → `26` avec sous-label `20 actifs actuellement`
   - `Attente moyenne réseau` → `12m 15s` avec sous-label `Tous établissements confondus`
 - **View Tabs :** `Toutes` (noir actif) · `Actives` · `Maintenance` · `Fermées` · `+`.
-- **Barre d'outils droite :** Filter pill `Ville ⌄` + Filter pill `Statut ⌄` + switch de mode d'affichage (`Tableau` | `Carte`) — deux petits boutons icônes groupés dans un conteneur `rounded-lg border border-[#E5E8EF] p-0.5` (`List` / `MapIcon` — le mode actif a un fond `bg-[#F1F3F7] text-brand-soil`, l'autre `text-[#64708A]`).
+- **Barre d'outils droite :** Filter pill `Ville ⌄` + Filter pill `Statut ⌄` + switch de mode d'affichage (`Tableau` | `Carte`) — deux petits boutons icônes groupés dans un conteneur `rounded-[4px] border border-[#E5E8EF] p-0.5` avec boutons internes `rounded-[3px]` (`List` / `MapIcon` — le mode actif a un fond `bg-[#0B0F17] text-white` ou `bg-[#F1F3F7] text-brand-soil`, l'autre `text-[#64708A]`).
   - Mode **`Tableau` (par défaut)** : tableau Mote ci-dessous.
-  - Mode **`Carte`** : panneau carte Leaflet pleine largeur `h-[520px] rounded-xl border border-[#E5E8EF] overflow-hidden` avec légende flottante blanche sobre en haut à gauche (pastilles 6px : `< 10 min` emerald, `10–30 min` ambre, `> 30 min` rose) et clic sur un marqueur → **Quick-Preview de l'agence** (`↗` ouvre le Drawer Agence). C'est ainsi que la carte reste accessible en grand sans polluer l'Aperçu.
+  - Mode **`Carte`** : panneau carte Leaflet pleine largeur `h-[520px] rounded-[4px] border border-[#E5E8EF] overflow-hidden` avec légende flottante blanche sobre en haut à gauche (pastilles 6px : `< 10 min` emerald, `10–30 min` ambre, `> 30 min` rose) et clic sur un marqueur → **Quick-Preview de l'agence** (`↗` ouvre le Drawer Agence). C'est ainsi que la carte reste accessible en grand sans polluer l'Aperçu.
 - **Colonnes du tableau Agences :**
-  1. `Agence` : vignette carrée `h-7 w-7 rounded-md bg-[#F1F3F7]` icône `Building2` + nom (`Banque de la République — Siège` tronqué ou nom court `Siège — Centre-Ville` avec nom complet au survol) + ville en sous-texte discret `Bujumbura`.
+  1. `Agence` : vignette carrée `h-7 w-7 rounded-[4px] bg-[#F1F3F7]` icône `Building2` + nom (`Banque de la République — Siège` tronqué ou nom court `Siège — Centre-Ville` avec nom complet au survol) + ville en sous-texte discret `Bujumbura`.
   2. `Code` : mono `BUJ-001` (`text-[12px] text-[#64708A]`).
-  3. `Services` : chips texte sobres (`Retrait caisse`, `Virements`) + pastille grise `+3` (`rounded-md bg-[#F1F3F7] px-1.5 text-[11px] text-[#475569]`), max 2 affichés.
+  3. `Services` : texte sobre (`Retrait caisse`, `Virements`) + mention grise `+3` en petit bloc `rounded-[3px] bg-[#F1F3F7] px-1.5 text-[11px] text-[#475569]`, max 2 affichés.
   4. `Guichets actifs` : `6/8` en tabulaire + mini barre fine `h-1 w-14 rounded-full bg-[#F1F3F7]` remplie violet `#6C47FF` ou emerald en dessous / à droite (comme `Stock` image 3).
   5. `En attente` : `24` `tabular-nums` (gras rose `#BE123C` si > seuil).
   6. `AWT` : `11m` ou `11m 12s` tabulaire.
@@ -764,7 +852,7 @@ C'est la page qui reproduit **le plus littéralement la composition de l'image 4
   10. `⋯`.
 - **Bulk bar :** `Modifier horaires` (si permis), `Exporter PDF`, `⋯` (`Passer en maintenance`, `Fermer temporairement` avec confirmation).
 - **Drawer Agence :**
-  - Titre : nom de l'agence (`Agence Siège — Centre-Ville`), sous-titre `BUJ-001 · Bujumbura, Burundi`, boutons `Modifier` (noir `Ctrl+E`) + `Horaires` (outline, scroll vers onglet horaires ou ouvre modale RHF/Zod) + `⋯`.
+  - Icônes `↗` `×` nues en haut à droite ; Titre : nom de l'agence en `text-[22px] font-bold` (wrap 2 lignes si long), sous-titre `BUJ-001 · Bujumbura, Burundi`, badges pastille+texte sans fond, boutons `Modifier` (`primary` noir `Ctrl+E`) + `Horaires` (`soft` gris clair) + `⋯` inline `soft` (sans `ml-auto`).
   - Onglets : `Vue d'ensemble` | `Services & Guichets` | `Horaires`.
   - `Vue d'ensemble` :
     - Section `Informations` key-value (`Code` mono `BUJ-001`, `Statut` badge, `Ville` `Bujumbura`, `Adresse` `Bd du 1er Novembre`, `Téléphone` `+257 22 22 51 00`, `Responsable` `Jean-Bosco Ndayishimiye` avec mini avatar, `Guichets actifs` `6 / 8` + mini barre, `Services` liste compacte).
@@ -780,9 +868,9 @@ C'est la page qui reproduit **le plus littéralement la composition de l'image 4
 
 - **En-tête :**
   - `h1` **`Statistiques`**
-  - Droite : dropdown période `7 derniers jours ⌄` (`secondary` style filtre ou outline rectangulaire `rounded-lg h-9` : `Aujourd'hui`, `Hier`, `7 derniers jours`, `30 derniers jours`, `Personnalisée…` avec calendrier) + Filter pill `Agence ⌄` (si périmètre multi-agences) + `primary` noir **`Exporter`** (menu `↓ Rapport PDF` / `↓ Données Excel`).
-- **KpiStrip 4 colonnes :** `Tickets créés` `2 412` · `Temps d'attente moyen (AWT)` `11m 24s` · `Temps de traitement (AHT)` `7m 05s` · `Taux d'absence (No-show)` `4,8 %`. Chacun avec delta vs période précédente dans le bon sens métier.
-- **Grille de cartes analytiques blanches (`rounded-xl border border-[#E5E8EF]`, header sans lourde bande grise : `px-5 py-4 flex items-center justify-between` avec titre `text-[14px] font-semibold text-brand-soil` et contrôle discret à droite, séparateur bas optionnel) :**
+  - Droite : dropdown période `7 derniers jours ⌄` (`secondary` outline rectangulaire `rounded-[4px] h-8` : `Aujourd'hui`, `Hier`, `7 derniers jours`, `30 derniers jours`, `Personnalisée…`) + Filter pill `Agence ⌄` (si périmètre multi-agences) + `primary` noir **`Exporter`** (menu `↓ CSV` et `PDF/Excel` seulement si libs/endpoints validés).
+- **KpiStrip 4 colonnes (sans boîte, directement sur le blanc — spec §6.5) :** `Tickets créés` `2 412` · `Temps d'attente moyen (AWT)` `11m 24s` · `Temps de traitement (AHT)` `7m 05s` · `Taux d'absence (No-show)` `4,8 %`. Chacun avec delta vs période précédente dans le bon sens métier.
+- **Blocs analytiques posés sur le blanc (préférer des sections séparées par des filets `border-t border-[#EEF1F6]` avec `pt-5` comme Mote ; si grille de cartes distinctes souhaitée : `rounded-[4px] border border-[#E5E8EF] bg-white` sans ombre, jamais `rounded-xl`, header sans bande grise `px-5 py-4 flex items-center justify-between` avec titre `text-[13px] font-bold text-brand-soil`) :**
   1. **Grande carte `Évolution de l'affluence`** (`lg:col-span-2` sur grille 3 colonnes, ou 2/3 + 1/3) : courbe créés vs servis vs moyenne période précédente (violet `#6C47FF`, ink `#0B0F17`, gris pointillé `#94A3B8`) + switch `Comparer` en pied.
   2. **Carte `SLA & temps d'attente`** (1/3) : jauge radiale ou score `94 %` de tickets servis dans le SLA + histogramme de distribution des temps d'attente par tranches (`0–5 min`, `5–10 min`, `10–15 min`, `15–30 min`, `> 30 min`) en barres verticales violettes/grises sobres, la tranche `> seuil SLA` en rose doux `#F43F5E`.
   3. **Tableau `Performance par agence` (pleine largeur ou 2/3)** — style `Orders` triable : `Agence`, `Tickets`, `AWT`, `AHT`, `No-show %`, `SLA respecté` (avec mini barre horizontale fine dans la cellule : texte % à gauche + barre `w-16` à droite), `Satisfaction`. Tri par défaut sur AWT croissant (les agences les plus rapides en haut).
@@ -798,16 +886,16 @@ C'est la page qui reproduit **le plus littéralement la composition de l'image 4
 - **En-tête :** `h1` **`Paramètres`** (+ sous-titre `Configuration de l'organisation et des règles de gestion des files`). Pas de bouton primaire dans le header de page : chaque section enregistre ses propres réglages.
 - **Navigation par onglets horizontaux underline (style `Order items / Delivery` agrandi un peu : `text-[13px] font-medium`, actif `border-b-2 border-[#0B0F17] text-brand-soil`, inactif `text-[#64708A] hover:text-brand-soil`, `gap-6 border-b border-[#E5E8EF]`) :**
   - `Organisation` · `Seuils SLA & Alertes` · `Services` (ou dans Agences) · `Rôles & Permissions` · `Langue & Régionalisation` · `Intégrations & API` (selon RBAC : `SUPER_ADMIN` voit tout, `ADMIN_ORG` voit son org, `ADMIN_AGENCE` voit les réglages de son agence, `SUPERVISEUR` accès restreint/lecture seule selon matrice RBAC).
-- **Structure d'un panneau de réglages :** largeur confortable mais lisible (`max-w-[860px]`), cartes blanches `rounded-xl border border-[#E5E8EF]` divisées en lignes réglage par réglage ou grilles de 2 colonnes :
-  - En-tête de carte : `text-[14px] font-semibold text-brand-soil` + description `text-[12px] text-[#64708A]` (`px-5 pt-5 pb-4 border-b border-[#EEF1F6]`).
+- **Structure d'un panneau de réglages :** largeur confortable mais lisible (`max-w-[860px]`), sections séparées par filets `border-t border-[#EEF1F6]` (ou cartes blanches **`rounded-[4px] border border-[#E5E8EF]`** sans ombre) divisées en lignes réglage par réglage ou grilles de 2 colonnes :
+  - En-tête de section : `text-[13px] font-bold text-brand-soil` + description `text-[12px] text-[#64708A]` (`px-5 pt-5 pb-4 border-b border-[#EEF1F6]`).
   - Corps (`p-5 space-y-4`) : champs en `grid grid-cols-1 sm:grid-cols-2 gap-4` pour les couples courts (fuseau horaire / langue par défaut, seuil AWT / seuil AHT) et pleine largeur pour nom, adresse, message broadcast.
   - Lignes de type switch (ex: `Annonce vocale à l'appel`, `SMS de rappel (fallback)` — correspond aux champs `SlaThresholds` de `types/tonde.ts` !) : `flex items-center justify-between py-3 border-b border-[#EEF1F6] last:border-b-0` → gauche : label `text-[13px] font-medium text-brand-soil` + description `text-[12px] text-[#64708A] mt-0.5` ; droite : Switch compact noir (`bg-[#0B0F17]` checked) ou violet `#6C47FF` (un seul choix global : **noir `#0B0F17`** pour rester dans le chroma Mote monochrome, avec focus ring violet).
 - **Inputs :**
-  - `h-10 w-full rounded-lg border border-[#E5E8EF] bg-white px-3 text-[13px] text-brand-soil placeholder:text-[#94A3B8] transition-colors focus:border-brand-forest focus:outline-none focus:ring-2 focus:ring-brand-forest/15`
+  - `h-9 w-full rounded-[4px] border border-[#E5E8EF] bg-white px-2.5 text-[12.5px] text-brand-soil placeholder:text-[#94A3B8] transition-colors focus:border-brand-forest focus:outline-none focus:ring-2 focus:ring-brand-forest/15` (`MODAL_INPUT_CLASS` partagé)
   - Label au-dessus : `mb-1.5 block text-[12px] font-medium text-brand-soil` (ou 13px). Texte d'aide en dessous `mt-1 text-[11px] text-[#64708A]`.
   - Erreur Zod/RHF : bordure `border-[#F43F5E] focus:ring-[#F43F5E]/15` + message `mt-1 text-[11px] font-medium text-[#BE123C]`.
   - Préfixe d'unité intégré (ex: `min` ou `%` dans une boîte grise à droite de l'input) : conteneur `relative` + `<span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-[12px] text-[#94A3B8]">min</span>` et `pr-12` sur l'input — pour `maxWaitMinutes`, `maxHandleMinutes`, `maxCounterIdleMinutes`, `maxNoShowPercent`.
-  - **Pied de sauvegarde :** sticky footer local de la carte (`border-t border-[#EEF1F6] px-5 py-3.5 flex items-center justify-between`) : message d'état à gauche (`Modifications non enregistrées` en ambre texte `text-[12px]` quand dirty, ou `Dernière sauvegarde à 10:42` en gris) + à droite bouton ghost `Annuler` (reset form) + bouton `primary` noir `Enregistrer` (désactivé tant que le formulaire n'est pas `isDirty` et `isValid`).
+  - **Pied de sauvegarde :** sticky footer local de la section (`border-t border-[#EEF1F6] px-5 py-3.5 flex items-center justify-between`) : message d'état à gauche (`Modifications non enregistrées` en ambre texte `text-[12px]` quand dirty, ou `Dernière sauvegarde à 10:42` en gris) + à droite bouton `soft` ou `secondary` `Annuler` (reset form) + bouton `primary` noir `Enregistrer` (désactivé tant que le formulaire n'est pas `isDirty` et `isValid`).
 - **Conservation des sections réelles existantes :** les sections de `/settings` déjà branchées sur `lib/tonde-api.ts` (horaires, seuils, configuration institution) **conservent leurs mutations API exactes** ; on ne les transforme pas en formulaires mock.
 - **Journal d'audit (onglet ou sous-section « Sécurité & Audit » uniquement si les données existent dans l'API/contrat) :** tableau Mote standard (`Horodatage`, `Utilisateur`, `Rôle`, `Action`, `Cible`, `Statut`) — ne pas inventer un journal fictif présenté comme réel. Aucun texte non traduit à terme (centraliser les libellés dans des objets de labels pour préparer i18next).
 
@@ -828,10 +916,10 @@ C'est la page qui reproduit **le plus littéralement la composition de l'image 4
     - `Taux de complétion` → `${completion_rate} %` (sous-label : `${completed} terminés`)
     - `Absences / Annulations` → `absent` (ou `No-show %` = `absent/total` calculé proprement, sous-label `${cancelled} annulées`) — utiliser les chiffres réels `RdvStats`, jamais de chiffres inventés.
 - **View Tabs (statuts réels `BookingStatus`) :**
-  - `Tous` (`status: 'all'`) (pilule noire actif) · `En attente` (`pending`) · `Confirmées` (`confirmed`) · `Terminées` (`completed`) · `Absents` (`absent`) · `Annulées` (`cancelled`).
+  - `Tous` (`status: 'all'`) (bloc noir `rounded-[4px]` actif) · `En attente` (`pending`) · `Confirmées` (`confirmed`) · `Terminées` (`completed`) · `Absents` (`absent`) · `Annulées` (`cancelled`).
   - `+` pour sauvegarder une vue locale (ex: `RDV du staff` = filtre `origin: 'staff_created'`).
 - **Filter Pills & outils :**
-  - Sélecteur de date compact (`Aujourd'hui ⌄` / input `date` stylé `h-8 rounded-lg border border-[#E5E8EF] px-2.5 text-[12px]`) — paramètre `date` de `BookingQuery` (format ISO `YYYY-MM-DD` via `lib/iso.ts`).
+  - Sélecteur de date compact (`Aujourd'hui ⌄` / input `date` stylé `h-8 rounded-[4px] border border-[#E5E8EF] px-2.5 text-[12px]`) — paramètre `date` de `BookingQuery` (format ISO `YYYY-MM-DD` via `lib/iso.ts`).
   - `Service ⌄` (multi-select ou simple select `service_id`), `Origine ⌄` (`Toutes`, `Client / App`, `Staff (guichet)` → `origin` param).
   - Recherche locale instantanée sur nom client / code de référence (`reference_code`) / téléphone.
 - **Colonnes du tableau Réservations (champs réels de `Booking`) :**
@@ -851,7 +939,7 @@ C'est la page qui reproduit **le plus littéralement la composition de l'image 4
   - Titre : `Réservation` + `reference_code` (ou nom du client `Marie Nkurunziza` en titre et `Réf. RDV-1042` en sous-titre — recommandé : titre `Marie Nkurunziza`, sous-titre mono `Réf. RDV-1042 · Créneau 08:30`).
   - Boutons contextuels (mêmes règles que `ACTION_LABELS` mais style Mote) : action noire principale (`Confirmer` si `pending`, `Terminer` si `confirmed`, sinon `Rappel`), boutons outline (`Rappel`, `Réaffecter` uniquement si endpoint de réaffectation existe — sinon ne pas l'inventer !), `⋯` (`Marquer absent`, `Annuler la réservation`).
   - Section `Créneau & service` (style `Order items` : vignette carrée icône `CalendarClock` + `Retrait caisse` en 2 lignes + `Agence Siège` dessous, à droite `08:30 – 08:45` gras tabulaire ; si plusieurs prestations liées, listées en items). Ligne pied façon `Total:` → label `Statut actuel` + badge aligné à droite (ou `Durée du créneau` `15 min` en gras tabulaire — meilleur équivalent du `Total` chiffré !).
-  - Section `Client & contact` (key-value 2 colonnes façon `Contacts` de l'image 2 — correspondance parfaite !) : `Client` `Marie Nkurunziza`, `Téléphone` `+257 79 12 34 56` (avec icône copie discrète), `Email` `marie@…` ou `—`, `Origine` chip `Mobile` / `Staff`, `Notes` texte `notes ?? '—'` sur ligne pleine largeur en dessous si présent (`text-[12px] text-[#475569] bg-[#F8FAFC] rounded-lg p-3`).
+  - Section `Client & contact` (key-value 2 colonnes façon `Contacts` de l'image 2 — correspondance parfaite !) : `Client` `Marie Nkurunziza`, `Téléphone` `+257 79 12 34 56` (avec icône copie discrète), `Email` `marie@…` ou `—`, `Origine` chip `Mobile` / `Staff`, `Notes` texte `notes ?? '—'` sur ligne pleine largeur en dessous si présent (`text-[12px] text-[#475569] bg-[#F8FAFC] rounded-[4px] p-3`).
   - Section `Informations système` (`Plus de détails →` déplie par défaut si court) : `Créée le` `31/12/2026 à 08:12` (`created_at` via `date-fns`), `Mise à jour` (`updated_at`), `Expiration` (`expires_at` formatée ou `—`).
 
 ---
@@ -888,8 +976,8 @@ C'est la page qui reproduit **le plus littéralement la composition de l'image 4
     - Colonne `État` : pastille 6px + texte `Active` (emerald) / `En pause` (gris) — bascule via le switch/toggle d'activation existant (appel `is_active` réel de `slot-rule-api.ts`).
     - `⋯` ou bouton icône `Trash2` discret ouvrant le dialogue de confirmation de suppression.
   - Garder les **presets d'exemples** présents dans le panneau (fête nationale, fermeture exceptionnelle, congés agent) comme petits boutons `ghost` discrets (`Exemple : Jour férié`) plutôt que gros blocs colorés.
-- **Modales Lot B (`GenerateDialog`, `SlotFormDialog`, `UserFormDialog`, `PermissionsDialog`, `DeleteDialog`) — style commun :**
-  - Remplacer `font-editorial` par `Inter text-[18px] font-semibold tracking-[-0.015em] text-brand-soil`, modale blanche `rounded-xl border border-[#E5E8EF] shadow-[0_24px_64px_-16px_rgba(10,14,26,0.25)] p-6 max-w-[480px]` (`max-w-[560px]` si formulaire large), voile `bg-[#0B0F17]/30` léger (ou `[0.24]` + `backdrop-blur-[1px]` maximum).
+- **Modales Lot B (`GenerateDialog`, `SlotFormDialog`, `UserFormDialog`, `PermissionsDialog`, `DeleteDialog`) — style commun (composant partagé `AdminModal` v1.2) :**
+  - Remplacer `font-editorial` par `Inter text-[19px] font-bold tracking-[-0.02em] text-brand-soil` avec bouton `×` **nu** en haut à droite (`<button className="p-1 text-[#64708A] hover:text-brand-soil">`, pas un `AdminButton` encadré), modale blanche **`rounded-[6px]`** `border border-[#E5E8EF] shadow-[0_24px_64px_-16px_rgba(10,14,26,0.25)] max-w-[480px]` (`max-w-[560px]` si formulaire large), header séparé du corps par filet `border-b border-[#EEF1F6]` (`px-5 pt-4 pb-3.5`), corps `px-5 py-4` avec `SCROLLBAR_LIGHT`, pied `border-t border-[#EEF1F6] bg-[#FAFAFA] px-5 py-3`, voile `bg-[#0B0F17]/25` sans blur lourd. Tous les inputs/selects/textareas en `MODAL_INPUT_CLASS` (`h-9 rounded-[4px]`).
   - Pied de modale : `flex justify-end gap-2 pt-4 border-t border-[#EEF1F6]` → `Annuler` secondary + action `primary` noire (`Générer`, `Enregistrer`, `Créer`), état pending avec spinner discret `Loader2` **uniquement à l'intérieur du bouton de soumission** (pendant l'action utilisateur — les spinners restent interdits en remplacement des skeletons de chargement de page).
   - `DeleteDialog` : bouton de confirmation final en rose plein `bg-[#F43F5E] hover:bg-[#E11D48] text-white` (seul endroit où un bouton plein rose est normal).
 
@@ -906,14 +994,14 @@ Cette page n'est pas un tableau de 500 lignes : c'est un **outil de composition 
   - Sous-titre : `Diffuser une annonce sur l'écran d'attente et les appareils de l'agence sélectionnée.`
   - Droite (si message actif) : bouton `secondary` danger doux **`Retirer le message`** (`Retirer l'annonce en cours` avec confirmation rapide, appelle la suppression existante de `lib/broadcast.ts`).
 - **Layout en 2 colonnes (`grid lg:grid-cols-[minmax(0,1fr)_400px] gap-6 items-start`) :**
-  - **Colonne gauche — Carte `Nouvelle annonce` (fond blanc `rounded-xl border border-[#E5E8EF] p-5`) :**
-    1. **Niveau d'importance (`level`)** : 3 grandes options sous forme de cartes radio sobres en ligne (`grid grid-cols-3 gap-3`) — chaque option : `rounded-xl border p-3.5 text-left cursor-pointer transition-colors` (sélectionnée : `border-[#0B0F17] bg-[#F8FAFC] ring-1 ring-[#0B0F17]`, non sélectionnée : `border-[#E5E8EF] hover:border-[#CBD5E1]`) contenant : pastille colorée 6px + icône Lucide (`Info`, `AlertTriangle`, `Megaphone` en `size={15}`) + label `text-[13px] font-semibold text-brand-soil` (`Information`, `Attention`, `Urgent`) + hint `text-[11px] text-[#64708A] mt-1` (`Horaires, rappel de documents…`, `Guichet fermé, ralentissement…`, `Coupure, fermeture…`). ❌ Plus de gros fonds bleus/jaunes/rouges saturés sur les cartes radio non sélectionnées.
-    2. **Champ message** : `<textarea>` `min-h-[120px] rounded-xl border border-[#E5E8EF] p-3.5 text-[14px] leading-relaxed text-brand-soil focus:border-brand-forest focus:ring-2 focus:ring-brand-forest/15` avec compteur de caractères discret en bas à droite `184 / 280` (`tabular-nums text-[11px] text-[#64708A]`, passe en `text-[#BE123C]` à 280) et petites chips d'insertion rapide optionnelles (`Insérer :` heure actuelle, nom guichet) uniquement si elles insèrent du texte utile sans inventer de variable non supportée par l'affichage TV.
-    3. **Durée de diffusion (`TTL`)** : sélecteur par **pills** (`flex flex-wrap gap-2`) correspondant exactement à `BROADCAST_TTL_OPTIONS` : bouton `rounded-full border px-3 h-8 text-[12px] font-medium` (sélectionné : fond `#0B0F17` texte blanc, sinon blanc bordure `#E5E8EF` texte `#475569`) — `15 min` · `30 min` (défaut) · `1 h` · `2 h` · `4 h` · `Journée (12 h)`.
+  - **Colonne gauche — Section `Nouvelle annonce` (posée sur le blanc, séparée par un filet haut `border-t border-[#EEF1F6] pt-5` ou carte minimale `rounded-[4px] border border-[#E5E8EF] p-5`) :**
+    1. **Niveau d'importance (`level`)** : 3 options sous forme de cartes radio sobres en ligne (`grid grid-cols-3 gap-3`) — chaque option : **`rounded-[4px]`** `border p-3.5 text-left cursor-pointer transition-colors` (sélectionnée : `border-[#0B0F17] bg-[#F8FAFC] ring-1 ring-[#0B0F17]`, non sélectionnée : `border-[#E5E8EF] hover:border-[#CBD5E1]`) contenant : pastille colorée 6px + icône Lucide (`Info`, `AlertTriangle`, `Megaphone` en `size={15}`) + label `text-[13px] font-semibold text-brand-soil` (`Information`, `Attention`, `Urgent`) + hint `text-[11px] text-[#64708A] mt-1`.
+    2. **Champ message** : `<textarea>` `min-h-[120px] rounded-[4px] border border-[#E5E8EF] p-3 text-[13px] leading-relaxed text-brand-soil focus:border-brand-forest focus:ring-2 focus:ring-brand-forest/15` avec compteur de caractères discret en bas à droite `184 / 280` (`tabular-nums text-[11px] text-[#64708A]`, passe en `text-[#BE123C]` à 280) et petites chips d'insertion rapide optionnelles (`Insérer :` heure actuelle, nom guichet) uniquement si elles insèrent du texte utile sans inventer de variable non supportée par l'affichage TV.
+    3. **Durée de diffusion (`TTL`)** : sélecteur par **petits boutons rectangulaires `rounded-[4px]`** (pas des pilules — règle §0.1 : seules les Filter Pills sont rondes) (`flex flex-wrap gap-2`) correspondant exactement à `BROADCAST_TTL_OPTIONS` : bouton `rounded-[4px] border px-2.5 h-7 text-[12px] font-medium` (sélectionné : fond `#0B0F17` texte blanc bordure `#0B0F17`, sinon blanc bordure `#E5E8EF` texte `#475569`) — `15 min` · `30 min` (défaut) · `1 h` · `2 h` · `4 h` · `Journée (12 h)`.
     4. **Pied de formulaire :** récapitulatif en une ligne grise `text-[12px] text-[#64708A]` (`Sera affiché jusqu'à 15:45 sur l'écran de l'agence Siège`) + bouton `primary` noir `Envoyer le message` (icône `Megaphone` 14px, désactivé si message vide ou en cours d'envoi).
   - **Colonne droite (sticky `lg:sticky lg:top-6`) — Aperçu en direct & état actuel :**
     - Petit titre au-dessus : `APERÇU SUR L'ÉCRAN D'ATTENTE` (label rail 11px uppercase `#64708A`) + à droite `En direct` avec point vert si diffusion active.
-    - **Maquette miniature de l'écran TV (ratio 16/9, `aspect-video rounded-xl bg-brand-deep p-4 flex flex-col justify-between overflow-hidden shadow-sm`)** : fond sombre Midnight comme le vrai `/tv`, simulant le bandeau d'annonce en bas ou en haut selon le vrai composant `/tv` (reprendre les mêmes classes/couleurs que le bandeau TV réel pour un aperçu fidèle à 100 % !) :
+    - **Maquette miniature de l'écran TV (ratio 16/9, `aspect-video rounded-[4px] bg-brand-deep p-4 flex flex-col justify-between overflow-hidden shadow-sm`)** : fond sombre Midnight comme le vrai `/tv`, simulant le bandeau d'annonce en bas ou en haut selon le vrai composant `/tv` (reprendre les mêmes classes/couleurs que le bandeau TV réel pour un aperçu fidèle à 100 % !) :
       - Niveau `info` : bandeau fond cyan sombre / texte blanc avec icône `Info`.
       - Niveau `warning` : bandeau ambre foncé/jaune sobre avec icône `AlertTriangle`.
       - Niveau `urgent` : bandeau rose/rouge `#E11D48` ou fond rose à texte fort contrasté avec icône `Megaphone`.
@@ -939,15 +1027,15 @@ Cette page n'est pas un tableau de 500 lignes : c'est un **outil de composition 
   - Filter pills : `Rôle ⌄` (`Super admin`, `Admin institution`, `Admin agence`, `Superviseur`, `Agent`), `Statut` (si champ statut compte actif/désactivé fourni par `rbac-api.ts`, sinon ne pas l'inventer) + recherche `Nom, email…`.
   - Colonnes :
     - `Utilisateur` : avatar 24px initiales pastel + `name` (ou nom complet) en 13px medium + `email` en sous-texte 11px gris.
-    - `Rôle` : badge `UserRole` avec **libellés français** (`ROLE_LABELS` actuels refondus : texte coloré assombri sur fond 10 %, pas `#00d4ff` brut en texte sur blanc — voir tableau §6.4).
+    - `Rôle` : libellé `UserRole` **en texte français coloré sans pastille ni fond** (`ROLE_LABELS` refondus selon tableau §6.4, jamais `#00d4ff` brut en texte sur blanc).
     - `Agence` (si fournie par l'API utilisateur : `branch_id` résolu en nom d'agence via store/API, sinon `Toutes / Institution` ou `—`) : texte 13px.
     - `Permissions` : résumé compact en texte 12px gris (`Lecture, Créer, Écrire…` ou `4 permissions spéciales` avec lien `Voir` ouvrant `PermissionsDialog`) — éviter de mettre 10 badges dans chaque cellule.
     - `⋯` menu ligne : `Modifier` (si `UserFormDialog` gère l'édition, sinon ouvrir `PermissionsDialog`), `Permissions` (`Shield` — ouvre `PermissionsDialog` refondu), séparateur, `Supprimer` en rose (ouvre `DeleteDialog` avec confirmation, masqué pour soi-même ou `SUPER_ADMIN` protégé selon la règle existante).
 - **Section `Modules de l'institution` (cartes sobres façon liste de réglages, pas grille de grosses boîtes colorées) :**
-  - Carte blanche `rounded-xl border border-[#E5E8EF]` :
+  - Carte blanche `rounded-[4px] border border-[#E5E8EF]` :
     - En-tête `px-5 py-4 border-b border-[#EEF1F6]` : titre `Modules de l'institution` `text-[14px] font-semibold` + description `text-[12px] text-[#64708A]` `Activez ou désactivez les modules visibles pour cette institution. La navigation des utilisateurs s'adapte immédiatement.`
     - Lignes modules (`MODULE_LABELS` + `MODULE_REGISTRY`) : une ligne par module (`divide-y divide-[#EEF1F6]`) de 52px (`px-5 py-3 flex items-center justify-between gap-4`) :
-      - Gauche : carré icône `h-8 w-8 rounded-lg bg-[#F1F3F7] flex items-center justify-center` avec l'icône Lucide du module (`MODULE_REGISTRY[id].icon` résolue dynamiquement) en `text-[#475569]` + à côté `MODULE_LABELS[id].label` en `text-[13px] font-medium text-brand-soil` et `MODULE_LABELS[id].description` en `text-[11px] text-[#64708A]` (ou badge `module.id` en mono discret pour les modules sans route dédiée comme `rdv` : sous-label précisé).
+      - Gauche : carré icône `h-8 w-8 rounded-[4px] bg-[#F1F3F7] flex items-center justify-center` avec l'icône Lucide du module (`MODULE_REGISTRY[id].icon` résolue dynamiquement) en `text-[#475569]` + à côté `MODULE_LABELS[id].label` en `text-[13px] font-medium text-brand-soil` et `MODULE_LABELS[id].description` en `text-[11px] text-[#64708A]` (ou badge `module.id` en mono discret pour les modules sans route dédiée comme `rdv` : sous-label précisé).
       - Droite : **Switch compact Mote** (`ModuleSwitch` actuel refondu : fond `#0B0F17` activé, `#E5E8EF` désactivé, sans état chargement qui fait sauter la ligne — l'opacité du switch passe à `opacity-60` pendant `busy`) + éventuel bouton `Permissions` (ouvre `PermissionsDialog` filtré sur ce module).
 - **Dialogue `PermissionsDialog` refondu (matrice) :**
   - Titre `Permissions` + sous-titre nom du membre ou du module (`text-[13px] text-[#64708A]`).
@@ -1015,19 +1103,25 @@ Ces règles garantissent que le beau design reste un vrai produit d'ingénierie 
 
 ## 10. DO / DON'T — SYNTHÈSE VISUELLE RAPIDE (À RELIRE AVANT CHAQUE ÉCRAN)
 
-| ✅ FAIRE (le reflet des images) | ❌ NE PAS FAIRE (l'ancien dashboard / pièges à éviter) |
+| ✅ FAIRE (le reflet exact des 4 images Mote — v1.2) | ❌ NE PAS FAIRE (l'ancien dashboard / erreurs du pilote v1.1) |
 |---|---|
-| Sidebar Midnight `#0A0E1A`, recherche `⌘K` dedans, item actif `bg-white/[0.08]` + tuile icône blanche | Item actif plein cyan fluo (`bg-brand-sprout text-brand-deep`) qui saute aux yeux |
-| Espace de travail commence par `h1` 28px semibold + boutons à droite | Grosse barre blanche `h-16` chargée + `h1` éditorial `display-md` de 30px bold en dessous |
-| Boutons d'action noirs Ink `#0B0F17` (`rounded-lg h-9`) | Tous les boutons en pilules `rounded-full` violets ou cyan |
+| Sidebar Midnight `#0A0E1A`, recherche `⌘K` dedans (`rounded-[4px]`), item actif `bg-white/[0.09]` `rounded-[4px]` + tuile icône blanche `18px` `rounded-[3px]` | Item actif plein cyan fluo, item actif `rounded-lg`/`rounded-xl`, ou barre de scroll Windows grise native dans la sidebar |
+| Scrollbar custom `SCROLLBAR_DARK` (piste transparente, thumb blanc `30 %` hover `50 %`) et `SCROLLBAR_LIGHT` sur le contenu | Poser `scrollbar-width: thin` ou `scrollbar-color` non `auto` avec `::-webkit-scrollbar` → Blink les ignore et remet la barre grise moche de Windows |
+| `<main>` en **`bg-white`** continu, tableau posé **directement sur le blanc sans boîte bordée**, séparé du rail par un simple filet `border-l border-[#EEF1F6]` | Fond gris `#F7F8FA` avec un tableau enfermé dans une carte `rounded-xl border`, et un rail enfermé dans une autre carte bordée à côté |
+| Angles courts **`rounded-[4px]`** boutons/inputs/tabs actifs/cartes, `rounded-[5px]` menus et quick-preview, `rounded-none` drawer docké, `rounded-[6px]` modales | `rounded-xl` (12px), `rounded-lg` (8px), boutons pilules, tabs de vue actifs en `rounded-full` |
+| **Seules les Filter Pills (`Service ⌄`) et avatars ronds (`rounded-full`)** | Rendre toutes les Filter Pills rectangulaires, ou à l'inverse rendre tous les boutons et View Tabs ronds |
+| Espace de travail commence par `h1` 28px semibold seul + boutons à droite | Grosse barre blanche `h-16` chargée + `h1` éditorial `display-md` + badge `Cockpit` gris à côté du titre |
+| Boutons noirs Ink `#0B0F17` (`rounded-[4px] h-8`) et secondaires de drawer **`soft` gris clair sans bordure** (`Print`, `Duplicate` style) | Gros boutons outline blancs bordés partout dans le header de drawer, boutons pilules violets/cyan |
+| Badges statut : **pastille 6px (ou ✓/✕) + texte foncé coloré SANS fond** (`✓ Paid` style) | Badges en capsules de fond teinté à 10 % (`bg-amber-500/10` etc.), badges 10px uppercase gras fond néon |
+| Drawer docké `rounded-none` : **`↗` `×` nus sur une ligne en haut à droite, PUIS titre `22px font-bold` pleine largeur, puis badges pastille+texte, puis boutons noir + `soft` + `⋯` inline, puis filet + onglets `Order items 2` style, sans footer kbd** | Titre 20px semibold à gauche et boutons ghost carrés sur la même ligne à droite, `⋯` poussé au loin par `ml-auto`, barre de pied kbd inutile |
+| Quick-Preview `w-[320px]` `rounded-[5px]` : header Midnight fin avec icône 12px + `↗` `×` nus, vignettes `rounded-[3px]`, pied `justify-between` de **4 liens nus texte+icône** (`Appeler` `Transférer` `Imprimer` `⋯`) | Quick-Preview `rounded-xl` de 340px, gros bouton noir/bordé en bas à gauche et `⋯` isolé à droite |
+| Bulk bar **rectangle noir `rounded-[4px]` ~32px** avec `×` carré gris foncé, compteur dans chip `bg-white/15 rounded-[3px]`, actions blanches nues | Grande capsule noire de stade `rounded-full` haute de 48px avec boutons `rounded-full` dedans |
+| KPI (`1,582` style) et rail droit posés directement sur le blanc avec filets horizontaux internes | Bandeau KPI dans un conteneur bordé avec `divide-x`, rail droit dans une carte blanche bordée |
 | Bordures grises neutres `#E5E8EF` et filets `#EEF1F6` | Bordures violettes `border-brand-forest/10` sur chaque carte et chaque ligne |
 | En-têtes de tableaux 12px gris `font-medium` en casse normale (`Ticket`, `Statut`) | En-têtes 10px `uppercase tracking-[0.16em] font-extrabold` |
 | Texte tableau 13px, chiffres `tabular-nums`, codes mono 12px | Texte 14–16px partout avec icônes 20px et cartes géantes qui ne montrent que 5 lignes |
-| Avatars initiales pastel 24px, miniatures services carrées arrondies | Grosses icônes dans des carrés de couleurs saturées à côté de chaque KPI |
-| KPI en grand chiffre au-dessus du label gris dans un bandeau unique | 4 grosses cartes indépendantes avec 4 icônes de couleurs différentes dans des carrés colorés |
-| Badges statut : pastille 6px + fond 10 % + texte foncé lisible | Badges 10px uppercase gras fond néon ou couleurs prioritaires incohérentes (`Standard` orange) |
+| Avatars initiales 24px ronds dans tableaux, miniatures carrées `rounded-[3px]`/`[4px]` pour services/produits | Grosses icônes dans des carrés de couleurs saturées à côté de chaque KPI |
 | Drawer à droite avec voile léger `bg-[#0B0F17]/[0.06]` | Modale centrée opaque qui cache toute la liste ou overlay noir à 60 % |
-| Capsule noire flottante en bas pour les actions groupées | Barre d'actions blanche fixe moche ou boutons dispersés dans chaque ligne |
 | Courbes fines, grille quasi invisible, crosshair discret, switch comparaison | Grilles grises épaisses, points sur chaque coordonnée, légendes Recharts par défaut, camemberts 6 couleurs |
 | Skeletons qui imitent la forme exacte du tableau | Spinners circulaires centrés sur fond blanc vide |
 | `FR` / `RN` / `SW` / `EN` texte pour la langue | Emojis drapeaux 🇫🇷🇧🇮 qui s'affichent comme lettres `BI` sous Windows |
@@ -1063,15 +1157,20 @@ Ces règles garantissent que le beau design reste un vrai produit d'ingénierie 
 
 Cocher mentalement (et vérifier sur capture d'écran) chaque point :
 
-- [ ] Ai-je relu ce fichier et regardé au moins `mote-04-orders-rail-bulkbar.png` (et l'image spécifique au pattern de ma page) ?
-- [ ] Nos couleurs TONDE sont-elles respectées (Violet `#6C47FF`, Cyan `#00D4FF` en accents, Midnight `#0A0E1A` sidebar, Canvas `#F7F8FA`, blanc) sans utiliser la palette verte/ambre d'une autre marque ?
-- [ ] Bordures neutres grises (`#E5E8EF` / `#EEF1F6`), aucune bordure violette décorative sur les cartes ?
-- [ ] Titre `h1` en Inter semibold ~28px tracking `-0.025em` (pas de serif, pas de `display-md` landing) ?
-- [ ] Bouton d'action principal en noir Ink `#0B0F17` `rounded-lg` (avec chip `kbd` si raccourci) ?
-- [ ] Tableau : en-têtes 12px medium casse normale gris `#64708A`, lignes 44–48px, cellules 13px, chiffres tabulaires, zéro zébrure, zéro bordure verticale, sélection lavande `bg-brand-forest/[0.045]` ?
-- [ ] Badges de statut : pastille 6px + fond 10 % + texte foncé à contraste suffisant, mapping officiel respecté ?
+- [ ] Ai-je relu ce fichier (notamment **§0.1 Règle d'or v1.2**) et regardé au moins `mote-04-orders-rail-bulkbar.png` (et les images 1/2/3 pour quick-preview et drawers) ?
+- [ ] Nos couleurs TONDE sont-elles respectées (Violet `#6C47FF`, Cyan `#00D4FF` en accents, Midnight `#0A0E1A` sidebar, Ink `#0B0F17` boutons primaires) sans détourner la palette d'une autre marque ?
+- [ ] **Rayons :** boutons/inputs/sidebar items/View Tabs actifs/cartes en `rounded-[4px]`, menus/popovers/quick-preview en `rounded-[5px]`, drawer docké en `rounded-none` (`0px`), modales en `rounded-[6px]` ? **Aucun `rounded-xl`/`rounded-lg`/`rounded-md` résiduel ? Seules les Filter Pills et avatars ronds (`rounded-full`) ?**
+- [ ] **Surfaces :** `<main>` en `bg-white`, tableau **sans boîte externe bordée**, `KpiStrip` sans boîte ni `divide-x`, rail droit sans boîte externe (filet gauche + filets internes `#EEF1F6`) ?
+- [ ] **Scrollbars :** `SCROLLBAR_DARK` sur la `<nav>` de sidebar (piste transparente, thumb blanc translucide) et `SCROLLBAR_LIGHT` sur `<main>`, drawers, modales et listes de popovers — aucune barre Windows grise native ?
+- [ ] Titre `h1` en Inter semibold ~26–28px tracking `-0.025em` (pas de serif, pas de `display-md` landing, pas de badge `Cockpit` gris à côté) ?
+- [ ] Bouton d'action principal en noir Ink `#0B0F17` `rounded-[4px]` (`h-8` / `h-7`, chip `kbd` `rounded-[3px]` si raccourci) ?
+- [ ] Tableau : en-têtes 12px medium casse normale gris `#64708A` (`h-9`), lignes `h-11`, cellules 13px, chiffres tabulaires, zéro zébrure, zéro bordure verticale, sélection lavande `bg-brand-forest/[0.045]` ?
+- [ ] Badges de statut : **pastille 6px + texte coloré SANS fond pilule**, mapping officiel §6.4 respecté (aucun `backgroundColor` de badge) ?
+- [ ] **Header Drawer :** `↗`/`×` **nus** au-dessus du titre en haut à droite, titre `text-[22px] font-bold` pleine largeur, badges sans fond, bouton `primary` noir + boutons `soft` gris clair sans bordure + `⋯` **inline sans `ml-auto`**, filet bas puis onglets underline avec compteur gris (`Parcours 2` style), **pas de footer kbd** ?
+- [ ] **Quick-Preview :** `rounded-[5px]` `w-[320px]`, header Midnight fin avec icône + `↗` `×` nus, vignettes `rounded-[3px]`, pied `justify-between` de 4 liens nus texte+icône (`Appeler`/`Transférer`/`Imprimer`/`⋯`) ?
+- [ ] **Bulk bar :** rectangle noir `rounded-[4px]` ~32px avec chip compteur `rounded-[3px]` et actions nues (pas de `rounded-full`) ?
 - [ ] Le contenu est-il **vraiment métier TONDE** (tickets, services, agences, guichets, AWT, AHT, no-show, SLA, visiteurs anonymes gérés proprement) et non du contenu e-commerce générique ou des données inventées mensongères ?
-- [ ] Drawer / Quick-preview / Bulk bar utilisés selon la règle d'usage du §6.7 et §6.8, avec fermeture `Escape` et focus correct ?
+- [ ] Drawer / Quick-preview / Bulk bar fermables au clavier (`Escape` ne ferme que la couche supérieure, focus correct) ?
 - [ ] Actions interdites au rôle courant **masquées** (RBAC) et `org_id` jamais forgé ?
 - [ ] États Skeleton, Empty, Error et Offline prévus et propres ?
 - [ ] Aucun `any`, aucun composant > 200 lignes, aucun CSS inline décoratif, aucune modification de la landing (`/`), `tsc --noEmit` et `next build --webpack` au vert ?
@@ -1090,13 +1189,13 @@ Cette section consigne les arbitrages concrets faits lors de la réalisation du 
 - **Honnêteté `Démo` (W-03)** : aucun indicateur « En direct » mensonger. Pied de sidebar = pastille ambre `Mode démo` + chip `local` ; badge `Données fictives (Démo)` dans l'en-tête `/queue` avec popover expliquant les dépendances (`W-01`, `W-02`, `W-03`, `B-12`).
 
 ### 13.2 Règles métier appliquées sur `/queue`
-- **Raccourci clavier contextuel `A`** (plutôt que `Ctrl+A`, qui sélectionnerait tout le texte de la page) sur le bouton d'action principal du drawer : `Appeler` → `Prendre en charge` → `Terminer`. Inactif si focus dans un input/textarea, avec modificateur, ou si un drawer/modal Radix est ouvert (`[role="dialog"][data-state="open"]`).
+- **Raccourci clavier contextuel `A` (Appeler / Rappeler) — aligné v1.2 sur la chip affichée :** `A` déclenche **uniquement l'appel sonore** : `Appeler` quand `status === 'WAITING'`, `Rappeler` quand `status === 'CALLED'` (tous deux `actions.onCall(ticket.id)`), à condition que `permissions.canCall` soit vrai. La chip `A` s'affiche **sur ce bouton précis** (`shortcut="A"` sur `Appeler` quand `WAITING`, et sur `Rappeler` (`variant="soft"`) quand `CALLED`). `Prendre en charge` (quand `CALLED`) et `Terminer` (quand `SERVING`) sont des boutons `primary` noirs **sans chip `A`** et ne réagissent pas à la touche `A` — ainsi la chip affichée et le raccourci réel ne divergent jamais. Inactif si focus dans un input/textarea, avec modificateur, ou si plus d'un drawer/modal Radix est ouvert (`document.querySelectorAll('[role="dialog"][data-state="open"]').length !== 1`).
 - **Statuts officiels uniquement** (`TicketStatus`) et niveaux de priorité officiels (`standard | priority | vip | urgent`). Aucune valeur `TRANSFERRED` ajoutée à `TicketStatus`.
 - **Événements WS jamais inventés** : `WsEventType` ne contient ni `TICKET_COMPLETED` ni `SERVICE_STARTED`. Dans le journal **local UI uniquement**, `TicketEventType` distingue des types UI internes clairement nommés (`SERVICE_STARTED`, `TICKET_COMPLETED`, `PRIORITY_CHANGED`, `AGENT_REASSIGNED`) et les libellés affichés sont toujours en français (« Service terminé », etc.), jamais des codes bruts. Pour la persistance backend, les événements `QUEUE_UPDATE` portent la mise à jour — **contrat exact à confirmer (voir §13.4)**.
 - **Préfixes de tickets cohérents avec l'écran TV (branche Siège)** : `urgent` → `U` ; sinon service `VIP` → `V` ; Ouverture/Prêt/Crédit → `C` ; Mobile Money/Renseignements → `M` ; Retrait/Dépôt/Virement/Change/Caisse → `A` ; sinon `R`. Numérotation = max existant du préfixe + 1 sur 3 chiffres.
 - **Cohérence guichets ↔ tickets** : `Guichet` ne stocke pas de `currentTicket` — le ticket courant est **dérivé** des tickets `CALLED`/`SERVING` (max 1 actif par guichet). Pause/fermeture d'un guichet occupé bloquée avec toast explicite. Badge `Débordé` dérivé du chrono de service > `sla.maxHandleMinutes`. Alignement TV Siège au chargement : `G-04` fermé, `G-07` en pause, guichets actifs TV `G-01, G-02, G-03, G-05, G-06, G-08`.
 - **Transfert** : remet le ticket en `WAITING` sur le service cible (orientation vers un guichet préféré possible, sans appel automatique) ; note bleue honnête dans la modale l'expliquant. Limites d'éligibilité : `WAITING`, `CALLED`, `ABSENT` (pas en plein service).
-- **Simulation de flux** : désactivée par défaut. Quand activée, les nouveaux tickets sont **tamponnés** derrière la pilule noire `+ N nouveaux tickets · Afficher` (aucune ligne qui saute sous la souris). Le tri par attente n'est pas recalculé chaque seconde.
+- **Simulation de flux** : désactivée par défaut. Quand activée, les nouveaux tickets sont **tamponnés** derrière le bandeau noir flottant **`rounded-[4px]`** `+ N nouveaux tickets · Afficher` (rectangle compact à coins 4px — pas une grosse capsule — aucune ligne qui saute sous la souris). Le tri par attente n'est pas recalculé chaque seconde.
 
 ### 13.3 Pièges techniques résolus (à ne pas reproduire)
 - **Empilement Drawer + Modal Radix** : `DismissableLayerContext` gère nativement les couches. Nos z-index (`Quick-Preview z-30` non modale < `Drawer z-40` modal < `Modale z-50` modal) permettent d'ouvrir `Transférer` / `Réaffecter` / `Dossier incomplet` par-dessus un drawer : `Escape` ne ferme que la couche la plus haute. La Quick-Preview est non modale et masquée dès qu'un drawer s'ouvre (pour ne jamais rester derrière son voile).
@@ -1120,4 +1219,20 @@ Pour brancher `/queue` sur le vrai backend (`W-01` session réelle, `W-02` URL A
 
 ---
 
-*Fin de la charte v1.1 — TONDE Web Admin « Mote Clean × TONDE ». Toute évolution de cette charte doit être discutée avec le propriétaire du projet et mise à jour dans ce fichier sur la branche `admin_design`.*
+## 13.5 RECTIFICATION DESIGN v1.2 — FIDÉLITÉ EXEMPLAIRE MOTE & SCROLLBAR (avant `/dashboard`)
+
+Contexte : le propriétaire a validé l'ensemble fonctionnel et l'ambiance générale du pilote v1.1 (*« c'est vraiment parfait »*), mais a relevé deux écarts précis avant de lancer `/dashboard` :
+1. **Scrollbar de la sidebar non stylée sous Windows** (barre grise native visible malgré `scrollbar-width: thin`).
+2. **Border-radius trop arrondis et headers de modèles non conformes** aux 4 captures Mote (`rounded-xl` 12px sur tableaux/rail/kanban/quick-preview, `rounded-lg` 8px sur boutons, View Tabs `rounded-full`, badges à fond teinté 10 %, titre du drawer à gauche avec icônes ghost sur la même ligne, `⋯` repoussé par `ml-auto`, footer kbd dans le drawer ticket).
+
+Corrections actées et appliquées dans la présente v1.2 (avant de coder `/dashboard`) :
+- **Charte mise à jour EN PREMIER** (§0.1 Règle d'or, §2.1, §3.2, §4.1 + §4.1.1 scrollbars, §5 sidebar, §6.1 à §6.10, §7, §8 blueprints, §10 Do/Don't, §12 checklist, §13.2 règle touche `A`).
+- **Scrollbar custom sans toucher `globals.css` :** création de `lib/admin-scrollbar.ts` exportant `SCROLLBAR_DARK` et `SCROLLBAR_LIGHT` (variantes arbitraires Tailwind `[&::-webkit-scrollbar]:w-[5px]` / `w-[6px]`, `[&::-webkit-scrollbar-track]:bg-transparent`, `[&::-webkit-scrollbar-thumb]:bg-white/30` hover `/50` sur sidebar, `bg-[#64708A]/25` hover `/40` sur fond clair, `rounded-[3px]` ; `scrollbar-color` réservé à Firefox via `supports-[-moz-appearance:none]` uniquement, car en Blink `scrollbar-color` non `auto` **ou** `scrollbar-width` non `auto` neutralise `::-webkit-scrollbar` — vérifié en Chrome headed Windows : `offsetWidth - clientWidth === 5` et thumb blanc translucide sur piste invisible). Appliquée à `<nav>` de la sidebar, `<main>` du Shell (`bg-white` désormais), corps de `AdminDrawer` et `AdminModal`, `Command.List` de la palette, listes de `FilterPill` et `NotificationsPopover`.
+- **Primitives refondues :** `AdminButton` (`rounded-[4px]`, tailles `sm h-7` / `md h-8` / `icon h-7 w-7`, variante **`soft`** `bg-[#F3F4F6]` sans bordure, icônes 13px, chip kbd `rounded-[3px]`), `DotBadge` (pastille 6px + texte coloré sans fond ni padding pilule), `AdminDrawer` (en-tête empilé v1.2 : icônes nues `↗`/`×` en haut à droite, titre 22px `font-bold`, badges `gap-x-4`, boutons + `soft`, corps avec `SCROLLBAR_LIGHT`), `AdminModal` (`rounded-[6px]`, `×` nue, titre 19px bold, filet sous header, pied `bg-[#FAFAFA]`, `MODAL_INPUT_CLASS` `h-9 rounded-[4px]`), menus `rounded-[5px]` / items `rounded-[3px]`, `ViewTabs` actif `rounded-[4px]` `h-7`, `FilterPill` `rounded-full` `h-7` (seul contrôle rond).
+- **Shell :** `<main>` blanc + `SCROLLBAR_LIGHT`, toasts `rounded-[5px]`, items de sidebar `h-8 rounded-[4px]` `text-[12.5px]` + tuile active `18px` `rounded-[3px]`, recherche/sélecteur d'agence/profil en `rounded-[4px]`.
+- **`/queue` :** tableau sans boîte externe sur le blanc (`<div className="bg-white">` + scroller interne `relative overflow-x-auto` — attention aux sélecteurs de tests qui ciblaient `closest('div.overflow-hidden')`, désormais `closest('.overflow-x-auto')`), lignes `h-11`, rail sans boîte avec filet gauche `border-l border-[#EEF1F6] pl-5` à `min-[1400px]`, `TicketDrawer` avec onglets **`Parcours N`** / `Chronologie N` (l'onglet `Parcours` contient `ParcoursSection` + `InformationsSection` + `VisitorSection` avec avatar 56px `rounded-[4px]`), boutons drawer `primary` + `soft` et `⋯` inline sans `ml-auto`, plus de `footer` kbd, règle `A` = Appeler/Rappeler ; `TicketQuickPreview` en `w-[320px]` `rounded-[5px]` avec pied `justify-between` de 4 actions nues (`Appeler`/`Terminer`, `Transférer`, `Imprimer` via `actions.onPrint`, `⋯`) ; `BulkActionBar` rectangulaire `rounded-[4px]` ~32px ; header de page sans chip `Cockpit` et mention `Données fictives (Démo)` en texte+pastille ambre sans bordure pilule ; guichets/kanban/dialogs en `rounded-[4px]`.
+- **`/dashboard` explicitement NON modifié à cette étape** (consigne propriétaire : *« Ne code pas encore dashboard. Rend d'abord le design pour qu'il ressemble à l'exemplaire que je t'ai donné. »*). Il sera conçu à partir de la charte v1.2 une fois le nouvel exemplaire `/queue` validé visuellement.
+
+---
+
+*Fin de la charte v1.2 — TONDE Web Admin « Mote Clean × TONDE ». Toute évolution de cette charte doit être discutée avec le propriétaire du projet et mise à jour dans ce fichier sur la branche `admin_design`.*

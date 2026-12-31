@@ -28,18 +28,18 @@ export function KanbanBoard({
       {COLUMNS.map((status) => {
         const items = tickets.filter((t) => t.status === status).sort(status === 'WAITING' ? compareCallOrder : (a, b) => (a.calledAt ?? 0) - (b.calledAt ?? 0));
         return (
-          <section key={status} aria-label={TICKET_STATUS_LABELS[status]} className="flex min-h-[320px] flex-col rounded-xl border border-[#E5E8EF] bg-white">
-            <header className="flex items-center justify-between border-b border-[#EEF1F6] px-3.5 py-3">
+          <section key={status} aria-label={TICKET_STATUS_LABELS[status]} className="flex min-h-[320px] flex-col rounded-[4px] border border-[#E5E8EF] bg-white">
+            <header className="flex items-center justify-between border-b border-[#EEF1F6] px-3.5 py-2.5">
               <div className="flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: TICKET_STATUS_COLORS[status] }} aria-hidden="true" />
                 <h2 className="text-[13px] font-semibold text-brand-soil">{TICKET_STATUS_LABELS[status]}</h2>
               </div>
-              <span className="rounded-full bg-[#F1F3F7] px-2 py-0.5 text-[11px] font-semibold tabular-nums text-[#64708A]">{items.length}</span>
+              <span className="rounded-[3px] bg-[#F3F4F6] px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-[#64708A]">{items.length}</span>
             </header>
 
-            <div className="flex-1 space-y-2 bg-[#FAFBFC]/60 p-2.5">
+            <div className="flex-1 space-y-2 bg-[#FAFAFA] p-2.5">
               {items.length === 0 && (
-                <div className="flex h-32 items-center justify-center rounded-lg border border-dashed border-[#E5E8EF] text-[12px] text-[#94A3B8]">
+                <div className="flex h-32 items-center justify-center rounded-[4px] border border-dashed border-[#E5E8EF] text-[12px] text-[#94A3B8]">
                   Aucun ticket
                 </div>
               )}
@@ -51,7 +51,7 @@ export function KanbanBoard({
                   <article
                     key={t.id}
                     onClick={() => actions.onOpenDrawer(t.id)}
-                    className="cursor-pointer rounded-lg border border-[#E5E8EF] bg-white p-3 transition-colors hover:border-[#CBD5E1]"
+                    className="cursor-pointer rounded-[4px] border border-[#E5E8EF] bg-white p-3 transition-colors hover:border-[#CBD5E1]"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5">
@@ -89,7 +89,7 @@ export function KanbanBoard({
                             if (status === 'WAITING' || status === 'CALLED') actions.onCall(t.id);
                             else actions.onComplete([t.id]);
                           }}
-                          className="rounded-md bg-[#0B0F17] px-2 py-1 text-[10px] font-medium text-white transition-colors hover:bg-[#1E293B] cursor-pointer"
+                          className="rounded-[4px] bg-[#0B0F17] px-2 py-1 text-[11px] font-medium text-white transition-colors hover:bg-[#1E293B] cursor-pointer"
                         >
                           {status === 'WAITING' ? 'Appeler' : status === 'CALLED' ? 'Appelé · Rappel' : 'Terminer'}
                         </button>

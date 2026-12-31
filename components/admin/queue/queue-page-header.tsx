@@ -22,11 +22,8 @@ export function QueuePageHeader({
   return (
     <header className="flex flex-wrap items-start justify-between gap-4">
       <div>
-        <div className="flex flex-wrap items-center gap-2.5">
-          <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.025em] text-brand-soil">Files d’attente</h1>
-          <span className="rounded-md bg-[#EEF1F6] px-2 py-0.5 text-[11px] font-medium text-[#64708A]">Cockpit</span>
-        </div>
-        <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[12.5px] text-[#64708A]">
+        <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.025em] text-brand-soil">Files d’attente</h1>
+        <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[12px] text-[#64708A]">
           <span className="max-w-[320px] truncate sm:max-w-none">{branchLabel}</span>
           <span className="font-mono text-[11.5px] text-[#94A3B8]">({branchCode})</span>
           <span className="text-[#CBD5E1]">·</span>
@@ -34,7 +31,7 @@ export function QueuePageHeader({
             <Popover.Trigger asChild>
               <button
                 type="button"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E8EF] bg-white px-2.5 py-0.5 text-[11px] font-medium text-[#475569] transition-colors hover:border-[#CBD5E1] cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-brand-forest/25"
+                className="inline-flex items-center gap-1.5 rounded-[3px] py-0.5 text-[11.5px] font-medium text-[#92400E] transition-colors hover:underline cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-brand-forest/25"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" aria-hidden="true" />
                 <span>Données fictives (Démo)</span>

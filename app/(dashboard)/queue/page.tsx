@@ -74,8 +74,8 @@ function QueuePageContent() {
   if (!moduleAllowed || !permissions.canViewQueue) {
     return (
       <div className="flex min-h-[70vh] items-center justify-center p-6">
-        <div className="w-full max-w-md rounded-xl border border-[#E5E8EF] bg-white p-8 text-center">
-          <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-[#F1F3F7] text-[#64708A]"><ShieldAlert size={20} /></span>
+        <div className="w-full max-w-md rounded-[4px] border border-[#E5E8EF] bg-white p-8 text-center">
+          <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-[4px] bg-[#F1F3F7] text-[#64708A]"><ShieldAlert size={20} /></span>
           <h1 className="mt-4 text-[18px] font-semibold text-brand-soil">Accès restreint</h1>
           <p className="mt-2 text-[13px] leading-relaxed text-[#64708A]">{!enabledModules.includes('queue') ? 'Le module Files d’attente est désactivé pour cette institution.' : 'Votre rôle actuel ne dispose pas de l’accès au module Files d’attente.'}</p>
           <AdminButton variant="primary" className="mt-5" onClick={() => router.push('/dashboard')}>Retour à l’aperçu</AdminButton>
@@ -129,7 +129,7 @@ function QueuePageContent() {
         />
 
         {q.pendingArrivals.length > 0 && (
-          <div className="sticky top-3 z-20 mx-auto flex w-fit items-center gap-2 rounded-full bg-[#0B0F17] px-3.5 py-1.5 text-[12px] text-white shadow-[0_10px_28px_-10px_rgba(10,14,26,0.45)]">
+          <div className="sticky top-3 z-20 mx-auto flex w-fit items-center gap-2 rounded-[4px] bg-[#0B0F17] px-3.5 py-1.5 text-[12px] text-white shadow-[0_10px_28px_-10px_rgba(10,14,26,0.45)]">
             <span>+ {q.pendingArrivals.length} nouveau{q.pendingArrivals.length > 1 ? 'x' : ''} ticket{q.pendingArrivals.length > 1 ? 's' : ''}</span>
             <button type="button" onClick={q.flushPendingArrivals} className="font-semibold text-brand-sprout hover:underline cursor-pointer">Afficher</button>
           </div>

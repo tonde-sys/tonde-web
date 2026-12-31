@@ -9,6 +9,7 @@ export interface ViewTabItem {
   count?: number;
 }
 
+/** View Tabs Mote (image 3 `All  Active  Draft  Archived`) : tab actif = bloc noir carré arrondi 4px (PAS pilule). */
 export function ViewTabs({
   tabs,
   value,
@@ -32,10 +33,10 @@ export function ViewTabs({
             aria-selected={active}
             onClick={() => onChange(tab.value)}
             className={cn(
-              'inline-flex h-8 items-center rounded-full px-3 text-[12px] font-medium whitespace-nowrap transition-colors duration-150 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-brand-forest/35',
+              'inline-flex h-7 items-center rounded-[4px] px-2.5 text-[12px] font-medium whitespace-nowrap transition-colors duration-150 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-brand-forest/35',
               active
                 ? 'bg-[#0B0F17] text-white'
-                : 'text-[#64708A] hover:bg-[#EEF1F6] hover:text-brand-soil',
+                : 'text-[#64708A] hover:bg-[#F3F4F6] hover:text-brand-soil',
             )}
           >
             <span>{tab.label}</span>
@@ -53,9 +54,9 @@ export function ViewTabs({
           onClick={onAddView}
           aria-label="Créer une vue enregistrée"
           title="Créer une vue enregistrée"
-          className="flex h-7 w-7 items-center justify-center rounded-full text-[#94A3B8] transition-colors hover:bg-[#EEF1F6] hover:text-brand-soil cursor-pointer"
+          className="flex h-7 w-7 items-center justify-center rounded-[4px] text-[#94A3B8] transition-colors hover:bg-[#F3F4F6] hover:text-brand-soil cursor-pointer"
         >
-          <Plus size={14} />
+          <Plus size={13} />
         </button>
       )}
     </div>

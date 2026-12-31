@@ -6,6 +6,7 @@ import { Bell, Building2, Check, ChevronsUpDown } from 'lucide-react';
 import { useTondeStore } from '@/store/tonde-store';
 import type { Language } from '@/types/tonde';
 import { cn } from '@/lib/utils';
+import { SCROLLBAR_LIGHT } from '@/lib/admin-scrollbar';
 import { Menu, MenuContent, MenuItem, MenuLabel, MenuTrigger } from '@/components/admin/ui/menu';
 import { POPOVER_CONTENT_CLASS } from '@/components/admin/ui/filter-pill';
 
@@ -28,8 +29,8 @@ export function AgencySelectorDark({ collapsed = false }: { collapsed?: boolean 
           type="button"
           title={collapsed ? `${activeBranch.name} (${activeBranch.code})` : undefined}
           className={cn(
-            'flex w-full items-center gap-2.5 rounded-lg border border-white/[0.08] bg-white/[0.04] text-left transition-colors hover:bg-white/[0.07] outline-none focus-visible:ring-2 focus-visible:ring-brand-sprout/40 cursor-pointer',
-            collapsed ? 'h-9 justify-center px-0' : 'px-2.5 py-2',
+            'flex w-full items-center gap-2.5 rounded-[4px] border border-white/[0.08] bg-white/[0.04] text-left transition-colors hover:bg-white/[0.07] outline-none focus-visible:ring-2 focus-visible:ring-brand-sprout/40 cursor-pointer',
+            collapsed ? 'h-8 justify-center px-0' : 'px-2.5 py-1.5',
           )}
           aria-label="Changer d’agence active"
         >
@@ -69,9 +70,11 @@ export function AgencySelectorDark({ collapsed = false }: { collapsed?: boolean 
 export function NotificationsPopover({
   collapsed = false,
   side = 'bottom',
+  tone = 'dark',
 }: {
   collapsed?: boolean;
   side?: 'right' | 'bottom' | 'top';
+  tone?: 'dark' | 'light';
 }) {
   const [open, setOpen] = useState(false);
   const [readIds, setReadIds] = useState<number[]>([]);
@@ -85,13 +88,14 @@ export function NotificationsPopover({
           aria-label={`Notifications (${unread.length} non lues)`}
           title="Notifications"
           className={cn(
-            'relative flex items-center justify-center rounded-lg text-white/50 transition-colors hover:bg-white/[0.06] hover:text-white cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-brand-sprout/40',
+            'relative flex items-center justify-center rounded-[4px] transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-brand-sprout/40',
+            tone === 'light' ? 'text-[#64708A] hover:bg-[#F1F3F7] hover:text-brand-soil' : 'text-white/50 hover:bg-white/[0.06] hover:text-white',
             collapsed ? 'h-8 w-8' : 'h-7 w-7',
           )}
         >
           <Bell size={14} />
           {unread.length > 0 && (
-            <span className="absolute top-0.5 right-0.5 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-[#F43F5E] px-1 text-[8px] font-bold text-white ring-2 ring-brand-deep">
+            <span className={cn('absolute top-0.5 right-0.5 flex h-3.5 min-w-3.5 items-center justify-center rounded-[3px] bg-[#F43F5E] px-1 text-[8px] font-bold text-white ring-2', tone === 'light' ? 'ring-white' : 'ring-brand-deep')}>
               {unread.length}
             </span>
           )}
@@ -111,7 +115,7 @@ export function NotificationsPopover({
               </button>
             )}
           </div>
-          <div className="max-h-[280px] overflow-y-auto">
+          <div className={cn('max-h-[280px] overflow-y-auto', SCROLLBAR_LIGHT)}>
             {INITIAL_NOTIFICATIONS.map((n) => {
               const isRead = readIds.includes(n.id);
               return (
@@ -147,7 +151,7 @@ export function LanguageInlineSwitch() {
 
   return (
     <div
-      className="flex items-center justify-between rounded-lg bg-[#F8FAFC] px-2.5 py-2"
+      className="flex items-center justify-between rounded-[4px] bg-[#F8FAFC] px-2.5 py-1.5"
       onClick={(e) => e.stopPropagation()}
     >
       <span className="text-[11px] font-medium text-[#64708A]">Langue</span>
@@ -162,7 +166,7 @@ export function LanguageInlineSwitch() {
             }}
             aria-pressed={lang === l}
             className={cn(
-              'rounded px-1.5 py-0.5 text-[10px] font-semibold transition-colors cursor-pointer',
+              'rounded-[3px] px-1.5 py-0.5 text-[10px] font-semibold transition-colors cursor-pointer',
               lang === l ? 'bg-[#0B0F17] text-white' : 'text-[#64708A] hover:bg-[#EEF1F6]',
             )}
           >

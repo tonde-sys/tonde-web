@@ -58,7 +58,7 @@ export function TicketActionMenu({
             type="button"
             aria-label={`Actions du ticket ${ticket.code}`}
             onClick={(e) => e.stopPropagation()}
-            className="flex h-7 w-7 items-center justify-center rounded-md text-[#64708A] transition-colors hover:bg-[#F1F3F7] hover:text-brand-soil cursor-pointer outline-none data-[state=open]:bg-[#F1F3F7]"
+            className="flex h-6 w-6 items-center justify-center rounded-[3px] text-[#94A3B8] transition-colors hover:bg-[#F1F3F7] hover:text-brand-soil cursor-pointer outline-none data-[state=open]:bg-[#F1F3F7] data-[state=open]:text-brand-soil"
           >
             <MoreHorizontal size={15} />
           </button>
@@ -125,5 +125,5 @@ export function TicketActionMenu({
 }
 
 export const ACTION_MENU_TRIGGER_CLASS = cn(
-  'inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5E8EF] bg-white text-[#64708A] transition-colors hover:bg-[#F8FAFC] hover:text-brand-soil cursor-pointer outline-none data-[state=open]:bg-[#F1F3F7]',
+  'inline-flex h-7 w-7 items-center justify-center rounded-[4px] border border-[#E5E8EF] bg-white text-[#64708A] transition-colors hover:bg-[#F8FAFC] hover:text-brand-soil cursor-pointer outline-none data-[state=open]:bg-[#F1F3F7]',
 );

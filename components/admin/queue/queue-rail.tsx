@@ -61,10 +61,10 @@ export function QueueRailContent({ tickets, guichets, sla, now, activeView, onSe
   ];
 
   return (
-    <div className="rounded-xl border border-[#E5E8EF] bg-white p-4">
+    <div>
       <section className="pb-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#64708A]">Capacité d’accueil</h2>
+          <h2 className="text-[12.5px] font-semibold text-brand-soil">Capacité d’accueil</h2>
           <span className="text-[11px] text-[#94A3B8]">Cette session</span>
         </div>
         <RadialGauge
@@ -87,10 +87,10 @@ export function QueueRailContent({ tickets, guichets, sla, now, activeView, onSe
 
       <section className="border-t border-[#EEF1F6] py-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#64708A]">Statuts des tickets</h2>
+          <h2 className="text-[12.5px] font-semibold text-brand-soil">Statuts des tickets</h2>
           <span className="text-[11px] text-[#94A3B8]">{total} au total</span>
         </div>
-        <div className="mt-3 flex h-1.5 w-full gap-[2px] overflow-hidden rounded-full bg-[#F1F3F7]">
+        <div className="mt-3 flex h-1.5 w-full gap-[2px] overflow-hidden rounded-[2px] bg-[#F1F3F7]">
           {total > 0 && STATUS_ORDER.map((s) => {
             const c = countOf(s);
             if (!c) return null;
@@ -114,7 +114,7 @@ export function QueueRailContent({ tickets, guichets, sla, now, activeView, onSe
                   type="button"
                   onClick={() => onSelectStatus(active ? 'ALL' : s)}
                   className={cn(
-                    '-mx-1.5 flex w-[calc(100%+12px)] items-center justify-between rounded-md px-1.5 py-1 text-[12px] transition-colors cursor-pointer',
+                    '-mx-1.5 flex w-[calc(100%+12px)] items-center justify-between rounded-[4px] px-1.5 py-1 text-[12px] transition-colors cursor-pointer',
                     active ? 'bg-brand-forest/[0.06]' : 'hover:bg-[#F8FAFC]',
                   )}
                 >
@@ -135,7 +135,7 @@ export function QueueRailContent({ tickets, guichets, sla, now, activeView, onSe
 
       <section className="border-t border-[#EEF1F6] py-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#64708A]">Aperçu</h2>
+          <h2 className="text-[12.5px] font-semibold text-brand-soil">Aperçu</h2>
           <span className="text-[11px] text-[#94A3B8]">Calculé en direct</span>
         </div>
         <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-4">
@@ -150,7 +150,7 @@ export function QueueRailContent({ tickets, guichets, sla, now, activeView, onSe
 
       <section className="border-t border-[#EEF1F6] pt-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#64708A]">Top services</h2>
+          <h2 className="text-[12.5px] font-semibold text-brand-soil">Top services</h2>
           <span className="text-[11px] text-[#94A3B8]">Volume session</span>
         </div>
         <ul className="mt-3 space-y-3">
@@ -159,7 +159,7 @@ export function QueueRailContent({ tickets, guichets, sla, now, activeView, onSe
             return (
               <li key={service} className="flex items-center justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#F1F3F7] text-[#64708A]">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] bg-[#F3F4F6] text-[#475569]">
                     <Icon size={14} strokeWidth={1.8} />
                   </span>
                   <div className="min-w-0">
@@ -181,7 +181,7 @@ export function QueueRailDesktop(props: RailProps & { open: boolean }) {
   const { open, ...rest } = props;
   if (!open) return null;
   return (
-    <aside className="hidden w-[300px] shrink-0 min-[1400px]:block" aria-label="Synthèse de l’agence">
+    <aside className="hidden w-[300px] shrink-0 border-l border-[#EEF1F6] pl-5 min-[1400px]:block" aria-label="Synthèse de l’agence">
       <QueueRailContent {...rest} />
     </aside>
   );

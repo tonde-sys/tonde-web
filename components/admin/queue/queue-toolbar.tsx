@@ -16,8 +16,8 @@ import { SaveViewDialog } from './save-view-dialog';
 
 function CheckRow({ checked, label, onClick, dotColor }: { checked: boolean; label: string; onClick: () => void; dotColor?: string }) {
   return (
-    <button type="button" role="checkbox" aria-checked={checked} onClick={onClick} className="flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left text-[12px] font-medium text-brand-soil transition-colors hover:bg-[#F1F3F7]">
-      <span className={cn('flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] border', checked ? 'border-[#0B0F17] bg-[#0B0F17] text-white' : 'border-[#CBD5E1] bg-white')}>
+    <button type="button" role="checkbox" aria-checked={checked} onClick={onClick} className="flex w-full items-center gap-2.5 rounded-[3px] px-2 py-1.5 text-left text-[12px] font-medium text-brand-soil transition-colors hover:bg-[#F1F3F7]">
+      <span className={cn('flex h-4 w-4 shrink-0 items-center justify-center rounded-[3px] border', checked ? 'border-[#0B0F17] bg-[#0B0F17] text-white' : 'border-[#CBD5E1] bg-white')}>
         {checked && <Check size={11} strokeWidth={3} />}
       </span>
       {dotColor && <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: dotColor }} />}
@@ -65,9 +65,9 @@ export function QueueToolbar({
 
   const priorityDots: Record<string, string> = { urgent: '#F43F5E', vip: '#0284C7', priority: '#6C47FF', standard: '#94A3B8' };
   const modes: { key: QueueLayoutMode; label: string; icon: ReactNode }[] = [
-    { key: 'table', label: 'Tableau', icon: <LayoutList size={13} /> },
-    { key: 'status', label: 'Statuts', icon: <Columns3 size={13} /> },
-    { key: 'guichets', label: 'Guichets', icon: <Monitor size={13} /> },
+    { key: 'table', label: 'Tableau', icon: <LayoutList size={12} /> },
+    { key: 'status', label: 'Statuts', icon: <Columns3 size={12} /> },
+    { key: 'guichets', label: 'Guichets', icon: <Monitor size={12} /> },
   ];
 
   const toggleChannel = (ch: TicketChannel) => {
@@ -106,14 +106,14 @@ export function QueueToolbar({
 
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative w-full sm:w-[200px]">
-          <Search size={13} className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-[#94A3B8]" />
+          <Search size={12} className="pointer-events-none absolute top-1/2 left-2 -translate-y-1/2 text-[#94A3B8]" />
           <input
             type="search"
             value={filters.search}
             onChange={(e) => onFiltersChange({ search: e.target.value })}
             placeholder="Code, visiteur…"
             aria-label="Rechercher un ticket"
-            className="h-8 w-full rounded-lg border border-[#E5E8EF] bg-white pr-7 pl-8 text-[12px] text-brand-soil placeholder:text-[#94A3B8] transition-colors focus:border-brand-forest focus:outline-none"
+            className="h-7 w-full rounded-[4px] border border-[#E5E8EF] bg-white pr-7 pl-7 text-[12px] text-brand-soil placeholder:text-[#94A3B8] transition-colors focus:border-brand-forest focus:outline-none"
           />
           {filters.search && (
             <button type="button" onClick={() => onFiltersChange({ search: '' })} aria-label="Effacer la recherche" className="absolute top-1/2 right-2 -translate-y-1/2 text-[#94A3B8] hover:text-brand-soil">
@@ -151,14 +151,14 @@ export function QueueToolbar({
           <CheckRow checked={filters.slaOnly} label="Seuil SLA dépassé uniquement" onClick={() => onFiltersChange({ slaOnly: !filters.slaOnly })} />
           {hasActiveFilters && (
             <div className="mt-1.5 border-t border-[#EEF1F6] px-1 pt-1.5">
-              <button type="button" onClick={onResetFilters} className="w-full rounded-md px-2 py-1 text-left text-[11px] font-medium text-[#BE123C] hover:bg-[#F43F5E]/[0.06]">
+              <button type="button" onClick={onResetFilters} className="w-full rounded-[3px] px-2 py-1 text-left text-[11px] font-medium text-[#BE123C] hover:bg-[#F43F5E]/[0.06]">
                 Réinitialiser tous les filtres
               </button>
             </div>
           )}
         </AllFiltersPill>
 
-        <div className="ml-auto flex items-center rounded-lg border border-[#E5E8EF] bg-white p-0.5">
+        <div className="ml-auto flex items-center rounded-[4px] border border-[#E5E8EF] bg-white p-0.5">
           {modes.map((m) => (
             <button
               key={m.key}
@@ -166,7 +166,7 @@ export function QueueToolbar({
               onClick={() => onLayoutModeChange(m.key)}
               aria-pressed={layoutMode === m.key}
               className={cn(
-                'inline-flex h-7 items-center gap-1.5 rounded-[6px] px-2.5 text-[12px] font-medium transition-colors cursor-pointer',
+                'inline-flex h-6 items-center gap-1.5 rounded-[3px] px-2 text-[11.5px] font-medium transition-colors cursor-pointer',
                 layoutMode === m.key ? 'bg-[#0B0F17] text-white' : 'text-[#64708A] hover:text-brand-soil',
               )}
             >
