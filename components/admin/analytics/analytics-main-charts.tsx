@@ -114,7 +114,7 @@ export function AnalyticsMainCharts({
 
         <div className="mt-4 h-[145px] w-full min-w-0">
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={data.slaBuckets} margin={{ top: 4, right: 4, left: -18, bottom: 0 }}>
+            <BarChart data={data.slaBuckets} margin={{ top: 4, right: 4, left: 0, bottom: 0 }}>
               <CartesianGrid vertical={false} stroke="#F1F3F7" />
               <XAxis dataKey="range" axisLine={false} tickLine={false} tick={{ fontSize: 9.5, fill: '#64708A' }} interval={0} />
               <YAxis axisLine={false} tickLine={false} width={36} allowDecimals={false} tickFormatter={(v: number) => (v >= 1000 ? `${Math.round(v / 1000)}k` : String(v))} tick={{ fontSize: 9.5, fill: '#64708A' }} />
