@@ -23,7 +23,7 @@ export function LocationsMap({
   className: string;
 }) {
   return (
-    <div className={className}>
+    <div className={`relative isolate ${className}`}>
       <LocationsMapCanvas
         branches={branches}
         selectedId={selectedId}
