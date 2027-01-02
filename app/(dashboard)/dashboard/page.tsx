@@ -19,6 +19,7 @@ import { QueueOverlays } from '@/components/admin/queue/queue-overlays';
 import { DashboardHeader } from '@/components/admin/dashboard/dashboard-header';
 import { DashboardKpiStrip } from '@/components/admin/dashboard/dashboard-kpis';
 import { DashboardAffluence } from '@/components/admin/dashboard/dashboard-affluence';
+import { DashboardAgencyMap } from '@/components/admin/dashboard/dashboard-map';
 import { DashboardGuichetsPanel } from '@/components/admin/dashboard/dashboard-guichets-panel';
 import { DashboardAlertsPanel } from '@/components/admin/dashboard/dashboard-alerts-panel';
 import { DashboardLiveTable } from '@/components/admin/dashboard/dashboard-live-table';
@@ -28,7 +29,7 @@ import { buildDashboardAlerts, type DashboardAlert } from '@/components/admin/da
 
 function DashboardPageContent() {
   const router = useRouter();
-  const { activeBranch, role, sla, enabledModules } = useTondeStore();
+  const { activeBranch, branches, setActiveBranchId, role, sla, enabledModules } = useTondeStore();
   const permissions = useMemo(() => getQueuePermissions(role), [role]);
   const moduleAllowed = enabledModules.includes('dashboard') && MODULE_REGISTRY.dashboard.roles.includes(role);
 
@@ -119,6 +120,16 @@ function DashboardPageContent() {
         <div className="min-w-0 flex-1 space-y-6">
           <DashboardKpiStrip kpis={kpis} maxWaitMinutes={sla.maxWaitMinutes} maxHandleMinutes={sla.maxHandleMinutes} />
           <DashboardAffluence />
+          <DashboardAgencyMap
+            branches={branches}
+            activeBranchId={activeBranch.id}
+            onSelectBranch={(branchId) => {
+              const target = branches.find((b) => b.id === branchId);
+              if (!target || target.id === activeBranch.id) return;
+              setActiveBranchId(branchId);
+              toast.success(`Agence active : ${target.name}`);
+            }}
+          />
           <section className="grid gap-6 border-t border-[#EEF1F6] pt-5 lg:grid-cols-2">
             <DashboardGuichetsPanel
               guichets={q.guichets}
